@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListaNotas from '../../components/astro/ListaNotas.astro';
+import { jardin } from '../../lib/jardin';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const { grafo } = await jardin();
+  const etiquetas = new Set(grafo.nodos.flatMap((n) => n.etiquetas));
+  return [...etiquetas].map((tag) => ({
+    params: { tag },
+    props: {
+      nodos: grafo.nodos
+        .filter((n) => n.etiquetas.includes(tag))
+        .sort((a, b) => a.titulo.localeCompare(b.titulo, 'es')),
+    },
+  }));
+}
+
+const { tag } = Astro.params;
+const { nodos } = Astro.props;
+---
+
+<Base titulo={`#${tag}`}>
+  <p class="meta"><a href={url('/etiquetas/')}>Etiquetas</a></p>
+  <h1>#{tag}</h1>
+  <ListaNotas nodos={nodos} tipo />
+</Base>

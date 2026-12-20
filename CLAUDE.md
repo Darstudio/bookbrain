@@ -19,10 +19,12 @@ Jardín digital literario de Diego: fichas de libros, personajes, lugares, conce
 | `pnpm build` | Build estático en `dist/`. Falla si un frontmatter no cumple su esquema o si una `reference()` apunta a un slug que no existe |
 | `pnpm check` | Revisa tipos y esquemas (`astro check`) |
 | `pnpm preview` | Sirve el `dist/` ya construido |
+| `pnpm enlaces` | Falla con wikilinks ambiguos o referencias rotas; reporta los enlaces por plantar y las notas huérfanas |
+| `pnpm nueva-ficha <libro\|personaje\|lugar\|concepto> "Título"` | Crea la ficha desde su plantilla, como `semilla` y con fecha de hoy |
 
-Fase 2: `pnpm enlaces` (wikilinks rotos y notas huérfanas).
+Comandos de Claude Code en `.claude/commands/`: `/nueva-ficha` y `/registrar-lectura`.
 
-**Regla de cierre:** antes de cada commit se corren `pnpm check` y `pnpm build` (y `pnpm enlaces` cuando exista). No se hace commit si alguno falla.
+**Regla de cierre:** antes de cada commit se corren `pnpm enlaces`, `pnpm check` y `pnpm build`. No se hace commit si alguno falla.
 
 ## Colecciones
 
@@ -38,13 +40,13 @@ Fase 2: `pnpm enlaces` (wikilinks rotos y notas huérfanas).
 
 Campos comunes a toda nota en prosa: `titulo`, `madurez`, `plantada`, `cuidada?`, `etiquetas`, `alias`, `resumen?` (máximo 280 caracteres).
 
-Las relaciones se declaran en un solo lado. Por ejemplo, basta con que el libro liste `personajes: [kvothe]`; los backlinks (fase 2) se calculan en el build.
+Las relaciones se declaran en un solo lado. Por ejemplo, basta con que el libro liste `personajes: [kvothe]`; los backlinks se calculan en el build.
 
 ## Reglas
 
 - **Slugs:** el slug es el nombre del archivo. Va en minúscula, con guiones y sin tildes ni eñes (`cien-anos-de-soledad.md`), y no se repite dentro de su colección. Las etiquetas siguen la misma regla.
 - **Madurez:** `semilla` (idea o apunte rápido), `brote` (ya tiene estructura y algunos enlaces) o `arbol` (nota trabajada y estable). Una ficha nueva empieza como `semilla`, con `plantada` en la fecha de hoy. Cuando se revisa a fondo, se actualiza `cuidada`.
-- **Wikilinks** (fase 2): `[[slug]]` o `[[slug|texto visible]]`. Si el slug existe en dos colecciones, se escribe `[[personajes/kvothe]]`. Un enlace a una nota que todavía no existe queda "por plantar".
+- **Wikilinks:** `[[slug]]`, `[[slug|texto visible]]` o `[[Alias]]` (el título y los `alias` también resuelven). Primero se busca por slug y después por alias. Si hay dos coincidencias, el build falla y pide la forma explícita `[[personajes/kvothe]]` (pasa hoy con `pedro-paramo` y `don-quijote`, que son libro y personaje). Un enlace a una nota que todavía no existe queda "por plantar". Los `[[...]]` dentro de código no cuentan.
 - **Base path:** todo enlace interno, imagen o audio pasa por `url()` o `media()` de `src/lib/url.ts`. Nunca se escribe `href="/..."` a mano, porque el sitio vive en `/bookbrain`.
 - **Archivos pesados:** van en `public/media/` (`portadas/`, `mapas/`, `audio/`) y se citan sin el prefijo `media/`. Música y mapas con derechos de autor se enlazan con `url`, no se suben.
 - **`biblioteca/`:** guarda los libros digitales de Diego. Está en `.gitignore`. Nunca se hace commit ni se copia nada de esa carpeta a `src/` o `public/`. Se puede leer para tomar notas o citas.
@@ -67,9 +69,14 @@ El repo es `Darstudio/bookbrain`, en la cuenta **personal** de GitHub. Antes de 
 La arquitectura completa está en `ARQUITECTURA.md` (copia del documento original).
 
 1. **Cimientos** (hecha): proyecto, esquemas, layout con tema claro y oscuro, despliegue y tres libros de prueba.
-2. Jardín conectado: wikilinks, `src/lib/grafo.ts`, backlinks, páginas por etiqueta y comandos `/nueva-ficha` y `/registrar-lectura`.
+2. **Jardín conectado** (hecha): wikilinks, `src/lib/grafo.ts`, backlinks, `grafo.json`, páginas por colección y por etiqueta, vista previa con el `resumen` al pasar el cursor, `pnpm enlaces` y comandos `/nueva-ficha` y `/registrar-lectura`.
 3. Exploración: `/grafo` con force-graph y búsqueda con Pagefind.
 4. Mapas y tiempo: MapLibre + OpenFreeMap, Leaflet `CRS.Simple` y líneas de tiempo.
 5. Sonido y pulido: wavesurfer.js, página de inicio, accesibilidad, `/enlazar` y `/podar`.
 
-Decisión pendiente para la fase 2: si los wikilinks se pintan con la función nativa de Sätteri (el procesador de Markdown de Astro 7) o con un plugin MDAST propio. Hay que confirmar si la opción nativa resuelve el `base` y los `alias`.
+## Cómo funcionan los enlaces
+
+- **Pintar wikilinks:** plugin MDAST propio para Sätteri (`src/lib/plugin-wikilinks.ts`, registrado en `astro.config.mjs`; MDX lo hereda). La opción nativa `features.wikilinks` de Sätteri se descartó porque genera `<a href="slug">` relativo, sin `base`, sin colecciones ni alias, e igual a un enlace normal.
+- **Resolver:** `src/lib/wikilinks.ts` es código puro, compartido por el plugin, el grafo y los scripts. Por eso sus imports llevan extensión `.ts` (Node los ejecuta sin compilar).
+- **Grafo y backlinks:** `src/lib/grafo.ts` (puro) arma nodos y aristas desde el frontmatter y desde los `[[...]]` del cuerpo. `src/lib/jardin.ts` lo alimenta con `getCollection` una vez por build. `src/lib/disco.ts` lee las notas desde disco para el plugin y para `pnpm enlaces`.
+- Para que un campo nuevo de `reference()` cuente en el grafo, se agrega también en `CAMPOS` de `src/lib/grafo.ts`.

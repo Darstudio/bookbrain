@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListaNotas from '../../components/astro/ListaNotas.astro';
+import { jardin, NOMBRES } from '../../lib/jardin';
+import { COLECCIONES_NOTA, type ColeccionNota } from '../../lib/wikilinks';
+
+export function getStaticPaths() {
+  return COLECCIONES_NOTA.map((coleccion) => ({ params: { coleccion } }));
+}
+
+const coleccion = Astro.params.coleccion as ColeccionNota;
+const { grafo } = await jardin();
+const nodos = grafo.nodos
+  .filter((n) => n.coleccion === coleccion)
+  .sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'));
+---
+
+<Base titulo={NOMBRES[coleccion].plural}>
+  <h1>{NOMBRES[coleccion].plural}</h1>
+  {nodos.length > 0 ? <ListaNotas nodos={nodos} /> : <p class="meta">Todavía no hay fichas aquí.</p>}
+</Base>

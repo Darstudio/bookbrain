@@ -1,0 +1,100 @@
+---
+/*
+ * Cabecera de una ficha: datos propios de su colección, madurez, fechas
+ * y las relaciones que la ficha declara en su frontmatter.
+ */
+import type { Grafo } from '../../lib/grafo';
+import { CAMPOS_VISIBLES, fecha, type EntradaNota } from '../../lib/jardin';
+import { url } from '../../lib/url';
+import ListaEnlaces from './ListaEnlaces.astro';
+import Madurez from './Madurez.astro';
+
+interface Props {
+  entrada: EntradaNota;
+  grafo: Grafo;
+}
+
+const { entrada, grafo } = Astro.props;
+const id = `${entrada.collection}/${entrada.id}`;
+
+const lineas: string[] = [];
+if (entrada.collection === 'libros') {
+  const d = entrada.data;
+  const estado = { pendiente: 'Pendiente', leyendo: 'Leyendo', leido: 'Leído', abandonado: 'Abandonado' }[
+    d.estado_lectura
+  ];
+  let l = d.autoria.join(', ');
+  if (d.anio) l += ` · ${d.anio}`;
+  l += ` · ${estado}`;
+  if (d.valoracion) l += ` · ${'★'.repeat(d.valoracion)}${'☆'.repeat(5 - d.valoracion)}`;
+  lineas.push(l);
+  if (d.saga) lineas.push(`${d.saga.nombre}, libro ${d.saga.orden}`);
+  if (d.edicion_leida) lineas.push(`Edición leída: ${d.edicion_leida}`);
+} else if (entrada.collection === 'lugares') {
+  const d = entrada.data;
+  lineas.push(
+    d.real
+      ? `Lugar real${d.coordenadas ? ` · ${d.coordenadas.lat.toFixed(2)}, ${d.coordenadas.lng.toFixed(2)}` : ''}`
+      : 'Lugar ficticio',
+  );
+}
+
+const d = entrada.data;
+const salientes = (grafo.salientes.get(id) ?? []).filter((a) => a.campo !== 'mencion');
+const campos = [...new Set(salientes.map((a) => a.campo))];
+const grupos = campos.map((c) => ({
+  titulo: CAMPOS_VISIBLES[c] ?? c,
+  aristas: salientes.filter((a) => a.campo === c),
+}));
+---
+
+<header class="ficha">
+  <h1>{d.titulo}</h1>
+  {lineas.map((l) => <p class="meta">{l}</p>)}
+  {d.alias.length > 0 && <p class="meta">También: {d.alias.join(', ')}</p>}
+  <p class="meta">
+    <Madurez nivel={d.madurez} /> Plantada el {fecha(d.plantada)}
+    {d.cuidada && ` · cuidada el ${fecha(d.cuidada)}`}
+  </p>
+  {
+    d.etiquetas.length > 0 && (
+      <p class="meta etiquetas">
+        {d.etiquetas.map((e) => (
+          <a href={url(`/etiquetas/${e}/`)}>#{e}</a>
+        ))}
+      </p>
+    )
+  }
+  {
+    grupos.length > 0 && (
+      <div class="relaciones">
+        <ListaEnlaces grupos={grupos} grafo={grafo} lado="destino" />
+      </div>
+    )
+  }
+</header>
+
+<style>
+  .ficha h1 {
+    margin-bottom: 0.5rem;
+  }
+  .ficha .meta {
+    margin: 0.25rem 0;
+  }
+  .etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .etiquetas a {
+    text-decoration: none;
+  }
+  .relaciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0 1.5rem;
+    margin-top: 0.75rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid var(--borde);
+  }
+</style>

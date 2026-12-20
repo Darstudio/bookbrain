@@ -1,0 +1,53 @@
+---
+import type { Nodo } from '../../lib/grafo';
+import { url } from '../../lib/url';
+import Madurez from './Madurez.astro';
+
+interface Props {
+  nodos: Nodo[];
+  /** Muestra el tipo de nota delante del título. */
+  tipo?: boolean;
+}
+
+const { nodos, tipo = false } = Astro.props;
+const singular: Record<string, string> = {
+  libros: 'libro',
+  personajes: 'personaje',
+  lugares: 'lugar',
+  conceptos: 'concepto',
+};
+---
+
+<ul class="lista">
+  {
+    nodos.map((n) => (
+      <li>
+        {tipo && <span class="meta tipo">{singular[n.coleccion]}</span>}
+        <a href={url(n.ruta)}>{n.titulo}</a>
+        <Madurez nivel={n.madurez as 'semilla' | 'brote' | 'arbol'} />
+        {n.resumen && <p class="meta">{n.resumen}</p>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .lista {
+    list-style: none;
+    padding: 0;
+  }
+  .lista li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--borde);
+  }
+  .lista li p {
+    margin: 0.25rem 0 0;
+  }
+  .lista :global(.madurez) {
+    margin-left: 0.5rem;
+  }
+  .tipo {
+    display: inline-block;
+    min-width: 5.5rem;
+  }
+</style>

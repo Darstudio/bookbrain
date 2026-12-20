@@ -95,3 +95,21 @@ h3 {
 .madurez-semilla { color: var(--semilla); }
 .madurez-brote { color: var(--brote); }
 .madurez-arbol { color: var(--arbol); }
+
+/* Wikilinks: enlace resuelto y nota todavía por plantar. */
+a.wikilink {
+  text-decoration-style: dotted;
+}
+a.wikilink:hover {
+  text-decoration-style: solid;
+}
+.por-plantar {
+  font-style: normal;
+  color: var(--texto-suave);
+  border-bottom: 1px dashed var(--semilla);
+  cursor: help;
+}
+.por-plantar::after {
+  content: ' 🌱';
+  font-size: 0.75em;
+}

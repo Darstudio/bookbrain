@@ -1,0 +1,36 @@
+---
+/* Una sola ruta para las cuatro colecciones en prosa: /libros/x/, /personajes/x/, ... */
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FichaMeta from '../../components/astro/FichaMeta.astro';
+import Backlinks from '../../components/astro/Backlinks.astro';
+import { jardin, type EntradaNota } from '../../lib/jardin';
+
+export async function getStaticPaths() {
+  const { entradas } = await jardin();
+  return entradas.map((entrada) => ({
+    params: { coleccion: entrada.collection, slug: entrada.id },
+    props: { entrada },
+  }));
+}
+
+const { entrada } = Astro.props as { entrada: EntradaNota };
+const { grafo } = await jardin();
+const { Content } = await render(entrada);
+---
+
+<Base titulo={entrada.data.titulo} descripcion={entrada.data.resumen}>
+  <article class="nota">
+    <FichaMeta entrada={entrada} grafo={grafo} />
+    <div class="cuerpo">
+      <Content />
+    </div>
+  </article>
+  <Backlinks id={`${entrada.collection}/${entrada.id}`} grafo={grafo} />
+</Base>
+
+<style>
+  .cuerpo {
+    margin-top: 1.5rem;
+  }
+</style>

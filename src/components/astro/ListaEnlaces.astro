@@ -1,0 +1,64 @@
+---
+/*
+ * Lista de aristas agrupadas por un título, con el nodo del otro extremo.
+ * `lado` dice qué extremo de la arista se muestra.
+ */
+import type { Arista, Grafo } from '../../lib/grafo';
+import { nodoPorId } from '../../lib/jardin';
+import { url } from '../../lib/url';
+import Madurez from './Madurez.astro';
+
+interface Props {
+  grupos: { titulo: string; aristas: Arista[] }[];
+  grafo: Grafo;
+  lado: 'origen' | 'destino';
+}
+
+const { grupos, grafo, lado } = Astro.props;
+---
+
+{
+  grupos.map(({ titulo, aristas }) => (
+    <section class="grupo">
+      <h3>{titulo}</h3>
+      <ul>
+        {aristas.map((a) => {
+          const n = nodoPorId(grafo, a[lado]);
+          if (!n) return null;
+          const nota = a.campo === 'mencion' ? 'mención' : a.detalle;
+          return (
+            <li>
+              <a class={`wikilink wikilink-${n.coleccion}`} href={url(n.ruta)} title={n.resumen ?? n.titulo}>
+                {n.titulo}
+              </a>
+              {nota && <span class="meta"> · {nota}</span>}
+              <Madurez nivel={n.madurez as 'semilla' | 'brote' | 'arbol'} />
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))
+}
+
+<style>
+  .grupo h3 {
+    font-family: var(--fuente-ui);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--texto-suave);
+    margin: 1rem 0 0.25rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    padding: 0.2rem 0;
+  }
+  li :global(.madurez) {
+    margin-left: 0.5rem;
+  }
+</style>

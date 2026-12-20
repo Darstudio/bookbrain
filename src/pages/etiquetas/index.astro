@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { jardin } from '../../lib/jardin';
+import { url } from '../../lib/url';
+
+const { grafo } = await jardin();
+const conteo = new Map<string, number>();
+for (const n of grafo.nodos) for (const e of n.etiquetas) conteo.set(e, (conteo.get(e) ?? 0) + 1);
+const etiquetas = [...conteo].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'));
+---
+
+<Base titulo="Etiquetas">
+  <h1>Etiquetas</h1>
+  <ul class="nube">
+    {
+      etiquetas.map(([e, n]) => (
+        <li>
+          <a href={url(`/etiquetas/${e}/`)}>#{e}</a> <span class="meta">{n}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .nube {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+  .nube a {
+    text-decoration: none;
+  }
+</style>

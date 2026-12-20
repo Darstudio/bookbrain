@@ -32,7 +32,11 @@ const tituloCompleto = titulo ? `${titulo} · Bookbrain` : 'Bookbrain';
     <header class="contenedor cabecera">
       <a class="marca" href={url('/')}>Bookbrain</a>
       <nav>
-        <a href={url('/')}>Libros</a>
+        <a href={url('/libros/')}>Libros</a>
+        <a href={url('/personajes/')}>Personajes</a>
+        <a href={url('/lugares/')}>Lugares</a>
+        <a href={url('/conceptos/')}>Conceptos</a>
+        <a href={url('/etiquetas/')}>Etiquetas</a>
       </nav>
       <TemaToggle client:load />
     </header>
@@ -49,7 +53,8 @@ const tituloCompleto = titulo ? `${titulo} · Bookbrain` : 'Bookbrain';
   .cabecera {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
     padding-top: 1.25rem;
     padding-bottom: 1.25rem;
     font-family: var(--fuente-ui);
@@ -60,8 +65,19 @@ const tituloCompleto = titulo ? `${titulo} · Bookbrain` : 'Bookbrain';
     color: var(--texto);
     margin-right: auto;
   }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+  }
   nav a {
     text-decoration: none;
+  }
+  @media (max-width: 40rem) {
+    nav {
+      order: 3;
+      flex-basis: 100%;
+    }
   }
   .pie {
     margin-top: 4rem;

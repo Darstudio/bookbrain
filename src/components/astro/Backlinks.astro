@@ -1,0 +1,61 @@
+---
+/*
+ * Panel "Enlazan aquí": todas las aristas que llegan a esta nota,
+ * vengan del frontmatter de otra ficha o de un [[wikilink]] en su texto.
+ */
+import type { Grafo } from '../../lib/grafo';
+import { NOMBRES } from '../../lib/jardin';
+import type { ColeccionNota } from '../../lib/wikilinks';
+import ListaEnlaces from './ListaEnlaces.astro';
+
+interface Props {
+  id: string;
+  grafo: Grafo;
+}
+
+const { id, grafo } = Astro.props;
+const entrantes = grafo.entrantes.get(id) ?? [];
+
+// Una sola entrada por nota de origen, juntando los motivos (ficha y mención).
+const porOrigen = new Map<string, (typeof entrantes)[number]>();
+for (const a of entrantes) {
+  const previa = porOrigen.get(a.origen);
+  if (!previa) {
+    porOrigen.set(a.origen, { ...a });
+  } else if (a.detalle && !previa.detalle) {
+    previa.detalle = a.detalle;
+  }
+}
+
+const grupos = (Object.keys(NOMBRES) as ColeccionNota[])
+  .map((c) => ({
+    titulo: NOMBRES[c].plural,
+    aristas: [...porOrigen.values()].filter((a) => a.origen.startsWith(`${c}/`)),
+  }))
+  .filter((g) => g.aristas.length > 0);
+---
+
+<aside class="backlinks" aria-labelledby="titulo-backlinks">
+  <h2 id="titulo-backlinks">Enlazan aquí</h2>
+  {
+    grupos.length > 0 ? (
+      <ListaEnlaces grupos={grupos} grafo={grafo} lado="origen" />
+    ) : (
+      <p class="meta">Todavía ninguna nota enlaza a esta. Está esperando conexiones.</p>
+    )
+  }
+</aside>
+
+<style>
+  .backlinks {
+    margin-top: 3rem;
+    padding: 1rem 1.25rem;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 0.5rem;
+  }
+  .backlinks h2 {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+</style>

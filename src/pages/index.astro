@@ -1,46 +1,34 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Madurez from '../components/astro/Madurez.astro';
+import ListaNotas from '../components/astro/ListaNotas.astro';
+import { jardin, NOMBRES } from '../lib/jardin';
 import { url } from '../lib/url';
+import { COLECCIONES_NOTA } from '../lib/wikilinks';
 
-const libros = (await getCollection('libros')).sort(
-  (a, b) => b.data.plantada.valueOf() - a.data.plantada.valueOf(),
-);
+const { grafo, entradas } = await jardin();
+const plantada = new Map(entradas.map((e) => [`${e.collection}/${e.id}`, e.data.plantada.valueOf()]));
+const libros = grafo.nodos
+  .filter((n) => n.coleccion === 'libros')
+  .sort((a, b) => (plantada.get(b.id) ?? 0) - (plantada.get(a.id) ?? 0));
+const conteo = COLECCIONES_NOTA.map((c) => ({
+  c,
+  n: grafo.nodos.filter((n) => n.coleccion === c).length,
+}));
 ---
 
 <Base>
   <h1>Bookbrain</h1>
   <p>Un jardín digital de lecturas: fichas de libros, personajes, lugares e ideas que crecen y se conectan.</p>
+  <p class="meta">
+    {conteo.map(({ c, n }, i) => (
+      <>
+        {i > 0 && ' · '}
+        <a href={url(`/${c}/`)}>{n} {NOMBRES[c].plural.toLowerCase()}</a>
+      </>
+    ))}
+    {' · '}{grafo.aristas.length} conexiones · {grafo.porPlantar.length} por plantar
+  </p>
 
   <h2>Libros</h2>
-  <ul class="lista">
-    {
-      libros.map((libro) => (
-        <li>
-          <a href={url(`/libros/${libro.id}/`)}>{libro.data.titulo}</a>
-          <span class="meta"> · {libro.data.autoria.join(', ')}</span>
-          <Madurez nivel={libro.data.madurez} />
-          {libro.data.resumen && <p class="meta">{libro.data.resumen}</p>}
-        </li>
-      ))
-    }
-  </ul>
+  <ListaNotas nodos={libros} />
 </Base>
-
-<style>
-  .lista {
-    list-style: none;
-    padding: 0;
-  }
-  .lista li {
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--borde);
-  }
-  .lista li p {
-    margin: 0.25rem 0 0;
-  }
-  .lista .madurez {
-    margin-left: 0.5rem;
-  }
-</style>
