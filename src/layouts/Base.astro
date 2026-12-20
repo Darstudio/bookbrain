@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import TemaToggle from '../components/islas/TemaToggle.svelte';
+import { url } from '../lib/url';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+}
+
+const { titulo, descripcion = 'Jardín digital literario de Diego' } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} · Bookbrain` : 'Bookbrain';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <title>{tituloCompleto}</title>
+    <script is:inline>
+      // Aplica el tema guardado antes de pintar, para evitar el destello.
+      try {
+        const t = localStorage.getItem('tema');
+        if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.tema = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="contenedor cabecera">
+      <a class="marca" href={url('/')}>Bookbrain</a>
+      <nav>
+        <a href={url('/')}>Libros</a>
+      </nav>
+      <TemaToggle client:load />
+    </header>
+    <main class="contenedor">
+      <slot />
+    </main>
+    <footer class="contenedor pie meta">
+      Un jardín que crece leyendo.
+    </footer>
+  </body>
+</html>
+
+<style>
+  .cabecera {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    font-family: var(--fuente-ui);
+  }
+  .marca {
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--texto);
+    margin-right: auto;
+  }
+  nav a {
+    text-decoration: none;
+  }
+  .pie {
+    margin-top: 4rem;
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid var(--borde);
+  }
+</style>

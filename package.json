@@ -1,0 +1,25 @@
+{
+  "name": "bookbrain",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Jardín digital literario",
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/svelte": "^9.1.7",
+    "astro": "^7.5.2",
+    "svelte": "^5.62.0",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12"
+  }
+}

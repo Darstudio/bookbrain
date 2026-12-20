@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Madurez from '../components/astro/Madurez.astro';
+import { url } from '../lib/url';
+
+const libros = (await getCollection('libros')).sort(
+  (a, b) => b.data.plantada.valueOf() - a.data.plantada.valueOf(),
+);
+---
+
+<Base>
+  <h1>Bookbrain</h1>
+  <p>Un jardín digital de lecturas: fichas de libros, personajes, lugares e ideas que crecen y se conectan.</p>
+
+  <h2>Libros</h2>
+  <ul class="lista">
+    {
+      libros.map((libro) => (
+        <li>
+          <a href={url(`/libros/${libro.id}/`)}>{libro.data.titulo}</a>
+          <span class="meta"> · {libro.data.autoria.join(', ')}</span>
+          <Madurez nivel={libro.data.madurez} />
+          {libro.data.resumen && <p class="meta">{libro.data.resumen}</p>}
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .lista {
+    list-style: none;
+    padding: 0;
+  }
+  .lista li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--borde);
+  }
+  .lista li p {
+    margin: 0.25rem 0 0;
+  }
+  .lista .madurez {
+    margin-left: 0.5rem;
+  }
+</style>

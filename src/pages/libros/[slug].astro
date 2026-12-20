@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Madurez from '../../components/astro/Madurez.astro';
+
+export async function getStaticPaths() {
+  const libros = await getCollection('libros');
+  return libros.map((libro) => ({ params: { slug: libro.id }, props: { libro } }));
+}
+
+const { libro } = Astro.props;
+const { Content } = await render(libro);
+const d = libro.data;
+const fecha = (f: Date) =>
+  f.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const estado = { pendiente: 'Pendiente', leyendo: 'Leyendo', leido: 'Leído', abandonado: 'Abandonado' }[
+  d.estado_lectura
+];
+---
+
+<Base titulo={d.titulo} descripcion={d.resumen}>
+  <article>
+    <header>
+      <h1>{d.titulo}</h1>
+      <p class="meta">
+        {d.autoria.join(', ')}{d.anio && ` · ${d.anio}`} · {estado}
+        {d.valoracion && ` · ${'★'.repeat(d.valoracion)}${'☆'.repeat(5 - d.valoracion)}`}
+      </p>
+      <p class="meta">
+        <Madurez nivel={d.madurez} /> Plantada el {fecha(d.plantada)}
+        {d.cuidada && ` · cuidada el ${fecha(d.cuidada)}`}
+      </p>
+      {d.saga && <p class="meta">{d.saga.nombre}, libro {d.saga.orden}</p>}
+    </header>
+    <Content />
+    {
+      d.etiquetas.length > 0 && (
+        <p class="meta">Etiquetas: {d.etiquetas.map((e) => `#${e}`).join(' ')}</p>
+      )
+    }
+  </article>
+</Base>

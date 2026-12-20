@@ -1,0 +1,9 @@
+---
+interface Props {
+  nivel: 'semilla' | 'brote' | 'arbol';
+}
+const { nivel } = Astro.props;
+const etiqueta = { semilla: '🌱 semilla', brote: '🌿 brote', arbol: '🌳 árbol' }[nivel];
+---
+
+<span class={`madurez madurez-${nivel}`}>{etiqueta}</span>

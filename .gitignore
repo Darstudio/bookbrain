@@ -1,0 +1,14 @@
+# dependencias y build
+node_modules/
+dist/
+.astro/
+
+# libros digitales personales (nunca se publican)
+biblioteca/
+
+# entorno
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log

@@ -1,0 +1,8 @@
+titulo: 
+tipo: ficticio              # real | ficticio
+imagen: mapas/<slug>.webp   # solo ficticio
+dimensiones: { ancho: 0, alto: 0 }
+# centro: { lat: 0, lng: 0 } # solo real
+zoom: 1
+pines: []                   # - { lugar: <slug>, x: 0, y: 0 }
+rutas: []

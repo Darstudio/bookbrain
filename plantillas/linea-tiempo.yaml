@@ -1,0 +1,8 @@
+titulo: 
+eje: narrativo              # narrativo | historico
+eventos:
+  - orden: 10               # deja huecos de 10
+    titulo: 
+    fecha_texto: 
+    libro: 
+    personajes: []
