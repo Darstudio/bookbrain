@@ -2,13 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import ListaNotas from '../../components/astro/ListaNotas.astro';
 import { jardin, NOMBRES } from '../../lib/jardin';
-import { COLECCIONES_NOTA, type ColeccionNota } from '../../lib/wikilinks';
+import { COLECCIONES, type Coleccion } from '../../lib/wikilinks';
 
 export function getStaticPaths() {
-  return COLECCIONES_NOTA.map((coleccion) => ({ params: { coleccion } }));
+  return COLECCIONES.map((coleccion) => ({ params: { coleccion } }));
 }
 
-const coleccion = Astro.params.coleccion as ColeccionNota;
+const coleccion = Astro.params.coleccion as Coleccion;
 const { grafo } = await jardin();
 const nodos = grafo.nodos
   .filter((n) => n.coleccion === coleccion)

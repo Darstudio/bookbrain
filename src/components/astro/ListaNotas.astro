@@ -15,6 +15,8 @@ const singular: Record<string, string> = {
   personajes: 'personaje',
   lugares: 'lugar',
   conceptos: 'concepto',
+  mapas: 'mapa',
+  lineas: 'línea',
 };
 ---
 
@@ -24,7 +26,7 @@ const singular: Record<string, string> = {
       <li>
         {tipo && <span class="meta tipo">{singular[n.coleccion]}</span>}
         <a href={url(n.ruta)}>{n.titulo}</a>
-        <Madurez nivel={n.madurez as 'semilla' | 'brote' | 'arbol'} />
+        {n.madurez && <Madurez nivel={n.madurez as 'semilla' | 'brote' | 'arbol'} />}
         {n.resumen && <p class="meta">{n.resumen}</p>}
       </li>
     ))

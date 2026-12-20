@@ -8,4 +8,4 @@ etiquetas: [espana]
 resumen: La llanura de Castilla donde vive Alonso Quijano y por donde sale a buscar aventuras.
 ---
 
-Es el único lugar real del jardín por ahora, así que me sirve para probar el mapa de [[el-quijote|El Quijote]] en la fase 4.
+La llanura de [[el-quijote|El Quijote]]. Mientras lo leo voy armando la [[ruta-del-quijote]] con los pueblos que la tradición asocia al libro.

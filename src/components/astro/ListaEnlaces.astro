@@ -32,7 +32,7 @@ const { grupos, grafo, lado } = Astro.props;
                 {n.titulo}
               </a>
               {nota && <span class="meta"> · {nota}</span>}
-              <Madurez nivel={n.madurez as 'semilla' | 'brote' | 'arbol'} />
+              {n.madurez && <Madurez nivel={n.madurez as 'semilla' | 'brote' | 'arbol'} />}
             </li>
           );
         })}

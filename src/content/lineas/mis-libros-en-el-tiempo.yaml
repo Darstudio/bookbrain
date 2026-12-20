@@ -1,0 +1,26 @@
+titulo: Mis libros en el tiempo
+eje: historico
+eventos:
+  - orden: 10
+    titulo: Sale la primera parte del Quijote
+    fecha: 1605-01-01
+    fecha_texto: 1605, Madrid
+    libro: don-quijote
+  - orden: 20
+    titulo: Rulfo publica Pedro Páramo
+    fecha: 1955-03-01
+    fecha_texto: 1955, México
+    libro: pedro-paramo
+  - orden: 30
+    titulo: Sale Cien años de soledad
+    fecha: 1967-05-30
+    fecha_texto: 30 de mayo de 1967, Buenos Aires
+    libro: cien-anos-de-soledad
+  - orden: 40
+    titulo: Leo Pedro Páramo en una semana
+    fecha: 2026-10-01
+    libro: pedro-paramo
+  - orden: 50
+    titulo: Empiezo Cien años de soledad
+    fecha: 2026-12-01
+    libro: cien-anos-de-soledad

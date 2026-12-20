@@ -1,0 +1,46 @@
+titulo: Línea de Macondo
+eje: narrativo
+eventos:
+  - orden: 10
+    titulo: Los Buendía salen de Riohacha
+    capitulo: 2
+    libro: cien-anos-de-soledad
+    personajes: [jose-arcadio-buendia, ursula-iguaran]
+    lugar: riohacha
+    nota: Después de la muerte de Prudencio Aguilar cruzan la sierra con otras familias.
+  - orden: 20
+    titulo: Fundan Macondo junto al río
+    capitulo: 2
+    libro: cien-anos-de-soledad
+    personajes: [jose-arcadio-buendia, ursula-iguaran]
+    lugar: macondo
+  - orden: 30
+    titulo: Llegan los gitanos con los imanes
+    capitulo: 1
+    libro: cien-anos-de-soledad
+    personajes: [melquiades, jose-arcadio-buendia]
+    lugar: macondo
+  - orden: 40
+    titulo: La expedición encuentra un galeón en la selva
+    capitulo: 1
+    libro: cien-anos-de-soledad
+    personajes: [jose-arcadio-buendia]
+    lugar: el-galeon
+  - orden: 50
+    titulo: El padre lleva a los niños a conocer el hielo
+    capitulo: 1
+    libro: cien-anos-de-soledad
+    personajes: [jose-arcadio-buendia, aureliano-buendia]
+    lugar: macondo
+    nota: Es lo que el coronel recuerda en la primera frase del libro.
+  - orden: 60
+    titulo: La peste del insomnio
+    capitulo: 3
+    libro: cien-anos-de-soledad
+    lugar: macondo
+    nota: Pegan letreros con el nombre de cada cosa para no olvidarla.
+  - orden: 70
+    titulo: Aureliano frente al pelotón de fusilamiento
+    libro: cien-anos-de-soledad
+    personajes: [aureliano-buendia]
+    nota: La primera frase del libro salta hasta aquí. Todavía no sé en qué capítulo ocurre.

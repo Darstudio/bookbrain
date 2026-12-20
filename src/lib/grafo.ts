@@ -85,6 +85,15 @@ const CAMPOS: Record<string, { campo: string; coleccion: string; sub?: string; d
     { campo: 'libros', coleccion: 'libros' },
     { campo: 'relacionados', coleccion: 'conceptos' },
   ],
+  mapas: [
+    { campo: 'pines', coleccion: 'lugares', sub: 'lugar' },
+    { campo: 'rutas', coleccion: 'libros', sub: 'libro', detalle: 'titulo' },
+  ],
+  lineas: [
+    { campo: 'eventos', coleccion: 'libros', sub: 'libro' },
+    { campo: 'eventos', coleccion: 'personajes', sub: 'personajes' },
+    { campo: 'eventos', coleccion: 'lugares', sub: 'lugar' },
+  ],
 };
 
 /** Una referencia puede llegar como slug (disco) o como { collection, id } (Astro). */
@@ -105,7 +114,8 @@ export function construirGrafo(notas: NotaFuente[]): Grafo {
     coleccion: n.coleccion,
     slug: n.id,
     titulo: String(n.data.titulo ?? n.id),
-    madurez: String(n.data.madurez ?? 'semilla'),
+    // Mapas y líneas no tienen madurez.
+    madurez: typeof n.data.madurez === 'string' ? n.data.madurez : '',
     etiquetas: comoLista(n.data.etiquetas).map(String),
     resumen: typeof n.data.resumen === 'string' ? n.data.resumen : undefined,
     ruta: rutaNota(n.coleccion, n.id),
@@ -128,21 +138,29 @@ export function construirGrafo(notas: NotaFuente[]): Grafo {
   for (const nota of notas) {
     const origen = `${nota.coleccion}/${nota.id}`;
 
+    const yaVistas = new Set<string>();
     for (const def of CAMPOS[nota.coleccion] ?? []) {
       for (const item of comoLista(nota.data[def.campo])) {
-        const ref = def.sub ? (item as Record<string, unknown>)?.[def.sub] : item;
-        const slug = idDe(ref);
-        if (!slug) continue;
-        const destino = `${def.coleccion}/${slug}`;
-        // Mapas, líneas y audios todavía no tienen página (fase 4 y 5): se omiten sin error.
-        if (!existe.has(destino)) {
-          if (CAMPOS[def.coleccion]) rotas.push({ origen, destino, archivo: nota.archivo });
-          continue;
+        // Con `sub` la referencia está dentro del objeto y puede ser una lista (eventos.personajes).
+        const refs = def.sub ? comoLista((item as Record<string, unknown>)?.[def.sub]) : [item];
+        for (const ref of refs) {
+          const slug = idDe(ref);
+          if (!slug) continue;
+          const destino = `${def.coleccion}/${slug}`;
+          // Los audios todavía no tienen página (fase 5): se omiten sin error.
+          if (!existe.has(destino)) {
+            if (CAMPOS[def.coleccion]) rotas.push({ origen, destino, archivo: nota.archivo });
+            continue;
+          }
+          // Una línea de tiempo nombra muchas veces al mismo personaje: una sola arista basta.
+          const clave = `${def.campo}>${destino}`;
+          if (yaVistas.has(clave)) continue;
+          yaVistas.add(clave);
+          const detalle = def.detalle
+            ? String((item as Record<string, unknown>)?.[def.detalle] ?? '') || undefined
+            : undefined;
+          aristas.push({ origen, destino, campo: def.campo, detalle });
         }
-        const detalle = def.detalle
-          ? String((item as Record<string, unknown>)?.[def.detalle] ?? '') || undefined
-          : undefined;
-        aristas.push({ origen, destino, campo: def.campo, detalle });
       }
     }
 

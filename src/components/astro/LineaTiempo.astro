@@ -1,0 +1,174 @@
+---
+/*
+ * Línea de tiempo sin JavaScript.
+ *   - Eje narrativo: ordena por `orden` (el orden de la historia, no el del libro).
+ *   - Eje histórico: ordena por fecha y marca cuánto tiempo pasa entre eventos,
+ *     para que 1605 y 1967 no queden pegados ni separados por metros de nada.
+ */
+import type { CollectionEntry } from 'astro:content';
+import type { Grafo } from '../../lib/grafo';
+import { fecha, nodoPorId } from '../../lib/jardin';
+import { url } from '../../lib/url';
+
+interface Props {
+  linea: CollectionEntry<'lineas'>;
+  grafo: Grafo;
+}
+
+const { linea, grafo } = Astro.props;
+const historico = linea.data.eje === 'historico';
+const eventos = [...linea.data.eventos].sort((a, b) =>
+  historico && a.fecha && b.fecha ? a.fecha.valueOf() - b.fecha.valueOf() : a.orden - b.orden,
+);
+
+const enlace = (coleccion: string, id?: string) => {
+  const n = id ? nodoPorId(grafo, `${coleccion}/${id}`) : undefined;
+  return n && { titulo: n.titulo, url: url(n.ruta), coleccion };
+};
+
+function distancia(a?: Date | null, b?: Date | null): string | undefined {
+  if (!a || !b) return undefined;
+  const meses = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + (b.getUTCMonth() - a.getUTCMonth());
+  if (meses < 1) return undefined;
+  if (meses < 12) return `${meses} ${meses === 1 ? 'mes' : 'meses'} después`;
+  const anios = Math.round(meses / 12);
+  return `${anios} ${anios === 1 ? 'año' : 'años'} después`;
+}
+
+const filas = eventos.map((e, i) => ({
+  e,
+  cuando: historico
+    ? (e.fecha_texto ?? (e.fecha ? fecha(e.fecha) : undefined))
+    : e.fecha_texto,
+  hueco: historico && i > 0 ? distancia(eventos[i - 1].fecha, e.fecha) : undefined,
+  vinculos: [
+    enlace('libros', e.libro?.id),
+    ...e.personajes.map((p) => enlace('personajes', p.id)),
+    enlace('lugares', e.lugar?.id ?? undefined),
+  ].filter((v): v is NonNullable<typeof v> => !!v),
+}));
+---
+
+<ol class={`linea ${historico ? 'historica' : 'narrativa'}`}>
+  {
+    filas.map(({ e, cuando, hueco, vinculos }) => (
+      <>
+        {hueco && (
+          <li class="hueco meta" aria-hidden="true">
+            {hueco}
+          </li>
+        )}
+        <li class="evento">
+          <div class="marca" aria-hidden="true" />
+          <div class="contenido">
+            <p class="cuando meta">
+              {historico && e.fecha && !cuando?.includes(String(e.fecha.getUTCFullYear())) && (
+                <span class="anio">{e.fecha.getUTCFullYear()}</span>
+              )}
+              {cuando && <span class={historico ? 'anio' : undefined}>{cuando}</span>}
+              {e.capitulo && <span>capítulo {e.capitulo}</span>}
+            </p>
+            <h3>{e.titulo}</h3>
+            {e.nota && <p class="nota">{e.nota}</p>}
+            {vinculos.length > 0 && (
+              <p class="vinculos">
+                {vinculos.map((v) => (
+                  <a href={v.url} class={`wikilink wikilink-${v.coleccion}`}>
+                    <span class="chip" style={`background: var(--c-${v.coleccion})`} />
+                    {v.titulo}
+                  </a>
+                ))}
+              </p>
+            )}
+          </div>
+        </li>
+      </>
+    ))
+  }
+</ol>
+
+<style>
+  .linea {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+    position: relative;
+  }
+  /* El eje vertical. */
+  .linea::before {
+    content: '';
+    position: absolute;
+    left: 0.45rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    border-left: 2px solid var(--borde);
+  }
+  .evento {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1rem 1fr;
+    gap: 1rem;
+    padding: 0.5rem 0 1rem;
+  }
+  .marca {
+    width: 0.95rem;
+    height: 0.95rem;
+    margin-top: 0.35rem;
+    border-radius: 50%;
+    background: var(--c-lineas);
+    border: 2px solid var(--fondo);
+    position: relative;
+  }
+  .cuando {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+  }
+  .anio {
+    font-weight: 700;
+    color: var(--texto);
+  }
+  h3 {
+    margin: 0.1rem 0 0.25rem;
+    font-size: 1.1rem;
+  }
+  .nota {
+    margin: 0.25rem 0;
+  }
+  .vinculos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+    margin: 0.35rem 0 0;
+    font-family: var(--fuente-ui);
+    font-size: 0.9rem;
+  }
+  .vinculos a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .chip {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .hueco {
+    position: relative;
+    margin: 0 0 0 2rem;
+    padding: 0.75rem 0;
+    font-style: italic;
+  }
+  .hueco::before {
+    content: '';
+    position: absolute;
+    left: -1.55rem;
+    top: 0;
+    bottom: 0;
+    border-left: 2px dotted var(--texto-suave);
+    background: var(--fondo);
+    width: 0.4rem;
+  }
+</style>

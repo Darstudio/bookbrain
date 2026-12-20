@@ -71,7 +71,7 @@ La arquitectura completa está en `ARQUITECTURA.md` (copia del documento origina
 1. **Cimientos** (hecha): proyecto, esquemas, layout con tema claro y oscuro, despliegue y tres libros de prueba.
 2. **Jardín conectado** (hecha): wikilinks, `src/lib/grafo.ts`, backlinks, `grafo.json`, páginas por colección y por etiqueta, vista previa con el `resumen` al pasar el cursor, `pnpm enlaces` y comandos `/nueva-ficha` y `/registrar-lectura`.
 3. **Exploración** (hecha): `/grafo` con force-graph sobre `grafo.json` (filtros por tipo y madurez, `?nota=<coleccion/slug>` para resaltar una nota), minigrafo "Vecindario" en cada ficha y `/buscar` con Pagefind (filtros por tipo, madurez y libro).
-4. Mapas y tiempo: MapLibre + OpenFreeMap, Leaflet `CRS.Simple` y líneas de tiempo.
+4. **Mapas y tiempo** (hecha): `/mapas/<slug>` con MapLibre + OpenFreeMap (reales) o Leaflet `CRS.Simple` (ficticios), minimapa en cada lugar real, y `/lineas/<slug>` narrativas e históricas.
 5. Sonido y pulido: wavesurfer.js, página de inicio, accesibilidad, `/enlazar` y `/podar`.
 
 ## Cómo funcionan los enlaces
@@ -80,6 +80,15 @@ La arquitectura completa está en `ARQUITECTURA.md` (copia del documento origina
 - **Resolver:** `src/lib/wikilinks.ts` es código puro, compartido por el plugin, el grafo y los scripts. Por eso sus imports llevan extensión `.ts` (Node los ejecuta sin compilar).
 - **Grafo y backlinks:** `src/lib/grafo.ts` (puro) arma nodos y aristas desde el frontmatter y desde los `[[...]]` del cuerpo. `src/lib/jardin.ts` lo alimenta con `getCollection` una vez por build. `src/lib/disco.ts` lee las notas desde disco para el plugin y para `pnpm enlaces`.
 - Para que un campo nuevo de `reference()` cuente en el grafo, se agrega también en `CAMPOS` de `src/lib/grafo.ts`.
+
+## Mapas y líneas de tiempo
+
+- Mapas y líneas también son nodos del grafo, tienen página y se pueden enlazar con `[[slug]]`. Por eso sus slugs no deben repetir el de un lugar o libro (`mapa-de-macondo`, `linea-de-macondo`).
+- **Mapa real** (`MapaReal.svelte`): MapLibre con teselas de OpenFreeMap, sin clave. Estilo `positron` en claro y `dark` en oscuro, con nombres en español cuando la tesela los trae. Las rutas son `[lat, lng]`. El worker de MapLibre se importa con `?url` y se pasa a `setWorkerUrl`, porque Vite no lo copia solo.
+- **Mapa ficticio** (`MapaFicticio.svelte`): Leaflet 1.9 con `CRS.Simple` sobre una imagen de `public/media/mapas/`. Pines y rutas en píxeles `[x, y]` desde la esquina superior izquierda. Solo imágenes propias o con licencia abierta.
+- Los pines salen del YAML del mapa y de los lugares con `en_mapa`. Los arma `src/lib/mapas.ts`.
+- El CSS de MapLibre y Leaflet se carga al montar el mapa (`?url` + `src/lib/css.ts`), no en todas las páginas.
+- **Líneas de tiempo** (`LineaTiempo.astro`): HTML estático, sin JavaScript. El eje narrativo ordena por `orden`; el histórico, por `fecha`, y marca cuánto tiempo pasa entre eventos. Se descartó vis-timeline: pesa mucho para pocas fechas y es difícil de hacer accesible.
 
 ## Grafo visual y búsqueda
 

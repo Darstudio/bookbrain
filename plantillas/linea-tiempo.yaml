@@ -1,8 +1,13 @@
+# El slug no debe repetir el de un libro: usa linea-de-<algo>.
 titulo: 
-eje: narrativo              # narrativo | historico
+eje: narrativo              # narrativo (ordena por `orden`) | historico (ordena por `fecha`)
 eventos:
-  - orden: 10               # deja huecos de 10
+  - orden: 10               # orden en la historia; deja huecos de 10 para insertar
     titulo: 
-    fecha_texto: 
+    # fecha: AAAA-MM-DD     # solo eje historico
+    # fecha_texto:          # cómo se muestra la fecha ("Invierno del año 1", "1605, Madrid")
+    # capitulo: 1
     libro: 
     personajes: []
+    # lugar: <slug>
+    # nota: Una frase de contexto

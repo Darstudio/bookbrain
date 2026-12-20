@@ -1,8 +1,18 @@
+# El slug (nombre del archivo) no debe repetir el de un lugar o libro: usa mapa-de-<lugar> o ruta-de-<algo>.
 titulo: 
 tipo: ficticio              # real | ficticio
-imagen: mapas/<slug>.webp   # solo ficticio
-dimensiones: { ancho: 0, alto: 0 }
-# centro: { lat: 0, lng: 0 } # solo real
-zoom: 1
-pines: []                   # - { lugar: <slug>, x: 0, y: 0 }
+# --- Mapa ficticio (Leaflet): imagen propia o con licencia abierta, en public/media/mapas/
+imagen: mapas/<slug>.svg
+dimensiones: { ancho: 0, alto: 0 }   # tamaño de la imagen en píxeles
+# --- Mapa real (MapLibre + OpenFreeMap)
+# centro: { lat: 0, lng: 0 }
+# zoom: 6
+pines: []
+#   Ficticio: - { lugar: <slug>, x: 0, y: 0 }   # píxeles desde la esquina superior izquierda
+#   Real:     - { lugar: <slug> }               # usa las coordenadas de la ficha; o añade lat/lng
+#   Un lugar también puede ubicarse desde su ficha con en_mapa: { mapa: <slug>, x, y }
 rutas: []
+#   - titulo: 
+#     color: "#b4532a"
+#     puntos: [[0, 0], [0, 0]]   # ficticio: [x, y]; real: [lat, lng]
+#     libro: <slug>

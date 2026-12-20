@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import FichaMeta from '../../components/astro/FichaMeta.astro';
 import Backlinks from '../../components/astro/Backlinks.astro';
 import Grafo from '../../components/islas/Grafo.svelte';
+import MapaReal from '../../components/islas/MapaReal.svelte';
 import { jardin, NOMBRES, nodoPorId, vecindario, type EntradaNota } from '../../lib/jardin';
 import { url } from '../../lib/url';
 
@@ -35,6 +36,8 @@ const libros =
         ),
       ];
 const tipo = NOMBRES[entrada.collection].singular.toLowerCase();
+// Un lugar real lleva su propio minimapa.
+const coords = entrada.collection === 'lugares' && entrada.data.real ? entrada.data.coordenadas : undefined;
 ---
 
 <Base titulo={entrada.data.titulo} descripcion={entrada.data.resumen}>
@@ -47,6 +50,20 @@ const tipo = NOMBRES[entrada.collection].singular.toLowerCase();
     <span data-pagefind-filter={`madurez:${entrada.data.madurez}`} hidden></span>
     {libros.map((l) => <span data-pagefind-filter={`libro:${l}`} hidden></span>)}
     <FichaMeta entrada={entrada} grafo={grafo} />
+    {
+      coords && (
+        <div class="minimapa" data-pagefind-ignore>
+          <MapaReal
+            pines={[{ titulo: entrada.data.titulo, url: url(`/lugares/${entrada.id}/`), lat: coords.lat, lng: coords.lng }]}
+            centro={coords}
+            zoom={8}
+            alto="15rem"
+            etiqueta={`Mapa de ubicación de ${entrada.data.titulo}: ${coords.lat.toFixed(2)}, ${coords.lng.toFixed(2)}`}
+            client:visible
+          />
+        </div>
+      )
+    }
     <div class="cuerpo">
       <Content />
     </div>
@@ -74,6 +91,9 @@ const tipo = NOMBRES[entrada.collection].singular.toLowerCase();
 <style>
   .cuerpo {
     margin-top: 1.5rem;
+  }
+  .minimapa {
+    margin-top: 1rem;
   }
   .vecindario {
     margin-top: 2rem;

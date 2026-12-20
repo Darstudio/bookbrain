@@ -36,6 +36,8 @@ const tituloCompleto = titulo ? `${titulo} · Bookbrain` : 'Bookbrain';
         <a href={url('/personajes/')}>Personajes</a>
         <a href={url('/lugares/')}>Lugares</a>
         <a href={url('/conceptos/')}>Conceptos</a>
+        <a href={url('/mapas/')}>Mapas</a>
+        <a href={url('/lineas/')}>Líneas</a>
         <a href={url('/grafo/')}>Grafo</a>
         <a href={url('/buscar/')}>Buscar</a>
       </nav>
@@ -52,7 +54,9 @@ const tituloCompleto = titulo ? `${titulo} · Bookbrain` : 'Bookbrain';
 </html>
 
 <style>
+  /* La cabecera usa más ancho que el texto para que la navegación quepa en una línea. */
   .cabecera {
+    max-width: 64rem;
     display: flex;
     align-items: center;
     flex-wrap: wrap;

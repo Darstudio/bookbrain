@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <title>Boceto de Macondo y sus alrededores</title>
+  <desc>Mapa dibujado para Bookbrain a partir del primer capítulo de Cien años de soledad: el mar al norte, la sierra al oriente con Riohacha detrás, la ciénaga al sur y al occidente, y el río que pasa por Macondo.</desc>
+  <defs>
+    <radialGradient id="papel" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#f6ecd4"/>
+      <stop offset="1" stop-color="#e3cfa4"/>
+    </radialGradient>
+    <pattern id="cienaga" width="28" height="18" patternUnits="userSpaceOnUse">
+      <path d="M2 12 q5 -5 10 0 t10 0" fill="none" stroke="#7d8f6a" stroke-width="1.6"/>
+      <path d="M8 6 v-5 M12 6 v-4 M16 6 v-5" stroke="#8c9a6e" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="selva" width="46" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="14" r="7" fill="#9fb07a" opacity=".55"/>
+      <circle cx="33" cy="30" r="8" fill="#8fa36c" opacity=".55"/>
+    </pattern>
+    <pattern id="olas" width="60" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 14 q15 -10 30 0 t30 0" fill="none" stroke="#6f97a8" stroke-width="2" opacity=".7"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#papel)"/>
+
+  <!-- Mar al norte -->
+  <path d="M0 0 H1600 V70 C1400 110 1220 60 1020 95 C820 130 600 70 380 110 C220 135 100 95 0 120 Z" fill="#bcd3d8"/>
+  <path d="M0 0 H1600 V70 C1400 110 1220 60 1020 95 C820 130 600 70 380 110 C220 135 100 95 0 120 Z" fill="url(#olas)"/>
+
+  <!-- Selva -->
+  <path d="M140 180 C400 140 640 170 900 150 C1040 140 1120 200 1110 330 C1100 450 980 470 880 450 C700 420 520 470 380 440 C220 410 120 330 140 180 Z" fill="url(#selva)"/>
+
+  <!-- Ciénaga grande, al sur y al occidente -->
+  <path d="M0 640 C180 600 300 700 470 690 C640 680 760 760 940 760 C1120 760 1240 820 1320 1000 H0 Z" fill="#cfd7b4"/>
+  <path d="M0 640 C180 600 300 700 470 690 C640 680 760 760 940 760 C1120 760 1240 820 1320 1000 H0 Z" fill="url(#cienaga)"/>
+  <path d="M0 380 C90 420 150 520 120 640 L0 660 Z" fill="#cfd7b4"/>
+  <path d="M0 380 C90 420 150 520 120 640 L0 660 Z" fill="url(#cienaga)"/>
+
+  <!-- Sierra al oriente -->
+  <g fill="#c7a77a" stroke="#8a6a44" stroke-width="2" stroke-linejoin="round">
+    <path d="M1150 300 l45 -85 l45 85 Z"/>
+    <path d="M1210 380 l55 -105 l55 105 Z"/>
+    <path d="M1160 470 l50 -95 l50 95 Z"/>
+    <path d="M1240 560 l55 -100 l55 100 Z"/>
+    <path d="M1170 640 l45 -85 l45 85 Z"/>
+    <path d="M1260 250 l40 -75 l40 75 Z"/>
+    <path d="M1300 470 l40 -75 l40 75 Z"/>
+  </g>
+  <g fill="#f6ecd4" opacity=".8">
+    <path d="M1265 275 l-14 27 h28 Z"/>
+    <path d="M1295 460 l-14 26 h28 Z"/>
+  </g>
+
+  <!-- Río con piedras -->
+  <path d="M620 140 C660 260 600 360 660 470 C700 545 690 600 640 680 C600 740 620 800 600 880" fill="none" stroke="#7fa6b5" stroke-width="12" stroke-linecap="round"/>
+  <g fill="#f2ead8" stroke="#9a8b70" stroke-width="1.5">
+    <ellipse cx="652" cy="430" rx="7" ry="5"/>
+    <ellipse cx="668" cy="505" rx="6" ry="4"/>
+    <ellipse cx="650" cy="610" rx="7" ry="5"/>
+  </g>
+
+  <!-- Caseríos de Macondo -->
+  <g fill="#a0522d" opacity=".75">
+    <rect x="690" y="540" width="14" height="10" rx="1"/>
+    <rect x="712" y="552" width="12" height="9" rx="1"/>
+    <rect x="696" y="566" width="13" height="9" rx="1"/>
+    <rect x="726" y="570" width="11" height="8" rx="1"/>
+  </g>
+
+  <!-- Rosa de los vientos -->
+  <g transform="translate(1470 860)" font-family="Georgia, serif" fill="#5b4a33">
+    <circle r="46" fill="none" stroke="#8a6a44" stroke-width="1.5"/>
+    <path d="M0 -40 L9 0 L0 40 L-9 0 Z" fill="#8a6a44"/>
+    <path d="M-40 0 L0 -9 L40 0 L0 9 Z" fill="#b89a72"/>
+    <text y="-54" text-anchor="middle" font-size="22">N</text>
+  </g>
+
+  <!-- Rótulos -->
+  <g font-family="Georgia, 'Palatino Linotype', serif" fill="#4d3d28" text-anchor="middle">
+    <text x="800" y="52" font-size="30" font-style="italic" letter-spacing="6">El mar</text>
+    <text x="560" y="250" font-size="24" font-style="italic" opacity=".85">la selva</text>
+    <text x="1270" y="700" font-size="26" font-style="italic" letter-spacing="3">la sierra</text>
+    <text x="480" y="860" font-size="28" font-style="italic" letter-spacing="4">la ciénaga grande</text>
+    <text x="560" y="760" font-size="18" font-style="italic" opacity=".8">el río</text>
+  </g>
+  <text x="40" y="975" font-family="Georgia, serif" font-size="16" fill="#6b5a41" font-style="italic">Boceto de Bookbrain a partir del capítulo 1. No es un mapa oficial.</text>
+</svg>

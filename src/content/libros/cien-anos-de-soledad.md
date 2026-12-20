@@ -11,6 +11,8 @@ resumen: Siete generaciones de los Buendía en Macondo, desde la fundación hast
 personajes: [jose-arcadio-buendia, ursula-iguaran, aureliano-buendia, melquiades]
 lugares: [macondo]
 conceptos: [la-soledad, la-memoria, el-tiempo]
+mapas: [mapa-de-macondo]
+linea: linea-de-macondo
 ---
 
 Libro de prueba. Voy por la llegada del hielo y ya necesito un árbol genealógico al lado.

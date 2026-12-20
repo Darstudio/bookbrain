@@ -5,7 +5,7 @@
  */
 import type { Grafo } from '../../lib/grafo';
 import { NOMBRES } from '../../lib/jardin';
-import type { ColeccionNota } from '../../lib/wikilinks';
+import type { Coleccion } from '../../lib/wikilinks';
 import ListaEnlaces from './ListaEnlaces.astro';
 
 interface Props {
@@ -27,7 +27,7 @@ for (const a of entrantes) {
   }
 }
 
-const grupos = (Object.keys(NOMBRES) as ColeccionNota[])
+const grupos = (Object.keys(NOMBRES) as Coleccion[])
   .map((c) => ({
     titulo: NOMBRES[c].plural,
     aristas: [...porOrigen.values()].filter((a) => a.origen.startsWith(`${c}/`)),

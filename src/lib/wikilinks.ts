@@ -8,9 +8,13 @@
 
 export const COLECCIONES_NOTA = ['libros', 'personajes', 'lugares', 'conceptos'] as const;
 export type ColeccionNota = (typeof COLECCIONES_NOTA)[number];
+/** Colecciones en YAML que también tienen página y se pueden enlazar. */
+export const COLECCIONES_DATOS = ['mapas', 'lineas'] as const;
+export const COLECCIONES = [...COLECCIONES_NOTA, ...COLECCIONES_DATOS] as const;
+export type Coleccion = (typeof COLECCIONES)[number];
 
 export interface NotaIndice {
-  coleccion: ColeccionNota;
+  coleccion: Coleccion;
   id: string;
   titulo: string;
   alias: string[];

@@ -16,4 +16,8 @@ export default defineConfig({
     processor: satteri({ mdastPlugins: [wikilinks({ base })] }),
   },
   integrations: [mdx(), svelte()],
+  vite: {
+    // MapLibre pesa ~1,1 MB sin comprimir; se descarga solo en páginas con mapa real.
+    build: { chunkSizeWarningLimit: 1200 },
+  },
 });
