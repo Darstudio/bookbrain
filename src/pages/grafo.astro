@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Grafo from '../components/islas/Grafo.svelte';
+import { jardin, NOMBRES } from '../lib/jardin';
+import { url } from '../lib/url';
+import { COLECCIONES_NOTA } from '../lib/wikilinks';
+
+const { grafo } = await jardin();
+---
+
+<Base titulo="Grafo" descripcion="Todas las notas del jardín y cómo se conectan.">
+  <h1>Grafo</h1>
+  <p class="meta">
+    Cada punto es una nota y cada línea una conexión. Los puntos más grandes tienen más enlaces.
+    Pasa el cursor para ver los vecinos, haz clic para abrir la nota, y arrastra o pellizca para moverte.
+  </p>
+  <div class="ancho">
+    <Grafo
+      fuente={url('/grafo.json')}
+      filtros
+      alto="min(75vh, 44rem)"
+      etiqueta={`Grafo con ${grafo.nodos.length} notas y ${grafo.aristas.length} conexiones. La lista de abajo tiene las mismas notas.`}
+      client:load
+    />
+  </div>
+
+  <details class="lista-texto">
+    <summary>Ver las notas como lista</summary>
+    {
+      COLECCIONES_NOTA.map((c) => (
+        <section>
+          <h2>{NOMBRES[c].plural}</h2>
+          <ul>
+            {grafo.nodos
+              .filter((n) => n.coleccion === c)
+              .sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'))
+              .map((n) => (
+                <li>
+                  <a href={url(n.ruta)}>{n.titulo}</a>
+                  <span class="meta">
+                    {' '}
+                    · {(grafo.entrantes.get(n.id)?.length ?? 0) + (grafo.salientes.get(n.id)?.length ?? 0)} enlaces
+                  </span>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))
+    }
+  </details>
+</Base>
+
+<style>
+  /* El grafo usa más ancho que el texto cuando la pantalla lo permite. */
+  .ancho {
+    width: min(64rem, calc(100vw - 2rem));
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+  .lista-texto {
+    margin-top: 1.5rem;
+  }
+  .lista-texto summary {
+    cursor: pointer;
+    font-family: var(--fuente-ui);
+  }
+  .lista-texto h2 {
+    font-size: 1.1rem;
+  }
+</style>

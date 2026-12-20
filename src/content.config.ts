@@ -157,7 +157,7 @@ const audios = defineCollection({
     titulo: z.string(),
     tipo: z.enum(['banda-sonora', 'nota-de-voz']),
     archivo: z.string().optional(), // relativo a public/media/
-    url: z.string().url().optional(), // música con derechos: enlazar, no subir
+    url: z.url().optional(), // música con derechos: enlazar, no subir
     picos: z.string().optional(),
     libro: reference('libros').optional(),
     marcas: z

@@ -4,7 +4,9 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import FichaMeta from '../../components/astro/FichaMeta.astro';
 import Backlinks from '../../components/astro/Backlinks.astro';
-import { jardin, type EntradaNota } from '../../lib/jardin';
+import Grafo from '../../components/islas/Grafo.svelte';
+import { jardin, NOMBRES, nodoPorId, vecindario, type EntradaNota } from '../../lib/jardin';
+import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   const { entradas } = await jardin();
@@ -17,20 +19,67 @@ export async function getStaticPaths() {
 const { entrada } = Astro.props as { entrada: EntradaNota };
 const { grafo } = await jardin();
 const { Content } = await render(entrada);
+const id = `${entrada.collection}/${entrada.id}`;
+const vecinos = vecindario(grafo, id);
+
+// Filtro "libro" de Pagefind: el propio libro, o los libros conectados a esta nota.
+const libros =
+  entrada.collection === 'libros'
+    ? [entrada.data.titulo]
+    : [
+        ...new Set(
+          [...(grafo.entrantes.get(id) ?? []).map((a) => a.origen), ...(grafo.salientes.get(id) ?? []).map((a) => a.destino)]
+            .filter((otro) => otro.startsWith('libros/'))
+            .map((otro) => nodoPorId(grafo, otro)?.titulo)
+            .filter((t): t is string => !!t),
+        ),
+      ];
+const tipo = NOMBRES[entrada.collection].singular.toLowerCase();
 ---
 
 <Base titulo={entrada.data.titulo} descripcion={entrada.data.resumen}>
-  <article class="nota">
+  <article
+    class="nota"
+    data-pagefind-body
+    data-pagefind-meta={`tipo:${tipo}`}
+  >
+    <span data-pagefind-filter={`tipo:${tipo}`} hidden></span>
+    <span data-pagefind-filter={`madurez:${entrada.data.madurez}`} hidden></span>
+    {libros.map((l) => <span data-pagefind-filter={`libro:${l}`} hidden></span>)}
     <FichaMeta entrada={entrada} grafo={grafo} />
     <div class="cuerpo">
       <Content />
     </div>
   </article>
-  <Backlinks id={`${entrada.collection}/${entrada.id}`} grafo={grafo} />
+  <Backlinks id={id} grafo={grafo} />
+  {
+    vecinos.nodos.length > 1 && (
+      <aside class="vecindario" aria-labelledby="titulo-vecindario">
+        <h2 id="titulo-vecindario">Vecindario</h2>
+        <Grafo
+          datos={vecinos}
+          centro={id}
+          alto="18rem"
+          etiqueta={`Grafo local de ${entrada.data.titulo} con ${vecinos.nodos.length - 1} notas vecinas. Son las mismas de las listas de arriba.`}
+          client:visible
+        />
+        <p class="meta">
+          <a href={url(`/grafo/?nota=${encodeURIComponent(id)}`)}>Ver esta nota en el grafo completo</a>
+        </p>
+      </aside>
+    )
+  }
 </Base>
 
 <style>
   .cuerpo {
     margin-top: 1.5rem;
+  }
+  .vecindario {
+    margin-top: 2rem;
+  }
+  .vecindario h2 {
+    font-size: 1.1rem;
+    margin: 0 0 0.75rem;
   }
 </style>

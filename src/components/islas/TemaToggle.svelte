@@ -1,10 +1,12 @@
 <script lang="ts">
-  type Tema = 'claro' | 'oscuro';
+  import { observarTema, temaActual, type Tema } from '../../lib/tema';
 
   let tema = $state<Tema>('claro');
 
+  // Sin elección guardada, el tema es el del sistema: el botón debe ofrecer el contrario.
   $effect(() => {
-    tema = document.documentElement.dataset.tema === 'oscuro' ? 'oscuro' : 'claro';
+    tema = temaActual();
+    return observarTema(() => (tema = temaActual()));
   });
 
   function alternar() {

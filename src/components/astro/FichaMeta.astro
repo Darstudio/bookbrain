@@ -49,9 +49,14 @@ const grupos = campos.map((c) => ({
 ---
 
 <header class="ficha">
+  <!-- Pagefind indexa el título y el texto de la nota, no los datos de la cabecera. -->
   <h1>{d.titulo}</h1>
-  {lineas.map((l) => <p class="meta">{l}</p>)}
+  <div data-pagefind-ignore>
+    {lineas.map((l) => <p class="meta">{l}</p>)}
+  </div>
   {d.alias.length > 0 && <p class="meta">También: {d.alias.join(', ')}</p>}
+  {d.resumen && <p class="resumen">{d.resumen}</p>}
+  <div data-pagefind-ignore>
   <p class="meta">
     <Madurez nivel={d.madurez} /> Plantada el {fecha(d.plantada)}
     {d.cuidada && ` · cuidada el ${fecha(d.cuidada)}`}
@@ -65,9 +70,10 @@ const grupos = campos.map((c) => ({
       </p>
     )
   }
+  </div>
   {
     grupos.length > 0 && (
-      <div class="relaciones">
+      <div class="relaciones" data-pagefind-ignore>
         <ListaEnlaces grupos={grupos} grafo={grafo} lado="destino" />
       </div>
     )
@@ -77,6 +83,11 @@ const grupos = campos.map((c) => ({
 <style>
   .ficha h1 {
     margin-bottom: 0.5rem;
+  }
+  .resumen {
+    font-size: 1.1rem;
+    color: var(--texto-suave);
+    margin: 0.5rem 0 0.75rem;
   }
   .ficha .meta {
     margin: 0.25rem 0;

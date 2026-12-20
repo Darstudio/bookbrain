@@ -36,7 +36,8 @@ const tituloCompleto = titulo ? `${titulo} · Bookbrain` : 'Bookbrain';
         <a href={url('/personajes/')}>Personajes</a>
         <a href={url('/lugares/')}>Lugares</a>
         <a href={url('/conceptos/')}>Conceptos</a>
-        <a href={url('/etiquetas/')}>Etiquetas</a>
+        <a href={url('/grafo/')}>Grafo</a>
+        <a href={url('/buscar/')}>Buscar</a>
       </nav>
       <TemaToggle client:load />
     </header>
@@ -44,7 +45,8 @@ const tituloCompleto = titulo ? `${titulo} · Bookbrain` : 'Bookbrain';
       <slot />
     </main>
     <footer class="contenedor pie meta">
-      Un jardín que crece leyendo.
+      Un jardín que crece leyendo. · <a href={url('/etiquetas/')}>Etiquetas</a>
+      {' · '}<a href={url('/grafo.json')}>grafo.json</a>
     </footer>
   </body>
 </html>

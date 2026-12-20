@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Buscador from '../components/islas/Buscador.svelte';
+import { url } from '../lib/url';
+---
+
+<Base titulo="Buscar" descripcion="Busca en todas las notas del jardín.">
+  <h1>Buscar</h1>
+  <Buscador modulo={url('/pagefind/pagefind.js')} base={url('/')} client:load />
+</Base>

@@ -16,9 +16,9 @@ Jardín digital literario de Diego: fichas de libros, personajes, lugares, conce
 | Comando | Qué hace |
 |---|---|
 | `pnpm dev` | Servidor local en `http://localhost:4321/bookbrain/` |
-| `pnpm build` | Build estático en `dist/`. Falla si un frontmatter no cumple su esquema o si una `reference()` apunta a un slug que no existe |
+| `pnpm build` | Build estático en `dist/` y después el índice de Pagefind en `dist/pagefind/`. Falla si un frontmatter no cumple su esquema o si una `reference()` apunta a un slug que no existe |
 | `pnpm check` | Revisa tipos y esquemas (`astro check`) |
-| `pnpm preview` | Sirve el `dist/` ya construido |
+| `pnpm preview` | Sirve el `dist/` ya construido (la búsqueda solo funciona aquí, no en `pnpm dev`) |
 | `pnpm enlaces` | Falla con wikilinks ambiguos o referencias rotas; reporta los enlaces por plantar y las notas huérfanas |
 | `pnpm nueva-ficha <libro\|personaje\|lugar\|concepto> "Título"` | Crea la ficha desde su plantilla, como `semilla` y con fecha de hoy |
 
@@ -70,7 +70,7 @@ La arquitectura completa está en `ARQUITECTURA.md` (copia del documento origina
 
 1. **Cimientos** (hecha): proyecto, esquemas, layout con tema claro y oscuro, despliegue y tres libros de prueba.
 2. **Jardín conectado** (hecha): wikilinks, `src/lib/grafo.ts`, backlinks, `grafo.json`, páginas por colección y por etiqueta, vista previa con el `resumen` al pasar el cursor, `pnpm enlaces` y comandos `/nueva-ficha` y `/registrar-lectura`.
-3. Exploración: `/grafo` con force-graph y búsqueda con Pagefind.
+3. **Exploración** (hecha): `/grafo` con force-graph sobre `grafo.json` (filtros por tipo y madurez, `?nota=<coleccion/slug>` para resaltar una nota), minigrafo "Vecindario" en cada ficha y `/buscar` con Pagefind (filtros por tipo, madurez y libro).
 4. Mapas y tiempo: MapLibre + OpenFreeMap, Leaflet `CRS.Simple` y líneas de tiempo.
 5. Sonido y pulido: wavesurfer.js, página de inicio, accesibilidad, `/enlazar` y `/podar`.
 
@@ -80,3 +80,9 @@ La arquitectura completa está en `ARQUITECTURA.md` (copia del documento origina
 - **Resolver:** `src/lib/wikilinks.ts` es código puro, compartido por el plugin, el grafo y los scripts. Por eso sus imports llevan extensión `.ts` (Node los ejecuta sin compilar).
 - **Grafo y backlinks:** `src/lib/grafo.ts` (puro) arma nodos y aristas desde el frontmatter y desde los `[[...]]` del cuerpo. `src/lib/jardin.ts` lo alimenta con `getCollection` una vez por build. `src/lib/disco.ts` lee las notas desde disco para el plugin y para `pnpm enlaces`.
 - Para que un campo nuevo de `reference()` cuente en el grafo, se agrega también en `CAMPOS` de `src/lib/grafo.ts`.
+
+## Grafo visual y búsqueda
+
+- **Isla `Grafo.svelte`:** importa force-graph y d3-force dentro de `onMount`, así no corre en el servidor y solo se descarga donde hay grafo. En `/grafo` lee `grafo.json` (`client:load`); en las fichas recibe el vecindario ya calculado en el build (`client:visible`).
+- **Colores por tipo:** variables `--c-libros`, `--c-personajes`, `--c-lugares` y `--c-conceptos` en `global.css`, con versión clara y oscura. El grafo las relee al cambiar de tema.
+- **Pagefind** indexa solo lo que está dentro de `data-pagefind-body` (el `<article>` de cada ficha): título, alias, resumen y texto. La cabecera (fechas, madurez, etiquetas, relaciones) lleva `data-pagefind-ignore` para que los extractos no se llenen de ruido. Los filtros `tipo`, `madurez` y `libro` se declaran en `src/pages/[coleccion]/[slug].astro`.

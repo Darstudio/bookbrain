@@ -6,4 +6,4 @@ const { nivel } = Astro.props;
 const etiqueta = { semilla: '🌱 semilla', brote: '🌿 brote', arbol: '🌳 árbol' }[nivel];
 ---
 
-<span class={`madurez madurez-${nivel}`}>{etiqueta}</span>
+<span class={`madurez madurez-${nivel}`} data-pagefind-ignore>{etiqueta}</span>

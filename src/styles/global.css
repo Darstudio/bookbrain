@@ -9,6 +9,11 @@
   --semilla: #b08a3e;
   --brote: #5f8f3a;
   --arbol: #2f6b4f;
+  /* Un color por tipo de nota (grafo, leyenda, buscador). */
+  --c-libros: #b4532a;
+  --c-personajes: #2f6fa8;
+  --c-lugares: #4f8a2c;
+  --c-conceptos: #8a4fa3;
   --fuente-texto: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --fuente-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ancho: 42rem;
@@ -26,6 +31,10 @@
     --semilla: #d6b46a;
     --brote: #a3cf7a;
     --arbol: #7fc29b;
+    --c-libros: #e8956a;
+    --c-personajes: #7fb2e5;
+    --c-lugares: #a3d17c;
+    --c-conceptos: #c99be0;
     color-scheme: dark;
   }
 }
@@ -40,6 +49,10 @@
   --semilla: #d6b46a;
   --brote: #a3cf7a;
   --arbol: #7fc29b;
+  --c-libros: #e8956a;
+  --c-personajes: #7fb2e5;
+  --c-lugares: #a3d17c;
+  --c-conceptos: #c99be0;
   color-scheme: dark;
 }
 
@@ -112,4 +125,16 @@ a.wikilink:hover {
 .por-plantar::after {
   content: ' 🌱';
   font-size: 0.75em;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

@@ -4,6 +4,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { construirGrafo, type Grafo, type Nodo } from './grafo.ts';
 import { COLECCIONES_NOTA, type ColeccionNota } from './wikilinks.ts';
+import type { DatosGrafo } from './datos-grafo.ts';
+import { url } from './url.ts';
 
 export type EntradaNota = CollectionEntry<ColeccionNota>;
 
@@ -50,3 +52,37 @@ export const CAMPOS_VISIBLES: Record<string, string> = {
 
 export const fecha = (f: Date) =>
   f.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+/** Convierte el grafo (o una parte) a la forma que viaja al navegador. */
+export function aDatos(grafo: Grafo, incluir?: Set<string>): DatosGrafo {
+  const dentro = (id: string) => !incluir || incluir.has(id);
+  return {
+    nodos: grafo.nodos
+      .filter((n) => dentro(n.id))
+      .map((n) => ({
+        id: n.id,
+        titulo: n.titulo,
+        coleccion: n.coleccion,
+        madurez: n.madurez,
+        etiquetas: n.etiquetas,
+        url: url(n.ruta),
+        enlaces: (grafo.entrantes.get(n.id)?.length ?? 0) + (grafo.salientes.get(n.id)?.length ?? 0),
+      })),
+    enlaces: grafo.aristas
+      .filter((a) => dentro(a.origen) && dentro(a.destino))
+      .map((a) => ({
+        origen: a.origen,
+        destino: a.destino,
+        tipo: a.campo,
+        ...(a.detalle ? { detalle: a.detalle } : {}),
+      })),
+  };
+}
+
+/** La nota y sus vecinos directos, con los enlaces que hay entre ellos. */
+export function vecindario(grafo: Grafo, id: string): DatosGrafo {
+  const ids = new Set([id]);
+  for (const a of grafo.entrantes.get(id) ?? []) ids.add(a.origen);
+  for (const a of grafo.salientes.get(id) ?? []) ids.add(a.destino);
+  return aDatos(grafo, ids);
+}
