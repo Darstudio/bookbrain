@@ -1,0 +1,59 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Backlinks from '../../components/astro/Backlinks.astro';
+import Audio from '../../components/islas/Audio.svelte';
+import { jardin, nodoPorId } from '../../lib/jardin';
+import { datosDeAudio } from '../../lib/audios';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const { datos } = await jardin();
+  return datos
+    .filter((d) => d.collection === 'audios')
+    .map((audio) => ({ params: { slug: audio.id }, props: { audio } }));
+}
+
+const { audio } = Astro.props as { audio: CollectionEntry<'audios'> };
+const { grafo } = await jardin();
+const d = audio.data;
+const { src, enlace, picos, duracion, marcas } = await datosDeAudio(audio);
+const libro = d.libro && nodoPorId(grafo, `libros/${d.libro.id}`);
+const tipo = d.tipo === 'nota-de-voz' ? 'Nota de voz' : 'Banda sonora';
+---
+
+<Base titulo={d.titulo} descripcion={d.resumen ?? `${tipo} en Bookbrain`}>
+  <article data-pagefind-body>
+    <span data-pagefind-filter="tipo:audio" hidden></span>
+    <p class="meta" data-pagefind-ignore>
+      {tipo}
+      {libro && <> · <a href={url(libro.ruta)}>{libro.titulo}</a></>}
+    </p>
+    <h1>{d.titulo}</h1>
+    {d.resumen && <p class="resumen">{d.resumen}</p>}
+    <div data-pagefind-ignore>
+      {
+        src ? (
+          <Audio src={src} titulo={d.titulo} picos={picos} duracion={duracion} marcas={marcas} client:visible />
+        ) : (
+          enlace && (
+            <p>
+              <a href={enlace} rel="noopener">Escuchar fuera del jardín</a>
+              <span class="meta"> (música con derechos: se enlaza, no se sube)</span>
+            </p>
+          )
+        )
+      }
+    </div>
+    {/* Las marcas como texto, para la búsqueda. */}
+    {marcas.length > 0 && <p class="visualmente-oculto">Marcas: {marcas.map((m) => m.texto).join(', ')}.</p>}
+  </article>
+  <Backlinks id={`audios/${audio.id}`} grafo={grafo} />
+</Base>
+
+<style>
+  .resumen {
+    font-size: 1.1rem;
+    color: var(--texto-suave);
+  }
+</style>

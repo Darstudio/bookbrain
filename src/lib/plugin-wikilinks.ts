@@ -85,7 +85,18 @@ export function wikilinks({ base }: { base: string }): MdastPluginEntry {
                 hName: 'span',
                 hProperties: { className: ['por-plantar'], title: `Por plantar: ${e.destino}` },
               },
-              children: [{ type: 'text', value: e.texto ?? e.destino }],
+              children: [
+                { type: 'text', value: e.texto ?? e.destino },
+                // Para lectores de pantalla: el estilo punteado y el brote no se oyen.
+                {
+                  type: 'emphasis',
+                  data: {
+                    hName: 'span',
+                    hProperties: { className: ['visualmente-oculto'], dataPagefindIgnore: '' },
+                  },
+                  children: [{ type: 'text', value: ' (nota por plantar)' }],
+                },
+              ],
             });
           }
           cursor = e.posicion + e.crudo.length;

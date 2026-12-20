@@ -21,8 +21,11 @@ Jardín digital literario de Diego: fichas de libros, personajes, lugares, conce
 | `pnpm preview` | Sirve el `dist/` ya construido (la búsqueda solo funciona aquí, no en `pnpm dev`) |
 | `pnpm enlaces` | Falla con wikilinks ambiguos o referencias rotas; reporta los enlaces por plantar y las notas huérfanas |
 | `pnpm nueva-ficha <libro\|personaje\|lugar\|concepto> "Título"` | Crea la ficha desde su plantilla, como `semilla` y con fecha de hoy |
+| `pnpm enlazar <slug>` | Lista menciones del título o alias de una nota que todavía no son enlace, con el wikilink sugerido. No edita |
+| `pnpm podar [--dias N]` | Semillas viejas, brotes sin cuidar, notas sueltas y enlaces por plantar más nombrados. No edita |
+| `pnpm picos [archivo]` | Precalcula la forma de onda de los audios de `public/media/audio/` (necesita ffmpeg) |
 
-Comandos de Claude Code en `.claude/commands/`: `/nueva-ficha` y `/registrar-lectura`.
+Comandos de Claude Code en `.claude/commands/`: `/nueva-ficha`, `/registrar-lectura`, `/enlazar` y `/podar`. Los dos últimos proponen y esperan confirmación antes de editar.
 
 **Regla de cierre:** antes de cada commit se corren `pnpm enlaces`, `pnpm check` y `pnpm build`. No se hace commit si alguno falla.
 
@@ -72,7 +75,7 @@ La arquitectura completa está en `ARQUITECTURA.md` (copia del documento origina
 2. **Jardín conectado** (hecha): wikilinks, `src/lib/grafo.ts`, backlinks, `grafo.json`, páginas por colección y por etiqueta, vista previa con el `resumen` al pasar el cursor, `pnpm enlaces` y comandos `/nueva-ficha` y `/registrar-lectura`.
 3. **Exploración** (hecha): `/grafo` con force-graph sobre `grafo.json` (filtros por tipo y madurez, `?nota=<coleccion/slug>` para resaltar una nota), minigrafo "Vecindario" en cada ficha y `/buscar` con Pagefind (filtros por tipo, madurez y libro).
 4. **Mapas y tiempo** (hecha): `/mapas/<slug>` con MapLibre + OpenFreeMap (reales) o Leaflet `CRS.Simple` (ficticios), minimapa en cada lugar real, y `/lineas/<slug>` narrativas e históricas.
-5. Sonido y pulido: wavesurfer.js, página de inicio, accesibilidad, `/enlazar` y `/podar`.
+5. **Sonido y pulido** (hecha): reproductor con wavesurfer.js y marcas enlazadas, página de inicio (leyendo ahora, recién plantado, en crecimiento, por plantar), revisión de accesibilidad con axe y comandos `/enlazar` y `/podar`.
 
 ## Cómo funcionan los enlaces
 
@@ -89,6 +92,21 @@ La arquitectura completa está en `ARQUITECTURA.md` (copia del documento origina
 - Los pines salen del YAML del mapa y de los lugares con `en_mapa`. Los arma `src/lib/mapas.ts`.
 - El CSS de MapLibre y Leaflet se carga al montar el mapa (`?url` + `src/lib/css.ts`), no en todas las páginas.
 - **Líneas de tiempo** (`LineaTiempo.astro`): HTML estático, sin JavaScript. El eje narrativo ordena por `orden`; el histórico, por `fecha`, y marca cuánto tiempo pasa entre eventos. Se descartó vis-timeline: pesa mucho para pocas fechas y es difícil de hacer accesible.
+
+## Audio
+
+- Cada audio es un YAML en `src/content/audios/` (plantilla `plantillas/audio.yaml`) con su archivo en `public/media/audio/`. Después de agregar o cambiar un audio se corre `pnpm picos` y se comitea el `.json` junto al audio.
+- Las notas de voz propias se suben. La música con derechos de autor va con `url` y no se sube: la página muestra un enlace y no el reproductor.
+- `marcas[].enlace` se resuelve como un wikilink (slug, alias o `coleccion/slug`) y aparece en el grafo y en los backlinks.
+- La isla `Audio.svelte` usa el `<audio>` nativo como respaldo y, cuando wavesurfer está listo, muestra su propio botón, una onda que se maneja con teclado (rol `slider`; flechas, Inicio y Fin) y la lista de marcas. Los audios de un libro también se muestran en su ficha.
+
+## Accesibilidad
+
+- Se revisa con axe-core (WCAG 2.1 AA y buenas prácticas) en las páginas principales y en los dos temas. Tiene que quedar sin problemas.
+- Los colores de texto tienen al menos 4,5:1 de contraste, también las píldoras de madurez. Si se cambia un color en `global.css`, se vuelve a medir.
+- Los encabezados no saltan niveles. Las islas con lienzo (grafo y mapas) tienen al lado su versión en HTML (lista de notas o de lugares).
+- Los emojis son decorativos (`aria-hidden` o `content: '…' / ''`). Los enlaces por plantar llevan texto oculto "(nota por plantar)".
+- El botón de tema es JavaScript propio, sin Svelte: las páginas sin islas no cargan JavaScript.
 
 ## Grafo visual y búsqueda
 

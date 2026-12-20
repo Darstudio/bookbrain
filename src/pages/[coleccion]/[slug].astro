@@ -6,6 +6,8 @@ import FichaMeta from '../../components/astro/FichaMeta.astro';
 import Backlinks from '../../components/astro/Backlinks.astro';
 import Grafo from '../../components/islas/Grafo.svelte';
 import MapaReal from '../../components/islas/MapaReal.svelte';
+import Audio from '../../components/islas/Audio.svelte';
+import { datosDeAudio } from '../../lib/audios';
 import { jardin, NOMBRES, nodoPorId, vecindario, type EntradaNota } from '../../lib/jardin';
 import { url } from '../../lib/url';
 
@@ -18,7 +20,7 @@ export async function getStaticPaths() {
 }
 
 const { entrada } = Astro.props as { entrada: EntradaNota };
-const { grafo } = await jardin();
+const { grafo, datos } = await jardin();
 const { Content } = await render(entrada);
 const id = `${entrada.collection}/${entrada.id}`;
 const vecinos = vecindario(grafo, id);
@@ -36,6 +38,20 @@ const libros =
         ),
       ];
 const tipo = NOMBRES[entrada.collection].singular.toLowerCase();
+// Un libro muestra los audios que lo nombran (o que él lista en `audios`).
+const audiosDelLibro =
+  entrada.collection === 'libros'
+    ? await Promise.all(
+        datos
+          .filter((a) => a.collection === 'audios')
+          .filter(
+            (a) =>
+              (a.data as { libro?: { id: string } }).libro?.id === entrada.id ||
+              (entrada.data as { audios: { id: string }[] }).audios.some((x) => x.id === a.id),
+          )
+          .map(async (a) => ({ a, ...(await datosDeAudio(a as never)) })),
+      )
+    : [];
 // Un lugar real lleva su propio minimapa.
 const coords = entrada.collection === 'lugares' && entrada.data.real ? entrada.data.coordenadas : undefined;
 ---
@@ -68,6 +84,23 @@ const coords = entrada.collection === 'lugares' && entrada.data.real ? entrada.d
       <Content />
     </div>
   </article>
+  {
+    audiosDelLibro.length > 0 && (
+      <section class="escuchar" aria-labelledby="titulo-escuchar">
+        <h2 id="titulo-escuchar">Escuchar</h2>
+        {audiosDelLibro.map(({ a, src, picos, duracion, marcas }) =>
+          src ? (
+            <div class="audio">
+              <h3>
+                <a href={url(`/audios/${a.id}/`)}>{a.data.titulo}</a>
+              </h3>
+              <Audio src={src} titulo={a.data.titulo} picos={picos} duracion={duracion} marcas={marcas} client:visible />
+            </div>
+          ) : null,
+        )}
+      </section>
+    )
+  }
   <Backlinks id={id} grafo={grafo} />
   {
     vecinos.nodos.length > 1 && (
@@ -91,6 +124,16 @@ const coords = entrada.collection === 'lugares' && entrada.data.real ? entrada.d
 <style>
   .cuerpo {
     margin-top: 1.5rem;
+  }
+  .escuchar {
+    margin-top: 2rem;
+  }
+  .escuchar h2 {
+    font-size: 1.1rem;
+  }
+  .escuchar h3 {
+    font-size: 1rem;
+    margin: 1rem 0 0.5rem;
   }
   .minimapa {
     margin-top: 1rem;

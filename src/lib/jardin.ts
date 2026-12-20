@@ -8,7 +8,7 @@ import type { DatosGrafo } from './datos-grafo.ts';
 import { url } from './url.ts';
 
 export type EntradaNota = CollectionEntry<ColeccionNota>;
-export type EntradaDatos = CollectionEntry<'mapas' | 'lineas'>;
+export type EntradaDatos = CollectionEntry<'mapas' | 'lineas' | 'audios'>;
 
 let promesa:
   | Promise<{ grafo: Grafo; entradas: EntradaNota[]; datos: EntradaDatos[] }>
@@ -17,7 +17,11 @@ let promesa:
 export function jardin() {
   promesa ??= (async () => {
     const entradas = (await Promise.all(COLECCIONES_NOTA.map((c) => getCollection(c)))).flat();
-    const datos: EntradaDatos[] = [...(await getCollection('mapas')), ...(await getCollection('lineas'))];
+    const datos: EntradaDatos[] = [
+      ...(await getCollection('mapas')),
+      ...(await getCollection('lineas')),
+      ...(await getCollection('audios')),
+    ];
     const grafo = construirGrafo(
       [...entradas, ...datos].map((e) => ({
         coleccion: e.collection,
@@ -43,6 +47,7 @@ export const NOMBRES: Record<Coleccion, { plural: string; singular: string }> = 
   conceptos: { plural: 'Conceptos', singular: 'Concepto' },
   mapas: { plural: 'Mapas', singular: 'Mapa' },
   lineas: { plural: 'Líneas de tiempo', singular: 'Línea' },
+  audios: { plural: 'Audios', singular: 'Audio' },
 };
 
 /** Etiqueta legible para un campo del frontmatter en la ficha que lo declara. */
@@ -60,6 +65,8 @@ export const CAMPOS_VISIBLES: Record<string, string> = {
   pines: 'Lugares',
   rutas: 'Rutas',
   eventos: 'En la línea',
+  libro: 'Libro',
+  marcas: 'Marcas',
 };
 
 export const fecha = (f: Date) =>

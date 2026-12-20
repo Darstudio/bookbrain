@@ -6,8 +6,9 @@
   --texto-suave: #6b625a;
   --borde: #e4ddd3;
   --acento: #2f6b4f;
-  --semilla: #b08a3e;
-  --brote: #5f8f3a;
+  /* Más oscuros que en la fase 1: con 0.75rem necesitan 4.5:1 de contraste (WCAG AA). */
+  --semilla: #86662a;
+  --brote: #47762a;
   --arbol: #2f6b4f;
   /* Un color por tipo de nota (grafo, leyenda, buscador). */
   --c-libros: #b4532a;
@@ -16,6 +17,7 @@
   --c-conceptos: #8a4fa3;
   --c-mapas: #1f8a8a;
   --c-lineas: #8a6d1f;
+  --c-audios: #b03a6e;
   --fuente-texto: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --fuente-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ancho: 42rem;
@@ -39,6 +41,7 @@
     --c-conceptos: #c99be0;
   --c-mapas: #6fd0c8;
   --c-lineas: #dcc27a;
+  --c-audios: #ec8db5;
     color-scheme: dark;
   }
 }
@@ -59,6 +62,7 @@
   --c-conceptos: #c99be0;
   --c-mapas: #6fd0c8;
   --c-lineas: #dcc27a;
+  --c-audios: #ec8db5;
   color-scheme: dark;
 }
 
@@ -128,8 +132,9 @@ a.wikilink:hover {
   border-bottom: 1px dashed var(--semilla);
   cursor: help;
 }
+/* El brote es decorativo: el texto alternativo vacío lo oculta a lectores de pantalla. */
 .por-plantar::after {
-  content: ' 🌱';
+  content: ' 🌱' / '';
   font-size: 0.75em;
 }
 
@@ -188,4 +193,20 @@ a.wikilink:hover {
 .pin-mapa.izquierda .rotulo {
   position: absolute;
   right: calc(100% + 0.35rem);
+}
+
+/* Accesibilidad: foco siempre visible con teclado y sin animaciones si se piden menos. */
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

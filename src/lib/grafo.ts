@@ -15,6 +15,7 @@ import {
   quitarCodigo,
   resolver,
   rutaNota,
+  type Indice,
   type NotaIndice,
 } from './wikilinks.ts';
 
@@ -52,6 +53,8 @@ export interface Pendiente {
   origen: string;
   destino: string;
   archivo?: string;
+  /** Lo que se escribió en el enlace, con tildes y mayúsculas. */
+  texto?: string;
 }
 
 export interface Grafo {
@@ -63,6 +66,8 @@ export interface Grafo {
   rotas: Pendiente[];
   entrantes: Map<string, Arista[]>;
   salientes: Map<string, Arista[]>;
+  /** Índice de slugs y alias, para resolver enlaces sueltos (marcas de audio, por ejemplo). */
+  indice: Indice;
 }
 
 /** Qué campos del frontmatter apuntan a qué colección, por tipo de nota. */
@@ -94,6 +99,12 @@ const CAMPOS: Record<string, { campo: string; coleccion: string; sub?: string; d
     { campo: 'eventos', coleccion: 'personajes', sub: 'personajes' },
     { campo: 'eventos', coleccion: 'lugares', sub: 'lugar' },
   ],
+  audios: [{ campo: 'libro', coleccion: 'libros' }],
+};
+
+/** Campos cuyo valor se resuelve como un wikilink (sin colección fija). */
+const ENLACES_LIBRES: Record<string, { campo: string; sub: string; detalle?: string }[]> = {
+  audios: [{ campo: 'marcas', sub: 'enlace', detalle: 'texto' }],
 };
 
 /** Una referencia puede llegar como slug (disco) o como { collection, id } (Astro). */
@@ -147,7 +158,6 @@ export function construirGrafo(notas: NotaFuente[]): Grafo {
           const slug = idDe(ref);
           if (!slug) continue;
           const destino = `${def.coleccion}/${slug}`;
-          // Los audios todavía no tienen página (fase 5): se omiten sin error.
           if (!existe.has(destino)) {
             if (CAMPOS[def.coleccion]) rotas.push({ origen, destino, archivo: nota.archivo });
             continue;
@@ -164,6 +174,31 @@ export function construirGrafo(notas: NotaFuente[]): Grafo {
       }
     }
 
+    for (const def of ENLACES_LIBRES[nota.coleccion] ?? []) {
+      for (const item of comoLista(nota.data[def.campo])) {
+        const valor = (item as Record<string, unknown>)?.[def.sub];
+        if (typeof valor !== 'string' || !valor.trim()) continue;
+        const r = resolver(valor, indice);
+        const detalle = def.detalle ? String((item as Record<string, unknown>)?.[def.detalle] ?? '') : undefined;
+        if (r.tipo === 'ok') {
+          const destino = `${r.nota.coleccion}/${r.nota.id}`;
+          const clave = `${def.campo}>${destino}`;
+          if (destino === origen || yaVistas.has(clave)) continue;
+          yaVistas.add(clave);
+          aristas.push({ origen, destino, campo: def.campo, detalle: detalle || undefined });
+        } else if (r.tipo === 'por-plantar') {
+          porPlantar.push({ origen, destino: aSlug(valor), archivo: nota.archivo, texto: valor });
+        } else {
+          ambiguos.push({
+            origen,
+            destino: valor,
+            archivo: nota.archivo,
+            candidatos: r.candidatos.map((c) => `${c.coleccion}/${c.id}`),
+          });
+        }
+      }
+    }
+
     const vistos = new Set<string>();
     for (const enlace of extraerWikilinks(quitarCodigo(nota.body ?? ''))) {
       const r = resolver(enlace.destino, indice);
@@ -173,7 +208,7 @@ export function construirGrafo(notas: NotaFuente[]): Grafo {
         vistos.add(destino);
         aristas.push({ origen, destino, campo: 'mencion' });
       } else if (r.tipo === 'por-plantar') {
-        porPlantar.push({ origen, destino: aSlug(enlace.destino), archivo: nota.archivo });
+        porPlantar.push({ origen, destino: aSlug(enlace.destino), archivo: nota.archivo, texto: enlace.texto ?? enlace.destino });
       } else {
         ambiguos.push({
           origen,
@@ -192,7 +227,7 @@ export function construirGrafo(notas: NotaFuente[]): Grafo {
     salientes.set(a.origen, [...(salientes.get(a.origen) ?? []), a]);
   }
 
-  return { nodos, aristas, porPlantar, ambiguos, rotas, entrantes, salientes };
+  return { nodos, aristas, porPlantar, ambiguos, rotas, entrantes, salientes, indice };
 }
 
 /** Notas sin ningún enlace, ni de entrada ni de salida. */

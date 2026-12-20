@@ -1,0 +1,9 @@
+titulo: Viento en Comala
+tipo: banda-sonora
+archivo: audio/viento-en-comala.mp3
+picos: audio/viento-en-comala.json
+libro: pedro-paramo
+resumen: Un viento grave que hice con ruido filtrado para leer los capítulos de Comala. Es sonido propio, sin derechos de terceros.
+marcas:
+  - { t: 3, texto: Empieza el viento, enlace: comala }
+  - { t: 28, texto: Se apaga }

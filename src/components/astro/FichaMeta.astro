@@ -74,7 +74,7 @@ const grupos = campos.map((c) => ({
   {
     grupos.length > 0 && (
       <div class="relaciones" data-pagefind-ignore>
-        <ListaEnlaces grupos={grupos} grafo={grafo} lado="destino" />
+        <ListaEnlaces grupos={grupos} grafo={grafo} lado="destino" nivel={2} />
       </div>
     )
   }

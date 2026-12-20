@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import TemaToggle from '../components/islas/TemaToggle.svelte';
 import { url } from '../lib/url';
 
 interface Props {
@@ -10,6 +9,20 @@ interface Props {
 
 const { titulo, descripcion = 'Jardín digital literario de Diego' } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} · Bookbrain` : 'Bookbrain';
+
+const secciones = [
+  ['/libros/', 'Libros'],
+  ['/personajes/', 'Personajes'],
+  ['/lugares/', 'Lugares'],
+  ['/conceptos/', 'Conceptos'],
+  ['/mapas/', 'Mapas'],
+  ['/lineas/', 'Líneas'],
+  ['/grafo/', 'Grafo'],
+  ['/buscar/', 'Buscar'],
+] as const;
+// La sección activa se marca con aria-current (y con estilo) para lectores de pantalla.
+const actual = Astro.url.pathname;
+const activa = (ruta: string) => actual.startsWith(url(ruta));
 ---
 
 <!doctype html>
@@ -29,27 +42,54 @@ const tituloCompleto = titulo ? `${titulo} · Bookbrain` : 'Bookbrain';
     </script>
   </head>
   <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
     <header class="contenedor cabecera">
-      <a class="marca" href={url('/')}>Bookbrain</a>
-      <nav>
-        <a href={url('/libros/')}>Libros</a>
-        <a href={url('/personajes/')}>Personajes</a>
-        <a href={url('/lugares/')}>Lugares</a>
-        <a href={url('/conceptos/')}>Conceptos</a>
-        <a href={url('/mapas/')}>Mapas</a>
-        <a href={url('/lineas/')}>Líneas</a>
-        <a href={url('/grafo/')}>Grafo</a>
-        <a href={url('/buscar/')}>Buscar</a>
+      <a class="marca" href={url('/')} aria-current={actual === url('/') ? 'page' : undefined}>Bookbrain</a>
+      <nav aria-label="Principal">
+        {
+          secciones.map(([ruta, nombre]) => (
+            <a href={url(ruta)} aria-current={activa(ruta) ? 'page' : undefined}>
+              {nombre}
+            </a>
+          ))
+        }
       </nav>
-      <TemaToggle client:load />
+      <!-- Botón de tema sin framework: así las páginas de lectura no cargan JavaScript de Svelte. -->
+      <button type="button" class="tema-toggle" id="tema-toggle" aria-label="Cambiar el tema">
+        <span aria-hidden="true">◐</span>
+      </button>
     </header>
-    <main class="contenedor">
+    <main class="contenedor" id="contenido" tabindex="-1">
       <slot />
     </main>
     <footer class="contenedor pie meta">
       Un jardín que crece leyendo. · <a href={url('/etiquetas/')}>Etiquetas</a>
+      {' · '}<a href={url('/audios/')}>Audios</a>
       {' · '}<a href={url('/grafo.json')}>grafo.json</a>
     </footer>
+    <script is:inline>
+      (() => {
+        const boton = document.getElementById('tema-toggle');
+        const raiz = document.documentElement;
+        const sistema = matchMedia('(prefers-color-scheme: dark)');
+        const actual = () => raiz.dataset.tema || (sistema.matches ? 'oscuro' : 'claro');
+        const pintar = () => {
+          const oscuro = actual() === 'oscuro';
+          boton.firstElementChild.textContent = oscuro ? '☀' : '☾';
+          boton.setAttribute('aria-label', oscuro ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+          boton.title = oscuro ? 'Tema claro' : 'Tema oscuro';
+        };
+        boton.addEventListener('click', () => {
+          raiz.dataset.tema = actual() === 'oscuro' ? 'claro' : 'oscuro';
+          try {
+            localStorage.setItem('tema', raiz.dataset.tema);
+          } catch {}
+          pintar();
+        });
+        sistema.addEventListener('change', pintar);
+        pintar();
+      })();
+    </script>
   </body>
 </html>
 
@@ -78,6 +118,44 @@ const tituloCompleto = titulo ? `${titulo} · Bookbrain` : 'Bookbrain';
   }
   nav a {
     text-decoration: none;
+  }
+  nav a[aria-current='page'] {
+    color: var(--texto);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+  .saltar {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 1000;
+    padding: 0.5rem 0.9rem;
+    background: var(--acento);
+    color: var(--fondo);
+    border-radius: 0.375rem;
+    font-family: var(--fuente-ui);
+  }
+  .saltar:focus {
+    top: 0.75rem;
+  }
+  main:focus {
+    outline: none;
+  }
+  .tema-toggle {
+    background: none;
+    border: 1px solid var(--borde);
+    color: var(--texto);
+    border-radius: 999px;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .tema-toggle:hover {
+    border-color: var(--acento);
+    color: var(--acento);
   }
   @media (max-width: 40rem) {
     nav {

@@ -32,6 +32,7 @@ export const TIPOS = [
   { coleccion: 'conceptos', nombre: 'Conceptos' },
   { coleccion: 'mapas', nombre: 'Mapas' },
   { coleccion: 'lineas', nombre: 'Líneas' },
+  { coleccion: 'audios', nombre: 'Audios' },
 ] as const;
 
 export const MADUREZ = [

@@ -68,7 +68,7 @@ const filas = eventos.map((e, i) => ({
               {cuando && <span class={historico ? 'anio' : undefined}>{cuando}</span>}
               {e.capitulo && <span>capítulo {e.capitulo}</span>}
             </p>
-            <h3>{e.titulo}</h3>
+            <h2 class="titulo-evento">{e.titulo}</h2>
             {e.nota && <p class="nota">{e.nota}</p>}
             {vinculos.length > 0 && (
               <p class="vinculos">
@@ -129,7 +129,7 @@ const filas = eventos.map((e, i) => ({
     font-weight: 700;
     color: var(--texto);
   }
-  h3 {
+  .titulo-evento {
     margin: 0.1rem 0 0.25rem;
     font-size: 1.1rem;
   }

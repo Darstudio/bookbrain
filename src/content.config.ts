@@ -158,8 +158,10 @@ const audios = defineCollection({
     tipo: z.enum(['banda-sonora', 'nota-de-voz']),
     archivo: z.string().optional(), // relativo a public/media/
     url: z.url().optional(), // música con derechos: enlazar, no subir
-    picos: z.string().optional(),
+    picos: z.string().optional(), // JSON de `pnpm picos`, relativo a public/media/
     libro: reference('libros').optional(),
+    resumen: z.string().max(280).optional(),
+    // `enlace` se resuelve como un wikilink: slug, alias o coleccion/slug.
     marcas: z
       .array(z.object({ t: z.number().nonnegative(), texto: z.string(), enlace: z.string().optional() }))
       .default([]),

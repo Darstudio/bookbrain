@@ -12,15 +12,18 @@ interface Props {
   grupos: { titulo: string; aristas: Arista[] }[];
   grafo: Grafo;
   lado: 'origen' | 'destino';
+  /** Nivel del título de cada grupo, para no saltar niveles (h1 → h3). */
+  nivel?: 2 | 3;
 }
 
-const { grupos, grafo, lado } = Astro.props;
+const { grupos, grafo, lado, nivel = 3 } = Astro.props;
+const Titulo = `h${nivel}` as const;
 ---
 
 {
   grupos.map(({ titulo, aristas }) => (
     <section class="grupo">
-      <h3>{titulo}</h3>
+      <Titulo class="titulo-grupo">{titulo}</Titulo>
       <ul>
         {aristas.map((a) => {
           const n = nodoPorId(grafo, a[lado]);
@@ -42,7 +45,7 @@ const { grupos, grafo, lado } = Astro.props;
 }
 
 <style>
-  .grupo h3 {
+  .titulo-grupo {
     font-family: var(--fuente-ui);
     font-size: 0.8rem;
     text-transform: uppercase;

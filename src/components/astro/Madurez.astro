@@ -3,7 +3,10 @@ interface Props {
   nivel: 'semilla' | 'brote' | 'arbol';
 }
 const { nivel } = Astro.props;
-const etiqueta = { semilla: '🌱 semilla', brote: '🌿 brote', arbol: '🌳 árbol' }[nivel];
+const [icono, nombre] = { semilla: ['🌱', 'semilla'], brote: ['🌿', 'brote'], arbol: ['🌳', 'árbol'] }[nivel];
 ---
 
-<span class={`madurez madurez-${nivel}`} data-pagefind-ignore>{etiqueta}</span>
+<!-- El emoji es decorativo; el lector de pantalla oye "madurez: semilla". -->
+<span class={`madurez madurez-${nivel}`} data-pagefind-ignore
+  ><span aria-hidden="true">{icono}</span> <span class="visualmente-oculto">madurez:</span>{nombre}</span
+>

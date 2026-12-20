@@ -1,6 +1,8 @@
 titulo: 
 tipo: nota-de-voz           # banda-sonora | nota-de-voz
-archivo: audio/<slug>.mp3   # solo audio propio
+archivo: audio/<slug>.mp3   # solo audio propio, en public/media/audio/
+picos: audio/<slug>.json    # lo genera `pnpm picos`
 # url: https://...          # música con derechos: enlazar, no subir
 libro: 
-marcas: []                  # - { t: 42, texto: ..., enlace: <slug> }
+resumen: 
+marcas: []                  # - { t: 42, texto: ..., enlace: <slug, alias o coleccion/slug> }
