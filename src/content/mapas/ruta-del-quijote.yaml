@@ -8,6 +8,5 @@ pines:                       # sin lat/lng: se toman de las coordenadas del luga
   - { lugar: el-toboso }
 rutas:
   - titulo: Mi ruta para cuando lo lea
-    color: "#b4532a"
     puntos: [[39.325, -3.482], [39.405, -3.124], [39.513, -3.001]]   # [lat, lng] en mapas reales
     libro: don-quijote

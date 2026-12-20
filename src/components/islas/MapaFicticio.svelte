@@ -68,7 +68,7 @@
         for (const r of rutas) {
           const linea = L.polyline(
             r.puntos.map(([x, y]) => aLatLng(x, y)),
-            { color: r.color ?? '#b4532a', weight: 4, opacity: 0.85, dashArray: '8 6', lineCap: 'round' },
+            { color: r.color ?? '#a91d3a', /* la imagen es clara en los dos temas */ weight: 4, opacity: 0.85, dashArray: '8 6', lineCap: 'round' },
           ).addTo(mapa);
           const libro = r.libro
             ? `<br><a href="${r.libro.url}">${escapar(r.libro.titulo)}</a>`

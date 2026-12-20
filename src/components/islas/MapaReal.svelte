@@ -6,7 +6,7 @@
    */
   import { onMount } from 'svelte';
   import { escapar, TEXTOS_MAPLIBRE, type PinMapa, type RutaMapa } from '../../lib/datos-mapa';
-  import { observarTema, temaActual } from '../../lib/tema';
+  import { observarTema, temaActual, variable } from '../../lib/tema';
   import { cargarCss } from '../../lib/css';
   // `?url` da solo la ruta del archivo: el CSS se pide al montar el mapa, no en cada ficha.
   import cssMaplibre from 'maplibre-gl/dist/maplibre-gl.css?url';
@@ -95,7 +95,8 @@
               type: 'line',
               source: id,
               layout: { 'line-cap': 'round', 'line-join': 'round' },
-              paint: { 'line-color': r.color ?? '#b4532a', 'line-width': 4, 'line-dasharray': [2, 1.5] },
+              // Sin color propio, la ruta usa el de libros del tema actual (se relee al cambiar de tema).
+              paint: { 'line-color': r.color ?? variable('--c-libros'), 'line-width': 4, 'line-dasharray': [2, 1.5] },
             });
           });
         };

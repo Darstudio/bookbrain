@@ -8,10 +8,10 @@ pines:
   - { lugar: riohacha, x: 1420, y: 330 }
 rutas:
   - titulo: La travesía de los fundadores
-    color: "#b4532a"
+    color: "#a91d3a"
     puntos: [[1420, 330], [1300, 380], [1160, 470], [1010, 520], [850, 560], [700, 560]]
     libro: cien-anos-de-soledad
   - titulo: La expedición hacia el mar
-    color: "#2f6fa8"
+    color: "#2f5d7c"
     puntos: [[700, 560], [720, 420], [760, 210], [800, 90]]
     libro: cien-anos-de-soledad

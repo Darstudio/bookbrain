@@ -1,23 +1,24 @@
 /* Tokens de color: tema claro por defecto, oscuro por preferencia o elección. */
 :root {
-  --fondo: #faf7f2;
-  --superficie: #ffffff;
-  --texto: #2a2622;
-  --texto-suave: #6b625a;
-  --borde: #e4ddd3;
-  --acento: #2f6b4f;
-  /* Más oscuros que en la fase 1: con 0.75rem necesitan 4.5:1 de contraste (WCAG AA). */
-  --semilla: #86662a;
-  --brote: #47762a;
-  --arbol: #2f6b4f;
-  /* Un color por tipo de nota (grafo, leyenda, buscador). */
-  --c-libros: #b4532a;
-  --c-personajes: #2f6fa8;
-  --c-lugares: #4f8a2c;
-  --c-conceptos: #8a4fa3;
-  --c-mapas: #1f8a8a;
-  --c-lineas: #8a6d1f;
-  --c-audios: #b03a6e;
+  /* Paleta: negros y rojos sobre #151515, #A91D3A, #C73659 y #EEEEEE. Todo texto pasa 4.5:1. */
+  --fondo: #eeeeee;
+  --superficie: #fafafa;
+  --texto: #151515;
+  --texto-suave: #575757;
+  --borde: #d4d4d4;
+  --acento: #a91d3a;
+  /* Madurez: semilla gris, brote rosa, árbol carmesí (de menos a más madura). */
+  --semilla: #5e5e5e;
+  --brote: #c33557; /* #C73659 da 4.41:1 sobre #EEEEEE: un punto más oscuro */
+  --arbol: #a91d3a;
+  /* Un color por tipo de nota (grafo, leyenda, mapas). Marcas no textuales: al menos 3:1. */
+  --c-libros: #a91d3a;
+  --c-personajes: #2f5d7c;
+  --c-lugares: #4e7347;
+  --c-conceptos: #7a3f8b;
+  --c-mapas: #2a7370;
+  --c-lineas: #94661d;
+  --c-audios: #c73659;
   --fuente-texto: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --fuente-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ancho: 42rem;
@@ -26,43 +27,45 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema='claro']) {
-    --fondo: #1a1816;
-    --superficie: #23201d;
-    --texto: #ece6dd;
-    --texto-suave: #a69c90;
-    --borde: #3a352f;
-    --acento: #7fc29b;
-    --semilla: #d6b46a;
-    --brote: #a3cf7a;
-    --arbol: #7fc29b;
-    --c-libros: #e8956a;
-    --c-personajes: #7fb2e5;
-    --c-lugares: #a3d17c;
-    --c-conceptos: #c99be0;
-  --c-mapas: #6fd0c8;
-  --c-lineas: #dcc27a;
-  --c-audios: #ec8db5;
+    --fondo: #151515;
+    --superficie: #1f1f1f;
+    --texto: #eeeeee;
+    --texto-suave: #a6a6a6;
+    --borde: #363636;
+    /* Los rojos base no llegan a 4.5:1 sobre #151515: se aclaran sin cambiar el tono. */
+    --acento: #d4617d; /* desde #C73659 */
+    --semilla: #a6a6a6;
+    --brote: #ec8fa6;
+    --arbol: #e25472; /* desde #A91D3A */
+    --c-libros: #e25472;
+    --c-personajes: #82aacb;
+    --c-lugares: #97ba89;
+    --c-conceptos: #c18dcf;
+    --c-mapas: #72c0bb;
+    --c-lineas: #d7a75d;
+    --c-audios: #f2a3b7;
     color-scheme: dark;
   }
 }
 
 :root[data-tema='oscuro'] {
-  --fondo: #1a1816;
-  --superficie: #23201d;
-  --texto: #ece6dd;
-  --texto-suave: #a69c90;
-  --borde: #3a352f;
-  --acento: #7fc29b;
-  --semilla: #d6b46a;
-  --brote: #a3cf7a;
-  --arbol: #7fc29b;
-  --c-libros: #e8956a;
-  --c-personajes: #7fb2e5;
-  --c-lugares: #a3d17c;
-  --c-conceptos: #c99be0;
-  --c-mapas: #6fd0c8;
-  --c-lineas: #dcc27a;
-  --c-audios: #ec8db5;
+  --fondo: #151515;
+  --superficie: #1f1f1f;
+  --texto: #eeeeee;
+  --texto-suave: #a6a6a6;
+  --borde: #363636;
+  /* Los rojos base no llegan a 4.5:1 sobre #151515: se aclaran sin cambiar el tono. */
+  --acento: #d4617d; /* desde #C73659 */
+  --semilla: #a6a6a6;
+  --brote: #ec8fa6;
+  --arbol: #e25472; /* desde #A91D3A */
+  --c-libros: #e25472;
+  --c-personajes: #82aacb;
+  --c-lugares: #97ba89;
+  --c-conceptos: #c18dcf;
+  --c-mapas: #72c0bb;
+  --c-lineas: #d7a75d;
+  --c-audios: #f2a3b7;
   color-scheme: dark;
 }
 

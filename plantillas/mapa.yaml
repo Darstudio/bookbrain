@@ -13,6 +13,6 @@ pines: []
 #   Un lugar también puede ubicarse desde su ficha con en_mapa: { mapa: <slug>, x, y }
 rutas: []
 #   - titulo: 
-#     color: "#b4532a"
+#     color: "#a91d3a"   # opcional; sin color, la ruta usa el de libros del tema
 #     puntos: [[0, 0], [0, 0]]   # ficticio: [x, y]; real: [lat, lng]
 #     libro: <slug>
