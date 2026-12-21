@@ -33,7 +33,6 @@ export interface Nodo {
   coleccion: string;
   slug: string;
   titulo: string;
-  madurez: string;
   etiquetas: string[];
   resumen?: string;
   /** Ruta sin base path. */
@@ -125,8 +124,6 @@ export function construirGrafo(notas: NotaFuente[]): Grafo {
     coleccion: n.coleccion,
     slug: n.id,
     titulo: String(n.data.titulo ?? n.id),
-    // Mapas y líneas no tienen madurez.
-    madurez: typeof n.data.madurez === 'string' ? n.data.madurez : '',
     etiquetas: comoLista(n.data.etiquetas).map(String),
     resumen: typeof n.data.resumen === 'string' ? n.data.resumen : undefined,
     ruta: rutaNota(n.coleccion, n.id),

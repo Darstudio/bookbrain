@@ -33,9 +33,9 @@ El mantenimiento (`pnpm enlaces`, `pnpm podar`, `pnpm enlazar`) lo corre Claude 
 | `pnpm check` | Revisa tipos y esquemas (`astro check`) |
 | `pnpm preview` | Sirve el `dist/` ya construido (la búsqueda solo funciona aquí, no en `pnpm dev`) |
 | `pnpm enlaces` | Falla con wikilinks ambiguos o referencias rotas; reporta los enlaces por plantar y las notas huérfanas |
-| `pnpm nueva-ficha <libro\|personaje\|lugar\|concepto> "Título"` | Crea la ficha desde su plantilla, como `semilla` y con fecha de hoy |
+| `pnpm nueva-ficha <libro\|personaje\|lugar\|concepto> "Título"` | Crea la ficha desde su plantilla, con fecha de hoy |
 | `pnpm enlazar <slug>` | Lista menciones del título o alias de una nota que todavía no son enlace, con el wikilink sugerido. No edita |
-| `pnpm podar [--dias N]` | Semillas viejas, brotes sin cuidar, notas sueltas, libros sin reseña personal y enlaces por plantar más nombrados. No edita |
+| `pnpm podar` | Notas sueltas, libros sin reseña personal y enlaces por plantar más nombrados. No edita |
 | `pnpm picos [archivo]` | Precalcula la forma de onda de los audios de `public/media/audio/` (necesita ffmpeg) |
 
 Comandos de Claude Code en `.claude/commands/`: `/libro` (el flujo completo de arriba), y `/enlazar` y `/podar` para mantenimiento. Los dos últimos proponen y esperan confirmación antes de editar.
@@ -54,14 +54,13 @@ Comandos de Claude Code en `.claude/commands/`: `/libro` (el flujo completo de a
 | lineas | `src/content/lineas/` | `.yaml` | `plantillas/linea-tiempo.yaml` |
 | audios | `src/content/audios/` | `.yaml` | `plantillas/audio.yaml` |
 
-Campos comunes a toda nota en prosa: `titulo`, `madurez`, `plantada`, `cuidada?`, `etiquetas`, `alias`, `resumen?` (máximo 280 caracteres).
+Campos comunes a toda nota en prosa: `titulo`, `plantada`, `cuidada?`, `etiquetas`, `alias`, `resumen?` (máximo 280 caracteres).
 
 Las relaciones se declaran en un solo lado. Por ejemplo, basta con que el libro liste `personajes: [kvothe]`; los backlinks se calculan en el build.
 
 ## Reglas
 
 - **Slugs:** el slug es el nombre del archivo. Va en minúscula, con guiones y sin tildes ni eñes (`cien-anos-de-soledad.md`), y no se repite dentro de su colección. Las etiquetas siguen la misma regla.
-- **Madurez:** `semilla` (idea o apunte rápido), `brote` (ya tiene estructura y algunos enlaces) o `arbol` (nota trabajada y estable). Una ficha nueva empieza como `semilla`, con `plantada` en la fecha de hoy. Cuando se revisa a fondo, se actualiza `cuidada`.
 - **Wikilinks:** `[[slug]]`, `[[slug|texto visible]]` o `[[Alias]]` (el título y los `alias` también resuelven). Primero se busca por slug y después por alias. Si hay dos coincidencias, el build falla y pide la forma explícita `[[personajes/kvothe]]` (pasa hoy con `pedro-paramo` y `don-quijote`, que son libro y personaje). Un enlace a una nota que todavía no existe queda "por plantar". Los `[[...]]` dentro de código no cuentan.
 - **Base path:** todo enlace interno, imagen o audio pasa por `url()` o `media()` de `src/lib/url.ts`. Nunca se escribe `href="/..."` a mano, porque el sitio vive en `/bookbrain`.
 - **Archivos pesados:** van en `public/media/` (`portadas/`, `mapas/`, `audio/`) y se citan sin el prefijo `media/`. Música y mapas con derechos de autor se enlazan con `url`, no se suben.
@@ -88,7 +87,7 @@ La arquitectura completa está en `ARQUITECTURA.md` (copia del documento origina
 
 1. **Cimientos** (hecha): proyecto, esquemas, layout con tema claro y oscuro, despliegue y tres libros de prueba.
 2. **Jardín conectado** (hecha): wikilinks, `src/lib/grafo.ts`, backlinks, `grafo.json`, páginas por colección y por etiqueta, vista previa con el `resumen` al pasar el cursor, `pnpm enlaces` y comandos `/nueva-ficha` y `/registrar-lectura` (después reemplazados por `/libro`).
-3. **Exploración** (hecha): `/grafo` con force-graph sobre `grafo.json` (filtros por tipo y madurez, `?nota=<coleccion/slug>` para resaltar una nota), minigrafo "Vecindario" en cada ficha y `/buscar` con Pagefind (filtros por tipo, madurez y libro).
+3. **Exploración** (hecha): `/grafo` con force-graph sobre `grafo.json` (filtros por tipo, `?nota=<coleccion/slug>` para resaltar una nota), minigrafo "Vecindario" en cada ficha y `/buscar` con Pagefind (filtros por tipo y libro).
 4. **Mapas y tiempo** (hecha): `/mapas/<slug>` con MapLibre + OpenFreeMap (reales) o Leaflet `CRS.Simple` (ficticios), minimapa en cada lugar real, y `/lineas/<slug>` narrativas e históricas.
 5. **Sonido y pulido** (hecha): reproductor con wavesurfer.js y marcas enlazadas, página de inicio (leyendo ahora, recién plantado, en crecimiento, por plantar), revisión de accesibilidad con axe y comandos `/enlazar` y `/podar`.
 
@@ -118,7 +117,7 @@ La arquitectura completa está en `ARQUITECTURA.md` (copia del documento origina
 ## Accesibilidad
 
 - Se revisa con axe-core (WCAG 2.1 AA y buenas prácticas) en las páginas principales y en los dos temas. Tiene que quedar sin problemas.
-- Los colores de texto tienen al menos 4,5:1 de contraste, también las píldoras de madurez. Si se cambia un color en `global.css`, se vuelve a medir.
+- Los colores de texto tienen al menos 4,5:1 de contraste. Si se cambia un color en `global.css`, se vuelve a medir.
 - Los encabezados no saltan niveles. Las islas con lienzo (grafo y mapas) tienen al lado su versión en HTML (lista de notas o de lugares).
 - Los emojis son decorativos (`aria-hidden` o `content: '…' / ''`). Los enlaces por plantar llevan texto oculto "(nota por plantar)".
 - El botón de tema es JavaScript propio, sin Svelte: las páginas sin islas no cargan JavaScript.
@@ -127,4 +126,4 @@ La arquitectura completa está en `ARQUITECTURA.md` (copia del documento origina
 
 - **Isla `Grafo.svelte`:** importa force-graph y d3-force dentro de `onMount`, así no corre en el servidor y solo se descarga donde hay grafo. En `/grafo` lee `grafo.json` (`client:load`); en las fichas recibe el vecindario ya calculado en el build (`client:visible`).
 - **Colores por tipo:** variables `--c-libros`, `--c-personajes`, `--c-lugares` y `--c-conceptos` en `global.css`, con versión clara y oscura. El grafo las relee al cambiar de tema.
-- **Pagefind** indexa solo lo que está dentro de `data-pagefind-body` (el `<article>` de cada ficha): título, alias, resumen y texto. La cabecera (fechas, madurez, etiquetas, relaciones) lleva `data-pagefind-ignore` para que los extractos no se llenen de ruido. Los filtros `tipo`, `madurez` y `libro` se declaran en `src/pages/[coleccion]/[slug].astro`.
+- **Pagefind** indexa solo lo que está dentro de `data-pagefind-body` (el `<article>` de cada ficha): título, alias, resumen y texto. La cabecera (fechas, etiquetas, relaciones) lleva `data-pagefind-ignore` para que los extractos no se llenen de ruido. Los filtros `tipo` y `libro` se declaran en `src/pages/[coleccion]/[slug].astro`.

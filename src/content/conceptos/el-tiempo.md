@@ -1,6 +1,5 @@
 ---
 titulo: El tiempo
-madurez: semilla
 plantada: 2026-12-20
 etiquetas: [temas, estructura]
 resumen: Tiempos circulares y fragmentados que obligan a reconstruir la historia.

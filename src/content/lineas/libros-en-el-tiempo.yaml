@@ -11,6 +11,11 @@ eventos:
     fecha: 1955-03-01
     fecha_texto: 1955, México
     libro: pedro-paramo
+  - orden: 35
+    titulo: Sale La mano izquierda de la oscuridad
+    fecha: 1969-01-01
+    fecha_texto: "1969"
+    libro: la-mano-izquierda-de-la-oscuridad
   - orden: 30
     titulo: Sale Cien años de soledad
     fecha: 1967-05-30
@@ -24,3 +29,8 @@ eventos:
     titulo: Empieza la lectura de Cien años de soledad
     fecha: 2026-12-01
     libro: cien-anos-de-soledad
+  - orden: 45
+    titulo: Lectura de La mano izquierda de la oscuridad
+    fecha: 2026-10-01
+    fecha_texto: octubre y noviembre de 2026
+    libro: la-mano-izquierda-de-la-oscuridad

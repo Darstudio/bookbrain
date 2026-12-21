@@ -1,0 +1,27 @@
+# Boceto propio del gran continente, ubicado con mapas de referencia que Diego guarda en biblioteca/referencias/ (con derechos de autor, no se publican).
+titulo: Gueden, el gran continente
+tipo: ficticio
+imagen: mapas/gueden.svg
+dimensiones: { ancho: 1600, alto: 1100 }
+pines:
+  - { lugar: erhenrang, x: 1000, y: 560 }
+  - { lugar: oderhord, x: 1330, y: 530 }
+  - { lugar: mishnori, x: 740, y: 545 }
+  - { lugar: pulefen, x: 265, y: 270 }
+  - { lugar: hielo-de-gobrin, x: 560, y: 140 }
+  - { lugar: kurkurast, x: 965, y: 300 }
+  - { lugar: sassinod, x: 935, y: 370 }
+  - { lugar: estre, x: 1195, y: 790 }
+rutas:
+  - titulo: Huida de Estraven por el golfo de Charisune
+    color: "#2f5d7c"
+    puntos: [[930, 538], [895, 575], [852, 622]]
+    libro: la-mano-izquierda-de-la-oscuridad
+  - titulo: Travesía del Hielo de Gobrin
+    color: "#a91d3a"
+    puntos: [[265, 270], [320, 215], [370, 195], [480, 160], [620, 150], [760, 165], [860, 200], [920, 255], [965, 300]]
+    libro: la-mano-izquierda-de-la-oscuridad
+  - titulo: Hacia la frontera
+    color: "#94661d"
+    puntos: [[965, 300], [950, 335], [935, 370]]
+    libro: la-mano-izquierda-de-la-oscuridad

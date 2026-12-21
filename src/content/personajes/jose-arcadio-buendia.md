@@ -3,7 +3,6 @@ titulo: José Arcadio Buendía
 relaciones:
   - { con: ursula-iguaran, tipo: pareja }
 lugares: [macondo]
-madurez: semilla
 plantada: 2026-12-20
 etiquetas: [fundadores]
 resumen: El patriarca que funda Macondo y se obsesiona con los inventos que trae Melquíades.

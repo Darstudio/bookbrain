@@ -16,7 +16,6 @@ const slug = z
 // Campos comunes a toda nota en prosa.
 const nota = z.object({
   titulo: z.string().min(1),
-  madurez: z.enum(['semilla', 'brote', 'arbol']).default('semilla'),
   plantada: z.coerce.date(),
   cuidada: z.coerce.date().optional(),
   etiquetas: z.array(slug).default([]),
@@ -41,7 +40,7 @@ const libros = defineCollection({
       .optional(),
     valoracion: z.number().int().min(1).max(5).optional(),
     portada: z.string().optional(), // archivo en public/media/portadas/
-    saga: z.object({ nombre: z.string(), orden: z.number().int().positive() }).optional(),
+    saga: z.object({ nombre: z.string(), orden: z.number().int().positive().optional() }).optional(),
     personajes: z.array(reference('personajes')).default([]),
     lugares: z.array(reference('lugares')).default([]),
     conceptos: z.array(reference('conceptos')).default([]),

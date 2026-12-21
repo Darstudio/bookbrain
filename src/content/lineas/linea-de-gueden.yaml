@@ -1,0 +1,110 @@
+titulo: Línea de Gueden
+eje: narrativo
+eventos:
+  - orden: 10
+    titulo: Desfile en Erhenrang y cena con Estraven
+    capitulo: 1
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [genly-ai, estraven, argaven-xv]
+    lugar: erhenrang
+    nota: Primavera del año uno. La vida de Ai está en peligro y él no lo sabe (p. 6).
+  - orden: 20
+    titulo: Estraven es desterrado
+    capitulo: 3
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [estraven, argaven-xv]
+    lugar: erhenrang
+    nota: Pierde el título y tiene que salir de Karhide (p. 23).
+  - orden: 30
+    titulo: Audiencia de Ai con el rey
+    capitulo: 3
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [genly-ai, argaven-xv]
+    lugar: erhenrang
+  - orden: 40
+    titulo: La predicción en Oderhord
+    capitulo: 5
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [genly-ai, faxe]
+    lugar: oderhord
+    nota: Gueden será miembro del Ecumen antes de cinco años (p. 47).
+  - orden: 50
+    titulo: Estraven huye a Orgoreyn por el golfo de Charisune
+    capitulo: 6
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [estraven, ashe]
+    lugar: orgoreyn
+    nota: Ashe lo espera en Kuseben; una patrulla lo lleva hasta el puerto de Shelt (p. 52 y 55).
+  - orden: 60
+    titulo: Tibe regente y el ataque de Sassinod
+    capitulo: 8
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [tibe, argaven-xv]
+    lugar: sassinod
+    nota: El rey espera un heredero y Tibe gobierna empujando a la guerra (p. 68 y 70).
+  - orden: 70
+    titulo: Ai viaja a Orgoreyn
+    capitulo: 8
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [genly-ai]
+    lugar: orgoreyn
+  - orden: 80
+    titulo: Los comensales de Mishnori
+    capitulo: 10
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [genly-ai, obsle, yegey, shusgis, estraven]
+    lugar: mishnori
+  - orden: 90
+    titulo: Arresto y granja Pulefen
+    capitulo: 13
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [genly-ai]
+    lugar: pulefen
+  - orden: 100
+    titulo: Estraven rescata a Ai
+    capitulo: 14
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [estraven, genly-ai]
+    lugar: pulefen
+    nota: Entra como guardia con papeles falsos y lo saca cargándolo de noche (p. 123 y 125).
+  - orden: 110
+    titulo: Subida al hielo entre el Drumner y el Dremegole
+    capitulo: 16
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [estraven, genly-ai]
+    lugar: hielo-de-gobrin
+    nota: Estraven recita la balada de Tormer, la de la mano izquierda de la oscuridad (p. 152).
+  - orden: 120
+    titulo: El habla mental en el Hielo
+    capitulo: 18
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [genly-ai, estraven]
+    lugar: hielo-de-gobrin
+    nota: Estraven oye la voz de Ai como la de su hermano Arek (p. 164).
+  - orden: 130
+    titulo: Llegada a Kurkurast
+    capitulo: 19
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [genly-ai, estraven]
+    lugar: kurkurast
+  - orden: 140
+    titulo: Muerte de Estraven en la frontera
+    capitulo: 19
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [estraven, genly-ai]
+    lugar: sassinod
+    nota: Corre hacia la cerca y los guardias le disparan para matarlo (p. 185).
+  - orden: 150
+    titulo: Cae Tibe y desciende la nave del Ecumen
+    capitulo: 20
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [genly-ai, argaven-xv, faxe, tibe]
+    lugar: erhenrang
+    nota: Argaven recibe la nave pero no levanta el destierro de Estraven (p. 193).
+  - orden: 160
+    titulo: Ai visita Estre
+    capitulo: 20
+    libro: la-mano-izquierda-de-la-oscuridad
+    personajes: [genly-ai]
+    lugar: estre
+    nota: Sorve, el hijo de Estraven, le pide que les cuente cómo murió (p. 197).

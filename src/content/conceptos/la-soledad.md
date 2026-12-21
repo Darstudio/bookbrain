@@ -1,7 +1,6 @@
 ---
 titulo: La soledad
 relacionados: [la-memoria]
-madurez: semilla
 plantada: 2026-12-20
 etiquetas: [temas]
 resumen: Cada Buendía termina solo a su manera, aunque viva en una casa llena de gente.

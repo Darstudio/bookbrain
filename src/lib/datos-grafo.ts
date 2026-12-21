@@ -6,7 +6,6 @@ export interface NodoDatos {
   id: string;
   titulo: string;
   coleccion: string;
-  madurez: string;
   etiquetas: string[];
   url: string;
   enlaces: number;
@@ -33,10 +32,4 @@ export const TIPOS = [
   { coleccion: 'mapas', nombre: 'Mapas' },
   { coleccion: 'lineas', nombre: 'Líneas' },
   { coleccion: 'audios', nombre: 'Audios' },
-] as const;
-
-export const MADUREZ = [
-  { valor: 'semilla', nombre: '🌱 Semilla' },
-  { valor: 'brote', nombre: '🌿 Brote' },
-  { valor: 'arbol', nombre: '🌳 Árbol' },
 ] as const;

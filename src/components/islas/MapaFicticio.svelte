@@ -65,6 +65,12 @@
         };
         encuadrar();
 
+        // Con la imagen muy chica (celular) los rótulos se encimen: se ocultan hasta acercar el mapa.
+        const rotulos = () =>
+          contenedor.classList.toggle('rotulos-ocultos', ancho * Math.pow(2, mapa!.getZoom()) < 600);
+        mapa.on('zoomend', rotulos);
+        rotulos();
+
         for (const r of rutas) {
           const linea = L.polyline(
             r.puntos.map(([x, y]) => aLatLng(x, y)),
@@ -140,6 +146,13 @@
     place-items: center;
     margin: 0;
     pointer-events: none;
+  }
+  .lienzo:global(.rotulos-ocultos) :global(.pin-mapa .rotulo) {
+    display: none;
+  }
+  .lienzo:global(.rotulos-ocultos) :global(.pin-mapa:hover .rotulo),
+  .lienzo:global(.rotulos-ocultos) :global(.pin-mapa:focus-visible .rotulo) {
+    display: inline;
   }
   .lienzo :global(.leaflet-container) {
     font-family: var(--fuente-ui);

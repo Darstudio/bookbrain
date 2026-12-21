@@ -19,7 +19,7 @@ Diego no escribe nada en esta etapa: yo preparo todo, Diego valida y su reseña 
 
 ## 3. Lo que se prepara
 
-Todo lo nuevo lleva `madurez: semilla` y `plantada` con la fecha de hoy. Para crear cada archivo usa `corepack pnpm nueva-ficha <tipo> "Título"`.
+Todo lo nuevo lleva `plantada` con la fecha de hoy. Para crear cada archivo usa `corepack pnpm nueva-ficha <tipo> "Título"`.
 
 - **Libro:** autoría, año, `estado_lectura`, `edicion_leida` (si se conoce), etiquetas y un `resumen` de hasta 280 caracteres. En el cuerpo, una sección `## De qué trata` (2 a 4 párrafos) y, si aporta, `## Estructura` o `## Temas`. Al final, siempre `## Reseña personal de Diego` con `*Pendiente.*` (la plantilla ya la trae); si la ficha ya tenía una reseña escrita, no la toques. Lista sus `personajes`, `lugares` y `conceptos`.
 - **Personajes:** los importantes hasta donde llega el alcance. Cada uno con un `resumen`, 1 o 2 párrafos y sus `relaciones` (declaradas en un solo lado).

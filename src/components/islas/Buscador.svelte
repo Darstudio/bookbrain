@@ -31,12 +31,12 @@
     ): Promise<{ results: { data(): Promise<Resultado> }[] } | null>;
   }
 
-  const ETIQUETAS: Record<string, string> = { tipo: 'Tipo', madurez: 'Madurez', libro: 'Libro' };
+  const ETIQUETAS: Record<string, string> = { tipo: 'Tipo', libro: 'Libro' };
 
   let pagefind: Pagefind | undefined;
   let estado = $state<'cargando' | 'listo' | 'sin-indice'>('cargando');
   let consulta = $state('');
-  let elegidos = $state<Record<string, string>>({ tipo: '', madurez: '', libro: '' });
+  let elegidos = $state<Record<string, string>>({ tipo: '', libro: '' });
   let opciones = $state<Record<string, string[]>>({});
   let resultados = $state<Resultado[]>([]);
   let total = $state<number | undefined>(undefined);

@@ -3,7 +3,6 @@ titulo: Coronel Aureliano Buendía
 alias: [Aureliano Buendía, El coronel]
 relaciones:
   - { con: jose-arcadio-buendia, tipo: familia }
-madurez: semilla
 plantada: 2026-12-20
 etiquetas: [guerra]
 resumen: Promovió treinta y dos levantamientos armados y los perdió todos.

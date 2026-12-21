@@ -7,7 +7,7 @@
    * y solo se descarga en las páginas que tienen grafo.
    */
   import { onMount } from 'svelte';
-  import { MADUREZ, TIPOS, type DatosGrafo, type NodoDatos } from '../../lib/datos-grafo';
+  import { TIPOS, type DatosGrafo, type NodoDatos } from '../../lib/datos-grafo';
   import { observarTema, variable } from '../../lib/tema';
 
   interface Props {
@@ -38,9 +38,6 @@
   let tiposActivos = $state<Record<string, boolean>>(
     Object.fromEntries(TIPOS.map((t) => [t.coleccion, true])),
   );
-  let madurezActiva = $state<Record<string, boolean>>(
-    Object.fromEntries(MADUREZ.map((m) => [m.valor, true])),
-  );
   let resaltado = $state<string | undefined>(undefined);
 
   // Estado no reactivo del lienzo.
@@ -51,7 +48,7 @@
 
   const idDe = (x: string | Nodo) => (typeof x === 'string' ? x : x.id);
   const radio = (n: Nodo) => 3 + Math.sqrt(n.enlaces) * 1.8;
-  const nodoVisible = (n: Nodo) => tiposActivos[n.coleccion] !== false && madurezActiva[n.madurez] !== false;
+  const nodoVisible = (n: Nodo) => tiposActivos[n.coleccion] !== false;
 
   function leerColores() {
     colores = {
@@ -111,7 +108,6 @@
   $effect(() => {
     // Lee los filtros para que el efecto se repita cuando cambian.
     JSON.stringify(tiposActivos);
-    JSON.stringify(madurezActiva);
     aplicarFiltros();
   });
 
@@ -237,14 +233,6 @@
             <input type="checkbox" bind:checked={tiposActivos[t.coleccion]} />
             <span class="muestra" style={`background: var(--c-${t.coleccion})`}></span>
             {t.nombre}
-          </label>
-        {/each}
-      </div>
-      <div class="grupo" role="group" aria-label="Madurez">
-        {#each MADUREZ as m}
-          <label>
-            <input type="checkbox" bind:checked={madurezActiva[m.valor]} />
-            {m.nombre}
           </label>
         {/each}
       </div>

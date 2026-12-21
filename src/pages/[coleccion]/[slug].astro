@@ -63,7 +63,6 @@ const coords = entrada.collection === 'lugares' && entrada.data.real ? entrada.d
     data-pagefind-meta={`tipo:${tipo}`}
   >
     <span data-pagefind-filter={`tipo:${tipo}`} hidden></span>
-    <span data-pagefind-filter={`madurez:${entrada.data.madurez}`} hidden></span>
     {libros.map((l) => <span data-pagefind-filter={`libro:${l}`} hidden></span>)}
     <FichaMeta entrada={entrada} grafo={grafo} />
     {

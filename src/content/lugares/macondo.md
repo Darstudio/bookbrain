@@ -1,7 +1,6 @@
 ---
 titulo: Macondo
 real: false
-madurez: semilla
 plantada: 2026-12-20
 etiquetas: [colombia, pueblos-inventados]
 resumen: El pueblo que fundan los Buendía junto a un río de piedras como huevos prehistóricos.

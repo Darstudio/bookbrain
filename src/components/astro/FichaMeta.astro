@@ -1,13 +1,12 @@
 ---
 /*
- * Cabecera de una ficha: datos propios de su colección, madurez, fechas
+ * Cabecera de una ficha: datos propios de su colección, fechas
  * y las relaciones que la ficha declara en su frontmatter.
  */
 import type { Grafo } from '../../lib/grafo';
 import { CAMPOS_VISIBLES, fecha, type EntradaNota } from '../../lib/jardin';
 import { url } from '../../lib/url';
 import ListaEnlaces from './ListaEnlaces.astro';
-import Madurez from './Madurez.astro';
 
 interface Props {
   entrada: EntradaNota;
@@ -28,7 +27,14 @@ if (entrada.collection === 'libros') {
   l += ` · ${estado}`;
   if (d.valoracion) l += ` · ${'★'.repeat(d.valoracion)}${'☆'.repeat(5 - d.valoracion)}`;
   lineas.push(l);
-  if (d.saga) lineas.push(`${d.saga.nombre}, libro ${d.saga.orden}`);
+  if (d.saga) lineas.push(d.saga.orden ? `${d.saga.nombre}, libro ${d.saga.orden}` : d.saga.nombre);
+  // Fechas de lectura por mes: los días casi nunca se registran.
+  const mes = (f: Date) => f.toLocaleDateString('es-CO', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const { inicio, fin } = d.lectura ?? {};
+  if (inicio && fin) {
+    const a = mes(inicio), b = mes(fin);
+    lineas.push(a === b ? `Leído en ${a}` : inicio.getUTCFullYear() === fin.getUTCFullYear() ? `Leído entre ${a.replace(/ de \d+$/, '')} y ${b}` : `Leído entre ${a} y ${b}`);
+  } else if (inicio) lineas.push(`Leyendo desde ${mes(inicio)}`);
   if (d.edicion_leida) lineas.push(`Edición leída: ${d.edicion_leida}`);
 } else if (entrada.collection === 'lugares') {
   const d = entrada.data;
@@ -58,7 +64,7 @@ const grupos = campos.map((c) => ({
   {d.resumen && <p class="resumen">{d.resumen}</p>}
   <div data-pagefind-ignore>
   <p class="meta">
-    <Madurez nivel={d.madurez} /> Plantada el {fecha(d.plantada)}
+    Plantada el {fecha(d.plantada)}
     {d.cuidada && ` · cuidada el ${fecha(d.cuidada)}`}
   </p>
   {

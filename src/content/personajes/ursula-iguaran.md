@@ -1,7 +1,6 @@
 ---
 titulo: Úrsula Iguarán
 alias: [Ursula]
-madurez: semilla
 plantada: 2026-12-20
 etiquetas: [fundadores]
 resumen: La que sostiene la casa de los Buendía durante casi todo el libro.

@@ -6,7 +6,6 @@
 import type { Arista, Grafo } from '../../lib/grafo';
 import { nodoPorId } from '../../lib/jardin';
 import { url } from '../../lib/url';
-import Madurez from './Madurez.astro';
 
 interface Props {
   grupos: { titulo: string; aristas: Arista[] }[];
@@ -35,7 +34,6 @@ const Titulo = `h${nivel}` as const;
                 {n.titulo}
               </a>
               {nota && <span class="meta"> · {nota}</span>}
-              {n.madurez && <Madurez nivel={n.madurez as 'semilla' | 'brote' | 'arbol'} />}
             </li>
           );
         })}
@@ -60,8 +58,5 @@ const Titulo = `h${nivel}` as const;
   }
   li {
     padding: 0.2rem 0;
-  }
-  li :global(.madurez) {
-    margin-left: 0.5rem;
   }
 </style>

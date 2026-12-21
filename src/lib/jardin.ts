@@ -82,7 +82,6 @@ export function aDatos(grafo: Grafo, incluir?: Set<string>): DatosGrafo {
         id: n.id,
         titulo: n.titulo,
         coleccion: n.coleccion,
-        madurez: n.madurez,
         etiquetas: n.etiquetas,
         url: url(n.ruta),
         enlaces: (grafo.entrantes.get(n.id)?.length ?? 0) + (grafo.salientes.get(n.id)?.length ?? 0),

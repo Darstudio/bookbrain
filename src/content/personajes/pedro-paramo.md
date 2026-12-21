@@ -3,7 +3,6 @@ titulo: Pedro Páramo
 relaciones:
   - { con: susana-san-juan, tipo: amor }
 lugares: [comala]
-madurez: semilla
 plantada: 2026-12-20
 etiquetas: [caciques]
 resumen: El cacique que se adueña de Comala y la deja morir por despecho.

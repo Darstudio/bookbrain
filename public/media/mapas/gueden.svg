@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" width="1600" height="1100">
+  <title>Boceto del gran continente de Gueden</title>
+  <desc>Dibujo esquemático hecho para Bookbrain a partir de la novela: Orgoreyn al oeste, Karhide al este, el Hielo de Gobrin al norte, la bahía de Guden y el golfo de Charisune entre los dos países.</desc>
+  <defs>
+    <pattern id="mar" width="70" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 16 q17 -10 35 0 t35 0" fill="none" stroke="#9fb0b8" stroke-width="1.6" opacity=".6"/>
+    </pattern>
+    <pattern id="hielo" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M4 30 L14 20 M20 12 L30 4" stroke="#b9c6cc" stroke-width="1.4"/>
+    </pattern>
+    <radialGradient id="tierra" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#f3efe7"/>
+      <stop offset="1" stop-color="#e2dccf"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Mar -->
+  <rect width="1600" height="1100" fill="#cfd8dc"/>
+  <rect width="1600" height="1100" fill="url(#mar)"/>
+
+  <!-- Hielo del norte (Gobrin al oeste, Perin al este) -->
+  <path d="M120 0 H1560 V170 C1500 200 1460 215 1420 222 L1080 200 C1050 160 1010 120 960 120 C900 120 870 160 860 215 L760 205 L420 185 L260 200 L170 230 C140 160 130 80 120 0 Z" fill="#fafafa"/>
+  <path d="M120 0 H1560 V170 C1500 200 1460 215 1420 222 L1080 200 C1050 160 1010 120 960 120 C900 120 870 160 860 215 L760 205 L420 185 L260 200 L170 230 C140 160 130 80 120 0 Z" fill="url(#hielo)"/>
+
+  <!-- El gran continente: Orgoreyn al oeste, Karhide al este, con la bahía de Guden al norte y el golfo de Charisune al sur -->
+  <path d="M190 240 L260 200 L420 185 L600 190 L760 205 L860 215
+           C870 240 880 255 900 268 C925 283 960 290 1000 280 C1035 268 1060 240 1080 200
+           L1200 210 L1350 215 L1450 232 C1495 270 1505 320 1495 380 C1488 440 1515 520 1505 570
+           C1495 630 1480 700 1460 760 C1440 820 1400 870 1340 900 C1300 915 1260 900 1230 880
+           C1180 872 1130 860 1090 845
+           C1060 800 1030 740 1000 690 C980 645 965 600 945 555 C920 545 880 545 845 548 C815 552 790 556 780 562
+           C800 585 830 605 855 630 C870 660 872 700 878 760 C884 800 870 820 860 832
+           C780 845 700 852 600 858 C520 862 440 852 380 838 C330 820 300 790 285 740
+           C270 690 250 620 240 560 C228 480 222 420 210 360 C200 310 192 270 190 240 Z"
+        fill="url(#tierra)" stroke="#8a8275" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Frontera entre Karhide y Orgoreyn: el río Ey y el valle de Sinod -->
+  <path d="M905 268 C915 300 928 330 935 370 C942 420 935 470 932 548" fill="none" stroke="#7fa6b5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M905 268 C915 300 928 330 935 370 C942 420 935 470 932 548" fill="none" stroke="#a91d3a" stroke-width="2" stroke-dasharray="10 8" transform="translate(-14 0)"/>
+
+  <!-- Montes Kargav -->
+  <g fill="#cbbfa9" stroke="#7d7262" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M1140 400 l22 -40 l22 40 Z"/><path d="M1165 450 l24 -44 l24 44 Z"/>
+    <path d="M1150 505 l22 -40 l22 40 Z"/><path d="M1172 560 l24 -44 l24 44 Z"/>
+    <path d="M1155 615 l22 -40 l22 40 Z"/><path d="M1180 668 l20 -36 l20 36 Z"/>
+  </g>
+  <!-- Montañas Sembensyen y volcanes Drumner y Dremegole -->
+  <g fill="#cbbfa9" stroke="#7d7262" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M300 330 l18 -34 l18 34 Z"/><path d="M330 375 l18 -34 l18 34 Z"/>
+    <path d="M352 420 l18 -34 l18 34 Z"/><path d="M374 465 l18 -34 l18 34 Z"/>
+  </g>
+  <g fill="#a91d3a" stroke="#6e1226" stroke-width="1.4">
+    <path d="M318 214 l14 -26 l14 26 Z"/><path d="M352 206 l14 -26 l14 26 Z"/>
+  </g>
+
+  <!-- Rótulos -->
+  <g font-family="Georgia, 'Palatino Linotype', serif" fill="#2b2a28" text-anchor="middle">
+    <text x="470" y="650" font-size="44" letter-spacing="14">ORGOREYN</text>
+    <text x="1260" y="660" font-size="44" letter-spacing="14">KARHIDE</text>
+  </g>
+  <g font-family="Georgia, 'Palatino Linotype', serif" fill="#4a4844" text-anchor="middle" font-style="italic">
+    <text x="1280" y="120" font-size="26" letter-spacing="4">Hielo de Perin</text>
+    <text x="960" y="190" font-size="18">bahía de Guden</text>
+    <text x="960" y="900" font-size="22">golfo de Charisune</text>
+    <text x="1215" y="720" font-size="17">montes Kargav</text>
+    <text x="410" y="500" font-size="16">montañas Sembensyen</text>
+    <text x="345" y="176" font-size="15">Drumner · Dremegole</text>
+    <text x="905" y="455" font-size="15" transform="rotate(-82 905 455)">río Ey</text>
+    <text x="180" y="980" font-size="24" letter-spacing="3">mar</text>
+  </g>
+
+  <!-- Rosa de los vientos -->
+  <g transform="translate(1480 990)" font-family="Georgia, serif" fill="#4a4844">
+    <circle r="42" fill="none" stroke="#7d7262" stroke-width="1.5"/>
+    <path d="M0 -36 L8 0 L0 36 L-8 0 Z" fill="#a91d3a"/>
+    <path d="M-36 0 L0 -8 L36 0 L0 8 Z" fill="#9b9283"/>
+    <text y="-50" text-anchor="middle" font-size="20">N</text>
+  </g>
+  <text x="40" y="1080" font-family="Georgia, serif" font-size="16" fill="#4a4844" font-style="italic">Boceto de Bookbrain a partir de La mano izquierda de la oscuridad. Esquemático, no es un mapa oficial.</text>
+</svg>

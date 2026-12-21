@@ -1,7 +1,6 @@
 ---
 import type { Nodo } from '../../lib/grafo';
 import { url } from '../../lib/url';
-import Madurez from './Madurez.astro';
 
 interface Props {
   nodos: Nodo[];
@@ -27,7 +26,6 @@ const singular: Record<string, string> = {
       <li>
         {tipo && <span class="meta tipo">{singular[n.coleccion]}</span>}
         <a href={url(n.ruta)}>{n.titulo}</a>
-        {n.madurez && <Madurez nivel={n.madurez as 'semilla' | 'brote' | 'arbol'} />}
         {n.resumen && <p class="meta">{n.resumen}</p>}
       </li>
     ))
@@ -45,9 +43,6 @@ const singular: Record<string, string> = {
   }
   .lista li p {
     margin: 0.25rem 0 0;
-  }
-  .lista :global(.madurez) {
-    margin-left: 0.5rem;
   }
   .tipo {
     display: inline-block;

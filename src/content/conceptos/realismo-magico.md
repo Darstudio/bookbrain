@@ -2,7 +2,6 @@
 titulo: Realismo mágico
 libros: [cien-anos-de-soledad, pedro-paramo]
 relacionados: [la-memoria]
-madurez: semilla
 plantada: 2026-12-20
 etiquetas: [corrientes, realismo-magico]
 resumen: Lo extraordinario contado con la misma naturalidad que lo cotidiano.
