@@ -1,6 +1,5 @@
 ---
 titulo: Nástenka
-libros: [noches-blancas]
 relaciones:
   - { con: la-abuela-de-nastenka, tipo: familia }
   - { con: el-inquilino, tipo: amor }

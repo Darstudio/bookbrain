@@ -1,6 +1,5 @@
 ---
 titulo: La espera
-libros: [noches-blancas]
 relacionados: [la-ensonacion]
 agregada: 2026-12-20
 etiquetas: [temas]

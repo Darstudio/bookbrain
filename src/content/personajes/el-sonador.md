@@ -1,7 +1,6 @@
 ---
 titulo: El soñador
 alias: [el narrador de Noches blancas]
-libros: [noches-blancas]
 relaciones:
   - { con: nastenka, tipo: enamorado de }
   - { con: matriona, tipo: criada }

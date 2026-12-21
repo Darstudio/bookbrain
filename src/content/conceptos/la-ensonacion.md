@@ -1,7 +1,6 @@
 ---
 titulo: La ensoñación
 alias: [el soñador, los soñadores]
-libros: [noches-blancas]
 relacionados: [la-soledad]
 agregada: 2026-12-20
 etiquetas: [temas]

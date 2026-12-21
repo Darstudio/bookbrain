@@ -1,7 +1,6 @@
 ---
 titulo: La abuela de Nástenka
 alias: [la abuela]
-libros: [noches-blancas]
 agregada: 2026-12-20
 etiquetas: [literatura-rusa]
 resumen: Anciana ciega que vive de una pensión y de alquilar el entrepiso de su casita de madera. Para vigilar a Nástenka, le prende el vestido al suyo con un imperdible.

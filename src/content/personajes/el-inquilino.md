@@ -1,6 +1,5 @@
 ---
 titulo: El inquilino
-libros: [noches-blancas]
 lugares: [san-petersburgo]
 agregada: 2026-12-20
 etiquetas: [literatura-rusa]

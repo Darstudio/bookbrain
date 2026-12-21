@@ -1,0 +1,9 @@
+# Los barrios del sur y del oeste de Buenos Aires por donde se mueven Narval y Facundo.
+titulo: Buenos Aires de Bajar es lo peor
+tipo: real
+centro: { lat: -34.627, lng: -58.415 }
+zoom: 12
+pines:
+  - { lugar: la-boca }
+  - { lugar: san-telmo }
+  - { lugar: plaza-flores }

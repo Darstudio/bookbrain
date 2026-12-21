@@ -1,6 +1,5 @@
 ---
 titulo: Matriona
-libros: [noches-blancas]
 relaciones:
   - { con: el-sonador, tipo: criada }
 agregada: 2026-12-20
