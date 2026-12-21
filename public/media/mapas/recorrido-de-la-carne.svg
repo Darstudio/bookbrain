@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <title>Esquema del recorrido de la carne</title>
+  <desc>Dibujo esquemático hecho para Bookbrain a partir de Cadáver exquisito: campos vacíos atravesados por caminos de tierra, la casa de Marcos con su galpón y sus eucaliptos, el frigorífico aislado y cercado, y la ciudad a horas de manejo. Las distancias y direcciones son inventadas.</desc>
+  <defs>
+    <pattern id="campo" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M0 60 H120 M60 0 V120" stroke="#d9d4c8" stroke-width="1" stroke-dasharray="2 10"/>
+    </pattern>
+    <pattern id="manzanas" width="34" height="34" patternUnits="userSpaceOnUse">
+      <rect x="4" y="4" width="26" height="26" fill="#cfcac0" stroke="#b5afa3" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Campos vacíos -->
+  <rect width="1600" height="1000" fill="#ece8e0"/>
+  <rect width="1600" height="1000" fill="url(#campo)"/>
+
+  <!-- Caminos de tierra (rectos, largos) y la ruta a la ciudad -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M520 560 L180 300" stroke="#c9b99a" stroke-width="14"/>
+    <path d="M520 560 L330 800" stroke="#c9b99a" stroke-width="12"/>
+    <path d="M520 560 L760 420" stroke="#c9b99a" stroke-width="12"/>
+    <path d="M760 420 L620 150" stroke="#c9b99a" stroke-width="10"/>
+    <path d="M520 560 L980 640 L1250 560" stroke="#9a948a" stroke-width="16"/>
+    <path d="M1250 560 L1080 300" stroke="#9a948a" stroke-width="12"/>
+    <path d="M980 640 L1200 350 L1450 150" stroke="#9a948a" stroke-width="12"/>
+  </g>
+
+  <!-- La ciudad -->
+  <path d="M1100 420 L1460 400 L1490 720 L1120 740 Z" fill="url(#manzanas)" stroke="#8f897e" stroke-width="2"/>
+
+  <!-- Casa de Marcos: casa, galpón y eucaliptos -->
+  <g transform="translate(520 560)">
+    <g fill="#7d8f6a" opacity=".8">
+      <circle cx="-70" cy="-40" r="16"/><circle cx="-52" cy="-62" r="14"/><circle cx="-90" cy="-14" r="15"/>
+      <circle cx="58" cy="-58" r="15"/><circle cx="78" cy="-30" r="13"/>
+    </g>
+    <path d="M-34 -6 L-14 -26 L6 -6 V22 H-34 Z" fill="#f7f5f0" stroke="#3b3833" stroke-width="2"/>
+    <rect x="14" y="-2" width="34" height="24" fill="#d8d2c6" stroke="#3b3833" stroke-width="2"/>
+  </g>
+
+  <!-- Frigorífico Krieg: edificios blancos, cerca electrificada -->
+  <g transform="translate(760 420)">
+    <rect x="-80" y="-62" width="160" height="124" fill="none" stroke="#a91d3a" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <rect x="-56" y="-38" width="52" height="40" fill="#fafafa" stroke="#3b3833" stroke-width="2"/>
+    <rect x="4" y="-38" width="48" height="64" fill="#fafafa" stroke="#3b3833" stroke-width="2"/>
+    <rect x="-56" y="10" width="52" height="22" fill="#fafafa" stroke="#3b3833" stroke-width="2"/>
+  </g>
+
+  <!-- Rótulos de paisaje -->
+  <g font-family="Georgia, 'Palatino Linotype', serif" fill="#55514a" font-style="italic" text-anchor="middle">
+    <text x="300" y="470" font-size="24" letter-spacing="3">campos vacíos</text>
+    <text x="1080" y="860" font-size="22" letter-spacing="3">campos vacíos</text>
+    <text x="300" y="380" font-size="16" transform="rotate(37 300 380)">camino de tierra, recto</text>
+    <text x="1290" y="780" font-size="26" letter-spacing="6">la ciudad</text>
+    <text x="760" y="525" font-size="15">cerca electrificada</text>
+    <text x="760" y="610" font-size="18">ruta (horas de manejo)</text>
+  </g>
+
+  <text x="40" y="975" font-family="Georgia, serif" font-size="16" fill="#55514a" font-style="italic">Esquema de Bookbrain a partir de Cadáver exquisito. La novela no da distancias ni direcciones: solo el orden del recorrido y algunas pistas.</text>
+</svg>

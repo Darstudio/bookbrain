@@ -1,0 +1,28 @@
+# Esquema propio: la novela no da geografía. Se respetan sus pistas: camino de tierra recto a la curtiembre,
+# frigorífico aislado y cercado con la zona de los Carroñeros al lado, ciudad a horas de manejo,
+# y el zoológico en el camino de vuelta desde el coto.
+titulo: El recorrido de la carne
+tipo: ficticio
+imagen: mapas/recorrido-de-la-carne.svg
+dimensiones: { ancho: 1600, alto: 1000 }
+pines:
+  - { lugar: casa-de-marcos, x: 520, y: 560 }
+  - { lugar: curtiembre, x: 180, y: 300 }
+  - { lugar: criadero-del-gringo, x: 330, y: 800 }
+  - { lugar: frigorifico-krieg, x: 760, y: 420 }
+  - { lugar: zona-de-los-carroneros, x: 850, y: 470 }
+  - { lugar: laboratorio-valka, x: 620, y: 150 }
+  - { lugar: zoologico-abandonado, x: 980, y: 640 }
+  - { lugar: la-ciudad, x: 1250, y: 560 }
+  - { lugar: matadero-municipal, x: 1420, y: 690 }
+  - { lugar: geriatrico, x: 1080, y: 300 }
+  - { lugar: coto-de-caza, x: 1450, y: 150 }
+rutas:
+  - titulo: El recorrido de la carne (primera parte)
+    color: "#a91d3a"
+    puntos: [[520, 560], [180, 300], [520, 560], [330, 800], [520, 560], [980, 640], [1250, 560]]
+    libro: cadaver-exquisito
+  - titulo: Del coto de caza a casa, pasando por el zoológico
+    color: "#2f5d7c"
+    puntos: [[1450, 150], [1200, 350], [980, 640], [520, 560]]
+    libro: cadaver-exquisito

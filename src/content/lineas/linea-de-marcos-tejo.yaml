@@ -1,0 +1,172 @@
+titulo: Línea de Marcos Tejo
+eje: narrativo
+eventos:
+  - orden: 10
+    titulo: "Marcos no puede dormir: las palabras del oficio lo persiguen"
+    fecha_texto: "Primera parte"
+    capitulo: 1
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo]
+    lugar: casa-de-marcos
+    nota: "Media res. Aturdidor. Línea de sacrificio (p. 9)."
+  - orden: 20
+    titulo: "La curtiembre del Señor Urami"
+    fecha_texto: "Primera parte"
+    capitulo: 2
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo]
+    lugar: curtiembre
+    nota: "En el camino lo llama su suegra: Cecilia todavía no puede volver (p. 12)."
+  - orden: 30
+    titulo: "El criadero del Gringo y el comprador alemán"
+    fecha_texto: "Primera parte"
+    capitulo: 3
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, el-gringo]
+    lugar: criadero-del-gringo
+  - orden: 40
+    titulo: "El Gringo le regala una hembra PGP"
+    fecha_texto: "Primera parte"
+    capitulo: 5
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, el-gringo, jazmin]
+    lugar: casa-de-marcos
+    nota: "«Yo las mato, no las crío, ¿entendés?» (p. 23)."
+  - orden: 50
+    titulo: "Las carnicerías de la ciudad y Spanel"
+    fecha_texto: "Primera parte"
+    capitulo: 6
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, spanel]
+    lugar: la-ciudad
+  - orden: 60
+    titulo: "Visita a Don Armando en el geriátrico"
+    fecha_texto: "Primera parte"
+    capitulo: 8
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, don-armando]
+    lugar: geriatrico
+  - orden: 70
+    titulo: "Recorrido por la faena con dos candidatos"
+    fecha_texto: "Primera parte"
+    capitulo: 10
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, krieg, sergio]
+    lugar: frigorifico-krieg
+    nota: "Capítulos 10 a 15."
+  - orden: 80
+    titulo: "Marcos quema la cuna de Leo"
+    fecha_texto: "Primera parte"
+    capitulo: 17
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, jazmin]
+    lugar: casa-de-marcos
+  - orden: 90
+    titulo: "Almuerzo con Marisa y los mellizos"
+    fecha_texto: "Primera parte"
+    capitulo: 19
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, marisa]
+    lugar: la-ciudad
+    nota: "Su hermana tiene un cuarto refrigerado para criar cabezas (p. 59)."
+  - orden: 100
+    titulo: "Los cachorros del zoológico abandonado"
+    fecha_texto: "Primera parte"
+    capitulo: 21
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo]
+    lugar: zoologico-abandonado
+    nota: "Los llama Jagger, Watts, Richards y Wood (p. 69)."
+  - orden: 110
+    titulo: "Marcos se acerca a la hembra"
+    fecha_texto: "Primera parte"
+    capitulo: 23
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, jazmin]
+    lugar: casa-de-marcos
+    nota: "Le besa la marca de fuego de la frente (p. 73)."
+  - orden: 120
+    titulo: "Jazmín, embarazada de ocho meses"
+    fecha_texto: "Segunda parte"
+    capitulo: 1
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, jazmin]
+    lugar: casa-de-marcos
+    nota: "La segunda parte salta meses (p. 77)."
+  - orden: 130
+    titulo: "Gastón Schafe se inmola en el frigorífico"
+    fecha_texto: "Segunda parte"
+    capitulo: 2
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, sergio]
+    lugar: frigorifico-krieg
+    nota: "Un miembro de la Iglesia de la Inmolación entrega su cuerpo (p. 79)."
+  - orden: 140
+    titulo: "Cena con los cazadores en el coto"
+    fecha_texto: "Segunda parte"
+    capitulo: 4
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, urlet]
+    lugar: coto-de-caza
+  - orden: 150
+    titulo: "De vuelta del coto, pasando por el zoológico"
+    fecha_texto: "Segunda parte"
+    capitulo: 6
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo]
+    lugar: zoologico-abandonado
+    nota: "Recuerda lo que unos adolescentes les hicieron a los cachorros (p. 92 y 93)."
+  - orden: 160
+    titulo: "El inspector de Cabezas Domésticas"
+    fecha_texto: "Segunda parte"
+    capitulo: 7
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, jazmin]
+    lugar: casa-de-marcos
+    nota: "Marcos esconde el embarazo y recuerda las normas que ayudó a escribir (p. 94 a 99)."
+  - orden: 170
+    titulo: "Baile bajo el árbol de Koko y Pugliese"
+    fecha_texto: "Segunda parte"
+    capitulo: 9
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, jazmin]
+    lugar: casa-de-marcos
+  - orden: 180
+    titulo: "Muere Don Armando"
+    fecha_texto: "Segunda parte"
+    capitulo: 10
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, don-armando]
+    lugar: geriatrico
+    nota: "Marcos ve un colibrí y llora (p. 102)."
+  - orden: 190
+    titulo: "Una urna con arena del zoológico"
+    fecha_texto: "Segunda parte"
+    capitulo: 12
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, marisa]
+    lugar: zoologico-abandonado
+    nota: "Eso es lo que recibe su hermana en lugar de las cenizas (p. 106)."
+  - orden: 200
+    titulo: "Última visita al Laboratorio Valka"
+    fecha_texto: "Segunda parte"
+    capitulo: 15
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, krieg]
+    lugar: laboratorio-valka
+  - orden: 210
+    titulo: "Accidente con los Carroñeros"
+    fecha_texto: "Segunda parte"
+    capitulo: 18
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, krieg]
+    lugar: zona-de-los-carroneros
+    nota: "Un camión destrozado y sangre en el asfalto (p. 123)."
+  - orden: 220
+    titulo: "Nace el bebé"
+    fecha_texto: "Segunda parte"
+    capitulo: 19
+    libro: cadaver-exquisito
+    personajes: [marcos-tejo, jazmin, cecilia]
+    lugar: casa-de-marcos
+    nota: "Cecilia asiste el parto. Las últimas líneas cambian la lectura de todo el libro (p. 125 y 126)."
