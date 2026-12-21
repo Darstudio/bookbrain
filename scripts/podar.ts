@@ -6,6 +6,7 @@
  *   - Brotes y árboles sin cuidar: sin `cuidada` reciente en 3×N días.
  *   - Notas sueltas: sin enlaces, o con uno solo.
  *   - Por plantar: wikilinks a notas que no existen, las más nombradas primero.
+ *   - Libros que todavía esperan la reseña personal de Diego.
  */
 import { leerNotas } from '../src/lib/disco.ts';
 import { COLECCIONES_NOTA } from '../src/lib/wikilinks.ts';
@@ -55,6 +56,17 @@ else console.log('  Ninguna.');
 console.log('\n· Notas con una sola conexión');
 if (casiSueltas.length) for (const n of casiSueltas) console.log(`  ${n.id}`);
 else console.log('  Ninguna.');
+
+// La reseña está pendiente si falta la sección o si solo dice *Pendiente.*
+const reseña = /^## Reseña personal de Diego\s*\n([\s\S]*?)(?=^## |$(?![\s\S]))/m;
+const sinReseña = prosa.filter((n) => {
+  if (n.coleccion !== 'libros') return false;
+  const m = (n.body ?? '').match(reseña);
+  return !m || /^\s*\*?pendiente\.?\*?\s*$/i.test(m[1]);
+});
+console.log('\n✎ Libros sin reseña personal de Diego');
+if (sinReseña.length) for (const n of sinReseña) console.log(`  ${lugar(n)}`);
+else console.log('  Ninguno.');
 
 console.log('\n🌱 Por plantar (las más nombradas primero)');
 if (porPlantar.length) for (const [slug, desde] of porPlantar) console.log(`  [[${slug}]] ×${desde.size} ← ${[...desde].join(', ')}`);

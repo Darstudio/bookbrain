@@ -4,6 +4,19 @@ Jardín digital literario de Diego: fichas de libros, personajes, lugares, conce
 
 **Idioma:** todo el contenido, los nombres de campos y los mensajes de commit van en español.
 
+## Cómo trabajamos
+
+Bookbrain es la herramienta de Diego para recordar sus lecturas, no un sitio para difundir. Importa que la arquitectura sirva para reunir reseñas, personajes, mapas e ideas, no la presentación pública.
+
+Diego no quiere manejar comandos. Dice qué libro agregar (y hasta dónde va, si lo está leyendo) y Claude se encarga de todo lo demás:
+
+1. **Claude prepara** la ficha del libro con datos y resumen, los personajes, lugares y conceptos, los enlaces y, cuando aplique, la línea de tiempo y el mapa real. Así lo hace `/libro "Título"`, pero basta con que Diego lo pida con sus palabras ("agrega El nombre del viento", "voy por el capítulo 20 de…").
+2. **Diego valida.** Claude le muestra los enlaces locales y una lista de lo que cambió y de lo que no tiene seguro. No se publica nada sin su visto bueno.
+3. **Claude publica:** checks, commit, push y verificación del despliegue.
+4. **La reseña de Diego viene después.** Cada libro termina con `## Reseña personal de Diego` y el texto `*Pendiente.*`; Diego la dicta o la escribe cuando quiera, y Claude solo la pasa en limpio.
+
+El mantenimiento (`pnpm enlaces`, `pnpm podar`, `pnpm enlazar`) lo corre Claude por su cuenta cuando hace falta; Diego no necesita recordarlo.
+
 ## Stack
 
 - Astro 7 con `@astrojs/mdx` y `@astrojs/svelte` (Svelte 5, runes). TypeScript estricto. TypeScript va fijado en 6.x hasta que `@astrojs/check` y `@astrojs/svelte` acepten la 7.
@@ -22,10 +35,10 @@ Jardín digital literario de Diego: fichas de libros, personajes, lugares, conce
 | `pnpm enlaces` | Falla con wikilinks ambiguos o referencias rotas; reporta los enlaces por plantar y las notas huérfanas |
 | `pnpm nueva-ficha <libro\|personaje\|lugar\|concepto> "Título"` | Crea la ficha desde su plantilla, como `semilla` y con fecha de hoy |
 | `pnpm enlazar <slug>` | Lista menciones del título o alias de una nota que todavía no son enlace, con el wikilink sugerido. No edita |
-| `pnpm podar [--dias N]` | Semillas viejas, brotes sin cuidar, notas sueltas y enlaces por plantar más nombrados. No edita |
+| `pnpm podar [--dias N]` | Semillas viejas, brotes sin cuidar, notas sueltas, libros sin reseña personal y enlaces por plantar más nombrados. No edita |
 | `pnpm picos [archivo]` | Precalcula la forma de onda de los audios de `public/media/audio/` (necesita ffmpeg) |
 
-Comandos de Claude Code en `.claude/commands/`: `/nueva-ficha`, `/registrar-lectura`, `/enlazar` y `/podar`. Los dos últimos proponen y esperan confirmación antes de editar.
+Comandos de Claude Code en `.claude/commands/`: `/libro` (el flujo completo de arriba), y `/enlazar` y `/podar` para mantenimiento. Los dos últimos proponen y esperan confirmación antes de editar.
 
 **Regla de cierre:** antes de cada commit se corren `pnpm enlaces`, `pnpm check` y `pnpm build`. No se hace commit si alguno falla.
 
@@ -57,9 +70,11 @@ Las relaciones se declaran en un solo lado. Por ejemplo, basta con que el libro 
 
 ## Estilo de las notas
 
-- Primera persona, tono personal y directo.
+- Todo va en tercera persona, sin firmar ni marcar quién lo preparó.
+- La única primera persona es la de Diego, dentro de `## Reseña personal de Diego` (al final de cada libro). Claude no escribe opiniones ahí: solo deja `*Pendiente.*` o transcribe lo que Diego dicte.
 - Sin guion largo (—). Se usan comas, puntos o paréntesis.
-- Las citas llevan página: > «Texto» (p. 123), y la edición se indica en `edicion_leida`.
+- Las citas llevan página: > «Texto» (p. 123), y la edición se indica en `edicion_leida`. Solo se cita con página lo que sale de `biblioteca/` o lo que Diego dicta; nunca se inventan citas.
+- Sin spoilers más allá de donde va Diego en la lectura.
 
 ## Despliegue
 
@@ -72,7 +87,7 @@ El repo es `Darstudio/bookbrain`, en la cuenta **personal** de GitHub. Antes de 
 La arquitectura completa está en `ARQUITECTURA.md` (copia del documento original).
 
 1. **Cimientos** (hecha): proyecto, esquemas, layout con tema claro y oscuro, despliegue y tres libros de prueba.
-2. **Jardín conectado** (hecha): wikilinks, `src/lib/grafo.ts`, backlinks, `grafo.json`, páginas por colección y por etiqueta, vista previa con el `resumen` al pasar el cursor, `pnpm enlaces` y comandos `/nueva-ficha` y `/registrar-lectura`.
+2. **Jardín conectado** (hecha): wikilinks, `src/lib/grafo.ts`, backlinks, `grafo.json`, páginas por colección y por etiqueta, vista previa con el `resumen` al pasar el cursor, `pnpm enlaces` y comandos `/nueva-ficha` y `/registrar-lectura` (después reemplazados por `/libro`).
 3. **Exploración** (hecha): `/grafo` con force-graph sobre `grafo.json` (filtros por tipo y madurez, `?nota=<coleccion/slug>` para resaltar una nota), minigrafo "Vecindario" en cada ficha y `/buscar` con Pagefind (filtros por tipo, madurez y libro).
 4. **Mapas y tiempo** (hecha): `/mapas/<slug>` con MapLibre + OpenFreeMap (reales) o Leaflet `CRS.Simple` (ficticios), minimapa en cada lugar real, y `/lineas/<slug>` narrativas e históricas.
 5. **Sonido y pulido** (hecha): reproductor con wavesurfer.js y marcas enlazadas, página de inicio (leyendo ahora, recién plantado, en crecimiento, por plantar), revisión de accesibilidad con axe y comandos `/enlazar` y `/podar`.

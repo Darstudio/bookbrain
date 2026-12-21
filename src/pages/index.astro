@@ -39,7 +39,7 @@ const conteo = COLECCIONES.map((c) => ({ c, n: grafo.nodos.filter((n) => n.colec
 const explorar = [
   { ruta: '/grafo/', titulo: 'Grafo', texto: 'Todas las notas y cómo se conectan.' },
   { ruta: '/mapas/', titulo: 'Mapas', texto: 'Lugares reales e inventados, con rutas.' },
-  { ruta: '/lineas/', titulo: 'Líneas de tiempo', texto: 'El orden de las historias y de mis lecturas.' },
+  { ruta: '/lineas/', titulo: 'Líneas de tiempo', texto: 'El orden de las historias y de las lecturas.' },
   { ruta: '/audios/', titulo: 'Audios', texto: 'Notas de voz y sonidos para leer.' },
   { ruta: '/buscar/', titulo: 'Buscar', texto: 'Por palabra, tipo, madurez o libro.' },
   { ruta: '/etiquetas/', titulo: 'Etiquetas', texto: 'Temas que cruzan los libros.' },
@@ -94,7 +94,7 @@ const explorar = [
     porPlantar.length > 0 && (
       <section aria-labelledby="t-plantar">
         <h2 id="t-plantar">Por plantar</h2>
-        <p class="meta">Notas que ya nombro pero que todavía no escribo.</p>
+        <p class="meta">Notas que ya se nombran pero todavía no tienen ficha.</p>
         <ul class="semillero">
           {porPlantar.map(([slug, origenes]) => (
             <li>

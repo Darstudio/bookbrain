@@ -7,4 +7,4 @@ etiquetas: [temas, lectura]
 resumen: Cuando los libros se vuelven más reales que el mundo.
 ---
 
-Me toca de cerca, por algo tengo un jardín entero de fichas de libros.
+Cuando los libros se vuelven más reales que el mundo. Don Quijote es el caso fundador: lee tanto que sale a vivir lo que leyó.

@@ -9,4 +9,4 @@ etiquetas: []
 resumen: El escudero práctico que acompaña a don Quijote a cambio de una ínsula.
 ---
 
-El contrapeso de [[personajes/don-quijote|don Quijote]]. Quiero ver si de verdad es tan simple como lo pintan o si también se contagia.
+El escudero de [[personajes/don-quijote|don Quijote]] y su contrapeso: práctico, glotón y realista, aunque poco a poco se contagia de las ilusiones de su amo.

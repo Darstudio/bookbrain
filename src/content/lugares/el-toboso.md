@@ -8,4 +8,4 @@ etiquetas: [espana]
 resumen: El pueblo de Dulcinea.
 ---
 
-Si alguna vez hago la ruta del Quijote, este es el final obligado: el pueblo de [[Dulcinea]].
+El pueblo de [[Dulcinea]]. Es el final natural de la [[ruta-del-quijote]].

@@ -15,6 +15,12 @@ mapas: [mapa-de-macondo]
 linea: linea-de-macondo
 ---
 
-Libro de prueba. Voy por la llegada del hielo y ya necesito un árbol genealógico al lado.
+## De qué trata
 
-Por ahora tengo claros a [[jose-arcadio-buendia|José Arcadio Buendía]], a [[Úrsula]] y al [[El coronel|coronel]]. Los nombres se repiten tanto que me temo que voy a necesitar una ficha para [[aureliano-segundo|Aureliano Segundo]] y otra para [[remedios-la-bella|Remedios, la bella]].
+La novela sigue a siete generaciones de la familia Buendía en [[Macondo]], desde que [[jose-arcadio-buendia|José Arcadio Buendía]] y [[Úrsula]] lo fundan hasta su final. Los nombres se repiten de generación en generación, así que conviene leerla con un árbol genealógico al lado.
+
+Entre los personajes centrales están el [[El coronel|coronel Aureliano Buendía]] y [[melquiades|Melquíades]]. Otros, como [[aureliano-segundo|Aureliano Segundo]] y [[remedios-la-bella|Remedios, la bella]], todavía no tienen ficha.
+
+## Reseña personal de Diego
+
+*Pendiente.*

@@ -9,4 +9,4 @@ etiquetas: [espana]
 resumen: Pueblo de La Mancha que la tradición relaciona con la venta donde armaron caballero a don Quijote.
 ---
 
-Lo apunto por la venta. Cuando lea esos capítulos quiero ver si la descripción encaja con lo que se ve hoy.
+La tradición lo relaciona con la venta donde armaron caballero a don Quijote, al comienzo de la novela.

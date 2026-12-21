@@ -1,4 +1,4 @@
-titulo: Mis libros en el tiempo
+titulo: Los libros en el tiempo
 eje: historico
 eventos:
   - orden: 10
@@ -17,10 +17,10 @@ eventos:
     fecha_texto: 30 de mayo de 1967, Buenos Aires
     libro: cien-anos-de-soledad
   - orden: 40
-    titulo: Leo Pedro Páramo en una semana
+    titulo: Lectura de Pedro Páramo
     fecha: 2026-10-01
     libro: pedro-paramo
   - orden: 50
-    titulo: Empiezo Cien años de soledad
+    titulo: Empieza la lectura de Cien años de soledad
     fecha: 2026-12-01
     libro: cien-anos-de-soledad

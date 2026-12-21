@@ -10,4 +10,4 @@ etiquetas: [caballeros]
 resumen: Alonso Quijano, un hidalgo que se vuelve caballero andante de tanto leer.
 ---
 
-Todavía no he leído [[libros/don-quijote|el libro]], pero el personaje lo conozco de oídas desde siempre. Es el ejemplo perfecto de [[la-locura-de-leer]].
+Alonso Quijano, el hidalgo que se rebautiza don Quijote al hacerse caballero andante. Es el protagonista de [[libros/don-quijote|la novela de Cervantes]] y el ejemplo más conocido de [[la-locura-de-leer]].

@@ -6,4 +6,4 @@ etiquetas: [temas, estructura]
 resumen: Tiempos circulares y fragmentados que obligan a reconstruir la historia.
 ---
 
-En los Buendía el tiempo da vueltas y los nombres se repiten. En [[libros/pedro-paramo|Pedro Páramo]] está roto en fragmentos y me toca ordenarlo a mí. Quiero comparar las dos estructuras cuando termine de leer.
+En [[cien-anos-de-soledad|Cien años de soledad]] el tiempo da vueltas y los nombres se repiten. En [[libros/pedro-paramo|Pedro Páramo]] está roto en fragmentos y el lector tiene que ordenarlo. Las dos novelas usan la estructura para hablar del tiempo.

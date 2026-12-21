@@ -8,4 +8,4 @@ etiquetas: [espana]
 resumen: La llanura de Castilla donde vive Alonso Quijano y por donde sale a buscar aventuras.
 ---
 
-La llanura de [[el-quijote|El Quijote]]. Mientras lo leo voy armando la [[ruta-del-quijote]] con los pueblos que la tradición asocia al libro.
+La llanura de Castilla donde transcurre [[el-quijote|El Quijote]]. La [[ruta-del-quijote]] reúne los pueblos que la tradición asocia al libro.

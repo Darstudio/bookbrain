@@ -9,6 +9,6 @@ etiquetas: [guerra]
 resumen: Promovió treinta y dos levantamientos armados y los perdió todos.
 ---
 
-La primera frase del libro es suya: frente al pelotón de fusilamiento recuerda la tarde en que su padre lo llevó a conocer el hielo. Ya en esa línea está todo [[el-tiempo]] de la novela, que va y vuelve.
+La primera frase del libro es suya: frente al pelotón de fusilamiento recuerda la tarde en que su padre lo llevó a conocer el hielo. En esa línea ya aparece [[el-tiempo]] de la novela, que va y vuelve.
 
-Al final se encierra a fabricar pescaditos de oro, los funde y los vuelve a hacer. Es [[la-soledad]] en estado puro.
+Más adelante se encierra a fabricar pescaditos de oro, que funde y vuelve a hacer. Es una de las imágenes más claras de [[la-soledad]] en el libro.

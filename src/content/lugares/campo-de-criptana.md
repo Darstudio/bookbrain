@@ -8,4 +8,4 @@ etiquetas: [espana]
 resumen: El pueblo de los molinos que la tradición asocia con los gigantes de don Quijote.
 ---
 
-Todo el mundo sabe que don Quijote ataca unos molinos. Lo que no sé todavía es cuánto pesa ese episodio en el libro.
+Sus molinos de viento son los que la tradición asocia con el episodio en que don Quijote los confunde con gigantes.

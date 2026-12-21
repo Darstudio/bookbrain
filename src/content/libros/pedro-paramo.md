@@ -17,11 +17,16 @@ lugares: [comala]
 conceptos: [la-memoria, el-tiempo]
 ---
 
-Libro de prueba. Leí la novela en una semana y me dejó la sensación de haber escuchado a un pueblo entero hablar al mismo tiempo.
+## De qué trata
 
-## Notas
+[[juan-preciado|Juan Preciado]] llega a [[comala|Comala]] a buscar a su padre, [[personajes/pedro-paramo|Pedro Páramo]], porque se lo prometió a su madre. Encuentra un pueblo de murmullos donde todos los que hablan ya están muertos.
 
-- La estructura en fragmentos obliga a reconstruir la cronología.
-- [[comala|Comala]] funciona como personaje más que como escenario.
-- [[juan-preciado|Juan Preciado]] narra la primera mitad y luego descubro desde dónde la está contando.
-- El título y el cacique se llaman igual, así que aquí escribo [[personajes/pedro-paramo]] para enlazar al personaje.
+## Estructura
+
+- La novela está hecha de fragmentos sin orden cronológico, y el lector va reconstruyendo la historia.
+- Comala funciona como un personaje más que como un escenario.
+- Juan Preciado narra la primera mitad; después se revela desde dónde está contando.
+
+## Reseña personal de Diego
+
+*Pendiente.*

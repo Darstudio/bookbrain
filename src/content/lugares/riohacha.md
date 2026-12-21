@@ -8,4 +8,4 @@ etiquetas: [colombia]
 resumen: La ciudad de la Guajira de donde salen los Buendía antes de fundar Macondo.
 ---
 
-De aquí parten [[jose-arcadio-buendia|José Arcadio]] y [[Úrsula]] después de la muerte de Prudencio Aguilar. Me gusta que el punto de partida del libro sea un lugar que existe y el de llegada no.
+De aquí parten [[jose-arcadio-buendia|José Arcadio]] y [[Úrsula]] después de la muerte de Prudencio Aguilar. Es el punto de partida real de una historia que llega a un lugar inventado.

@@ -3,7 +3,7 @@ tipo: nota-de-voz
 archivo: audio/nota-pedro-paramo.mp3
 picos: audio/nota-pedro-paramo.json
 libro: pedro-paramo
-resumen: Mis impresiones de Pedro Páramo leídas con una voz sintética. Es una nota de prueba del reproductor, no mi voz.
+resumen: Nota de voz de prueba sobre Pedro Páramo, leída con una voz sintética para probar el reproductor.
 marcas:
   - { t: 0, texto: Sobre esta nota, enlace: libros/pedro-paramo }
   - { t: 6.87, texto: Juan Preciado llega a Comala, enlace: juan-preciado }

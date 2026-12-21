@@ -8,6 +8,4 @@ etiquetas: [corrientes, realismo-magico]
 resumen: Lo extraordinario contado con la misma naturalidad que lo cotidiano.
 ---
 
-Esta ficha declara sus libros desde su lado (y no desde el libro) para probar que los backlinks funcionan en las dos direcciones.
-
-Rulfo y García Márquez lo hacen distinto. En Macondo una mujer sube al cielo con las sábanas. En Comala los muertos conversan desde la tumba.
+Lo extraordinario contado con la misma naturalidad que lo cotidiano. Rulfo y García Márquez lo hacen distinto. En Macondo una mujer sube al cielo con las sábanas. En Comala los muertos conversan desde la tumba.

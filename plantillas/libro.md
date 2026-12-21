@@ -8,3 +8,9 @@ plantada: AAAA-MM-DD
 etiquetas: []
 resumen: 
 ---
+
+## De qué trata
+
+## Reseña personal de Diego
+
+*Pendiente.*
