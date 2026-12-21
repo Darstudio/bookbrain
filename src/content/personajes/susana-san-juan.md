@@ -1,7 +1,7 @@
 ---
 titulo: Susana San Juan
 alias: [Susana]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: []
 resumen: El amor de infancia de Pedro Páramo, que vive encerrada en sus propios recuerdos.
 ---

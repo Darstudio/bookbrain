@@ -1,7 +1,7 @@
 ---
 titulo: Karhide
 real: false
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [saga-ekumen]
 resumen: Reino del este del gran continente de Gueden, gobernado por Argaven XV. Feudal, desconfiado y regido por el shifgredor.
 ---

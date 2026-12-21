@@ -2,7 +2,7 @@
 titulo: Argaven XV
 alias: [El rey Argaven, Argaven]
 lugares: [erhenrang]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [karhide]
 resumen: El rey de Karhide, desconfiado y considerado loco. Destierra a Estraven, deja el poder a Tibe durante su embarazo y al final recibe la nave del Ecumen.
 ---

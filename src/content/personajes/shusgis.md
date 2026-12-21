@@ -1,7 +1,7 @@
 ---
 titulo: Shusgis
 lugares: [mishnori]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [orgoreyn]
 resumen: Comensal orgota que aloja a Ai en Mishnori; está ligado al Sarf, la policía secreta.
 ---

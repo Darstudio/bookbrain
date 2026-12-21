@@ -91,7 +91,7 @@
 
 <div class="buscador">
   <label class="campo">
-    <span class="visualmente-oculto">Buscar en el jardín</span>
+    <span class="visualmente-oculto">Buscar en Bookbrain</span>
     <input
       type="search"
       bind:value={consulta}

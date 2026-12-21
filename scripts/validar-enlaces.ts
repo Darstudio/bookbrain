@@ -1,8 +1,8 @@
 /*
- * pnpm enlaces: revisa el jardín sin construir el sitio.
+ * pnpm enlaces: revisa las notas sin construir el sitio.
  *
  * Falla (código 1) si hay wikilinks ambiguos o referencias del frontmatter a notas que no existen.
- * Reporta, sin fallar, los wikilinks por plantar y las notas huérfanas.
+ * También falla con wikilinks a notas que no existen. Reporta, sin fallar, las notas sueltas.
  */
 import { leerNotas } from '../src/lib/disco.ts';
 import { construirGrafo, huerfanas } from '../src/lib/grafo.ts';
@@ -31,21 +31,16 @@ if (grafo.rotas.length > 0) {
   console.log();
 }
 
-if (grafo.porPlantar.length > 0) {
-  console.log('🌱 Por plantar (wikilinks a notas que todavía no existen):');
-  const porDestino = new Map<string, string[]>();
-  for (const p of grafo.porPlantar) {
-    porDestino.set(p.destino, [...(porDestino.get(p.destino) ?? []), lugar(p)]);
-  }
-  for (const [destino, origenes] of [...porDestino].sort()) {
-    console.log(`  [[${destino}]] ← ${[...new Set(origenes)].join(', ')}`);
-  }
+if (grafo.sinFicha.length > 0) {
+  errores += grafo.sinFicha.length;
+  console.log('✗ Wikilinks a notas que no existen (crea la ficha o quita los corchetes):');
+  for (const p of grafo.sinFicha) console.log(`  ${lugar(p)}: [[${p.destino}]]`);
   console.log();
 }
 
 const solas = huerfanas(grafo);
 if (solas.length > 0) {
-  console.log('· Notas huérfanas (sin enlaces de entrada ni de salida):');
+  console.log('· Notas sueltas (sin enlaces de entrada ni de salida):');
   for (const n of solas) console.log(`  ${n.id}`);
   console.log();
 }

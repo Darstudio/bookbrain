@@ -1,11 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ListaNotas from '../../components/astro/ListaNotas.astro';
-import { jardin } from '../../lib/jardin';
+import { lecturas } from '../../lib/lecturas';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
-  const { grafo } = await jardin();
+  const { grafo } = await lecturas();
   const etiquetas = new Set(grafo.nodos.flatMap((n) => n.etiquetas));
   return [...etiquetas].map((tag) => ({
     params: { tag },

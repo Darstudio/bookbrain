@@ -4,8 +4,8 @@
  * y las relaciones que la ficha declara en su frontmatter.
  */
 import type { Grafo } from '../../lib/grafo';
-import { CAMPOS_VISIBLES, fecha, type EntradaNota } from '../../lib/jardin';
-import { url } from '../../lib/url';
+import { CAMPOS_VISIBLES, fecha, type EntradaNota } from '../../lib/lecturas';
+import { media, url } from '../../lib/url';
 import ListaEnlaces from './ListaEnlaces.astro';
 
 interface Props {
@@ -46,6 +46,14 @@ if (entrada.collection === 'libros') {
 }
 
 const d = entrada.data;
+// Portada y retrato del libro, con su crédito.
+const imagenes =
+  entrada.collection === 'libros'
+    ? [
+        entrada.data.portada && { ...entrada.data.portada, clase: 'portada', pie: 'Portada:' },
+        entrada.data.retrato && { ...entrada.data.retrato, clase: 'retrato', pie: `${entrada.data.autoria.join(', ')}. Foto:` },
+      ].filter((x): x is NonNullable<typeof x> => !!x)
+    : [];
 const salientes = (grafo.salientes.get(id) ?? []).filter((a) => a.campo !== 'mencion');
 const campos = [...new Set(salientes.map((a) => a.campo))];
 const grupos = campos.map((c) => ({
@@ -55,6 +63,24 @@ const grupos = campos.map((c) => ({
 ---
 
 <header class="ficha">
+  {
+    imagenes.length > 0 && (
+      <div class="imagenes">
+        {imagenes.map((im) => (
+          <figure class={im.clase}>
+            <img src={media(im.archivo)} alt={im.descripcion} loading="lazy" />
+            <figcaption>
+              {im.pie}{' '}
+              <a href={im.fuente} rel="noopener">
+                {im.credito}
+              </a>
+              , {im.licencia}.
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    )
+  }
   <!-- Pagefind indexa el título y el texto de la nota, no los datos de la cabecera. -->
   <h1>{d.titulo}</h1>
   <div data-pagefind-ignore>
@@ -64,8 +90,8 @@ const grupos = campos.map((c) => ({
   {d.resumen && <p class="resumen">{d.resumen}</p>}
   <div data-pagefind-ignore>
   <p class="meta">
-    Plantada el {fecha(d.plantada)}
-    {d.cuidada && ` · cuidada el ${fecha(d.cuidada)}`}
+    Agregada el {fecha(d.agregada)}
+    {d.revisada && ` · revisada el ${fecha(d.revisada)}`}
   </p>
   {
     d.etiquetas.length > 0 && (
@@ -87,6 +113,44 @@ const grupos = campos.map((c) => ({
 </header>
 
 <style>
+  .imagenes {
+    float: right;
+    width: min(12rem, 36%);
+    margin: 0.25rem 0 0.75rem 1.25rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .imagenes figure {
+    margin: 0;
+  }
+  /* En celular: portada y retrato lado a lado, arriba del título. */
+  @media (max-width: 40rem) {
+    .imagenes {
+      float: none;
+      width: 100%;
+      margin: 0 0 1rem;
+      grid-template-columns: repeat(2, minmax(0, 9rem));
+      align-items: start;
+    }
+  }
+  .imagenes img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    filter: grayscale(0.15);
+  }
+  .imagenes figcaption {
+    font-family: var(--fuente-ui);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+    margin-top: 0.35rem;
+    line-height: 1.35;
+  }
+  /* Las relaciones van debajo de la foto, no a su lado. */
+  .relaciones {
+    clear: both;
+  }
   .ficha h1 {
     margin-bottom: 0.5rem;
   }

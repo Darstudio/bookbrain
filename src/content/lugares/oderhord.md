@@ -2,7 +2,7 @@
 titulo: Oderhord
 alias: [Fortaleza de Oderhord]
 real: false
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [karhide, handdara]
 resumen: Fortaleza handdara en el este de Karhide, famosa por sus profecías. Allí Faxe responde la pregunta de Ai.
 ---

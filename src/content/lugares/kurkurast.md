@@ -1,7 +1,7 @@
 ---
 titulo: Kurkurast
 real: false
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [karhide]
 resumen: Dominio en la costa de la bahía de Guden, el primer lugar habitado al que llegan Ai y Estraven al bajar del hielo.
 ---

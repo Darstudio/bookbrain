@@ -1,12 +1,14 @@
 # Bookbrain
 
-Jardín digital literario de Diego: fichas de libros, personajes, lugares, conceptos, mapas, líneas de tiempo y audios, enlazadas entre sí. Sitio estático con Astro 7 publicado en GitHub Pages en `https://darstudio.github.io/bookbrain/`.
+Bookbrain son las lecturas de Diego: fichas de libros, personajes, lugares, conceptos, mapas, líneas de tiempo y audios, enlazadas entre sí. Sitio estático con Astro 7 publicado en GitHub Pages en `https://darstudio.github.io/bookbrain/`.
 
 **Idioma:** todo el contenido, los nombres de campos y los mensajes de commit van en español.
 
 ## Cómo trabajamos
 
 Bookbrain es la herramienta de Diego para recordar sus lecturas, no un sitio para difundir. Importa que la arquitectura sirva para reunir reseñas, personajes, mapas e ideas, no la presentación pública.
+
+No es un jardín digital: se descartaron la metáfora (semillas, plantar, podar), la madurez de las notas y los enlaces pendientes. `ARQUITECTURA.md` es la propuesta original y todavía la usa; para eso manda este archivo.
 
 Diego no quiere manejar comandos. Dice qué libro agregar (y hasta dónde va, si lo está leyendo) y Claude se encarga de todo lo demás:
 
@@ -15,7 +17,7 @@ Diego no quiere manejar comandos. Dice qué libro agregar (y hasta dónde va, si
 3. **Claude publica:** checks, commit, push y verificación del despliegue.
 4. **La reseña de Diego viene después.** Cada libro termina con `## Reseña personal de Diego` y el texto `*Pendiente.*`; Diego la dicta o la escribe cuando quiera, y Claude solo la pasa en limpio.
 
-El mantenimiento (`pnpm enlaces`, `pnpm podar`, `pnpm enlazar`) lo corre Claude por su cuenta cuando hace falta; Diego no necesita recordarlo.
+El mantenimiento (`pnpm enlaces`, `pnpm revisar`, `pnpm enlazar`) lo corre Claude por su cuenta cuando hace falta; Diego no necesita recordarlo.
 
 ## Stack
 
@@ -32,13 +34,13 @@ El mantenimiento (`pnpm enlaces`, `pnpm podar`, `pnpm enlazar`) lo corre Claude 
 | `pnpm build` | Build estático en `dist/` y después el índice de Pagefind en `dist/pagefind/`. Falla si un frontmatter no cumple su esquema o si una `reference()` apunta a un slug que no existe |
 | `pnpm check` | Revisa tipos y esquemas (`astro check`) |
 | `pnpm preview` | Sirve el `dist/` ya construido (la búsqueda solo funciona aquí, no en `pnpm dev`) |
-| `pnpm enlaces` | Falla con wikilinks ambiguos o referencias rotas; reporta los enlaces por plantar y las notas huérfanas |
+| `pnpm enlaces` | Falla con wikilinks ambiguos, wikilinks a notas que no existen o referencias rotas; reporta las notas sueltas |
 | `pnpm nueva-ficha <libro\|personaje\|lugar\|concepto> "Título"` | Crea la ficha desde su plantilla, con fecha de hoy |
 | `pnpm enlazar <slug>` | Lista menciones del título o alias de una nota que todavía no son enlace, con el wikilink sugerido. No edita |
-| `pnpm podar` | Notas sueltas, libros sin reseña personal y enlaces por plantar más nombrados. No edita |
+| `pnpm revisar` | Notas sueltas o con una sola conexión y libros sin reseña personal. No edita |
 | `pnpm picos [archivo]` | Precalcula la forma de onda de los audios de `public/media/audio/` (necesita ffmpeg) |
 
-Comandos de Claude Code en `.claude/commands/`: `/libro` (el flujo completo de arriba), y `/enlazar` y `/podar` para mantenimiento. Los dos últimos proponen y esperan confirmación antes de editar.
+Comandos de Claude Code en `.claude/commands/`: `/libro` (el flujo completo de arriba), y `/enlazar` y `/revisar` para mantenimiento. Los dos últimos proponen y esperan confirmación antes de editar.
 
 **Regla de cierre:** antes de cada commit se corren `pnpm enlaces`, `pnpm check` y `pnpm build`. No se hace commit si alguno falla.
 
@@ -54,17 +56,17 @@ Comandos de Claude Code en `.claude/commands/`: `/libro` (el flujo completo de a
 | lineas | `src/content/lineas/` | `.yaml` | `plantillas/linea-tiempo.yaml` |
 | audios | `src/content/audios/` | `.yaml` | `plantillas/audio.yaml` |
 
-Campos comunes a toda nota en prosa: `titulo`, `plantada`, `cuidada?`, `etiquetas`, `alias`, `resumen?` (máximo 280 caracteres).
+Campos comunes a toda nota en prosa: `titulo`, `agregada` (fecha en que se agregó), `revisada?`, `etiquetas`, `alias`, `resumen?` (máximo 280 caracteres).
 
 Las relaciones se declaran en un solo lado. Por ejemplo, basta con que el libro liste `personajes: [kvothe]`; los backlinks se calculan en el build.
 
 ## Reglas
 
 - **Slugs:** el slug es el nombre del archivo. Va en minúscula, con guiones y sin tildes ni eñes (`cien-anos-de-soledad.md`), y no se repite dentro de su colección. Las etiquetas siguen la misma regla.
-- **Wikilinks:** `[[slug]]`, `[[slug|texto visible]]` o `[[Alias]]` (el título y los `alias` también resuelven). Primero se busca por slug y después por alias. Si hay dos coincidencias, el build falla y pide la forma explícita `[[personajes/kvothe]]` (pasa hoy con `pedro-paramo` y `don-quijote`, que son libro y personaje). Un enlace a una nota que todavía no existe queda "por plantar". Los `[[...]]` dentro de código no cuentan.
+- **Wikilinks:** `[[slug]]`, `[[slug|texto visible]]` o `[[Alias]]` (el título y los `alias` también resuelven). Primero se busca por slug y después por alias. Si hay dos coincidencias, el build falla y pide la forma explícita `[[personajes/kvothe]]` (pasa hoy con `pedro-paramo` y `don-quijote`, que son libro y personaje). Solo se enlaza a notas que existen: lo que no tiene ficha va como texto normal (un `[[...]]` a una nota inexistente es error en `pnpm enlaces`). Los `[[...]]` dentro de código no cuentan.
 - **Base path:** todo enlace interno, imagen o audio pasa por `url()` o `media()` de `src/lib/url.ts`. Nunca se escribe `href="/..."` a mano, porque el sitio vive en `/bookbrain`.
 - **Archivos pesados:** van en `public/media/` (`portadas/`, `mapas/`, `audio/`) y se citan sin el prefijo `media/`. Música y mapas con derechos de autor se enlazan con `url`, no se suben.
-- **`biblioteca/`:** guarda los libros digitales de Diego. Está en `.gitignore`. Nunca se hace commit ni se copia nada de esa carpeta a `src/` o `public/`. Se puede leer para tomar notas o citas.
+- **`biblioteca/`:** guarda los libros digitales de Diego, una carpeta por libro con el mismo slug de su ficha: `biblioteca/<slug-del-libro>/` con el PDF o EPUB y, si hay, `imagenes/` (mapas, fotos y otras referencias que Diego consultó). Está en `.gitignore`: nunca se hace commit ni se copia nada de esa carpeta a `src/` o `public/`. Se lee para tomar notas y citas.
 - **JavaScript a demanda:** los componentes estáticos van en `src/components/astro/`. Las islas interactivas van en `src/components/islas/` (Svelte) y se hidratan solo en las páginas que las usan.
 
 ## Estilo de las notas
@@ -73,6 +75,8 @@ Las relaciones se declaran en un solo lado. Por ejemplo, basta con que el libro 
 - La única primera persona es la de Diego, dentro de `## Reseña personal de Diego` (al final de cada libro). Claude no escribe opiniones ahí: solo deja `*Pendiente.*` o transcribe lo que Diego dicte.
 - Sin guion largo (—). Se usan comas, puntos o paréntesis.
 - Las citas llevan página: > «Texto» (p. 123), y la edición se indica en `edicion_leida`. Solo se cita con página lo que sale de `biblioteca/` o lo que Diego dicta; nunca se inventan citas.
+- **Citas del libro:** cuando está la versión digital, cada libro lleva una sección `## Citas` con 15 a 25 pasajes, agrupados por capítulo (`### N. Título`) y con una línea en cursiva que diga quién habla y en qué momento. Cada pasaje es de uno o dos párrafos (hasta unas 170 palabras) y se extrae del texto con un script, no se transcribe a mano. El total no pasa de un 2 % del libro, porque el repositorio y el sitio son públicos.
+- **Portada y retrato, por defecto:** con cada libro se busca en Wikimedia Commons la portada (mejor la de la primera edición) y una foto de la autora o el autor. Si hay alguna con licencia libre o de dominio público, se agrega sin preguntar, en los campos `portada` y `retrato` (`archivo`, `descripcion`, `credito`, `licencia`, `fuente`), en `public/media/portadas/` y `public/media/retratos/`, a unos 500 px. Siempre con su crédito. Si la autora o el autor ya tiene retrato, se reutiliza. Las imágenes con derechos se guardan en `biblioteca/<slug>/imagenes/` y no se publican.
 - Sin spoilers más allá de donde va Diego en la lectura.
 
 ## Despliegue
@@ -86,16 +90,16 @@ El repo es `Darstudio/bookbrain`, en la cuenta **personal** de GitHub. Antes de 
 La arquitectura completa está en `ARQUITECTURA.md` (copia del documento original).
 
 1. **Cimientos** (hecha): proyecto, esquemas, layout con tema claro y oscuro, despliegue y tres libros de prueba.
-2. **Jardín conectado** (hecha): wikilinks, `src/lib/grafo.ts`, backlinks, `grafo.json`, páginas por colección y por etiqueta, vista previa con el `resumen` al pasar el cursor, `pnpm enlaces` y comandos `/nueva-ficha` y `/registrar-lectura` (después reemplazados por `/libro`).
+2. **Notas conectadas** (hecha): wikilinks, `src/lib/grafo.ts`, backlinks, `grafo.json`, páginas por colección y por etiqueta, vista previa con el `resumen` al pasar el cursor, `pnpm enlaces` y comandos `/nueva-ficha` y `/registrar-lectura` (después reemplazados por `/libro`).
 3. **Exploración** (hecha): `/grafo` con force-graph sobre `grafo.json` (filtros por tipo, `?nota=<coleccion/slug>` para resaltar una nota), minigrafo "Vecindario" en cada ficha y `/buscar` con Pagefind (filtros por tipo y libro).
 4. **Mapas y tiempo** (hecha): `/mapas/<slug>` con MapLibre + OpenFreeMap (reales) o Leaflet `CRS.Simple` (ficticios), minimapa en cada lugar real, y `/lineas/<slug>` narrativas e históricas.
-5. **Sonido y pulido** (hecha): reproductor con wavesurfer.js y marcas enlazadas, página de inicio (leyendo ahora, recién plantado, en crecimiento, por plantar), revisión de accesibilidad con axe y comandos `/enlazar` y `/podar`.
+5. **Sonido y pulido** (hecha): reproductor con wavesurfer.js y marcas enlazadas, página de inicio (leyendo ahora, agregado recientemente, explorar), revisión de accesibilidad con axe y comandos `/enlazar` y `/revisar` (antes `/podar`).
 
 ## Cómo funcionan los enlaces
 
 - **Pintar wikilinks:** plugin MDAST propio para Sätteri (`src/lib/plugin-wikilinks.ts`, registrado en `astro.config.mjs`; MDX lo hereda). La opción nativa `features.wikilinks` de Sätteri se descartó porque genera `<a href="slug">` relativo, sin `base`, sin colecciones ni alias, e igual a un enlace normal.
 - **Resolver:** `src/lib/wikilinks.ts` es código puro, compartido por el plugin, el grafo y los scripts. Por eso sus imports llevan extensión `.ts` (Node los ejecuta sin compilar).
-- **Grafo y backlinks:** `src/lib/grafo.ts` (puro) arma nodos y aristas desde el frontmatter y desde los `[[...]]` del cuerpo. `src/lib/jardin.ts` lo alimenta con `getCollection` una vez por build. `src/lib/disco.ts` lee las notas desde disco para el plugin y para `pnpm enlaces`.
+- **Grafo y backlinks:** `src/lib/grafo.ts` (puro) arma nodos y aristas desde el frontmatter y desde los `[[...]]` del cuerpo. `src/lib/lecturas.ts` lo alimenta con `getCollection` una vez por build. `src/lib/disco.ts` lee las notas desde disco para el plugin y para `pnpm enlaces`.
 - Para que un campo nuevo de `reference()` cuente en el grafo, se agrega también en `CAMPOS` de `src/lib/grafo.ts`.
 
 ## Mapas y líneas de tiempo
@@ -119,7 +123,7 @@ La arquitectura completa está en `ARQUITECTURA.md` (copia del documento origina
 - Se revisa con axe-core (WCAG 2.1 AA y buenas prácticas) en las páginas principales y en los dos temas. Tiene que quedar sin problemas.
 - Los colores de texto tienen al menos 4,5:1 de contraste. Si se cambia un color en `global.css`, se vuelve a medir.
 - Los encabezados no saltan niveles. Las islas con lienzo (grafo y mapas) tienen al lado su versión en HTML (lista de notas o de lugares).
-- Los emojis son decorativos (`aria-hidden` o `content: '…' / ''`). Los enlaces por plantar llevan texto oculto "(nota por plantar)".
+- Los emojis son decorativos (`aria-hidden` o `content: '…' / ''`).
 - El botón de tema es JavaScript propio, sin Svelte: las páginas sin islas no cargan JavaScript.
 
 ## Grafo visual y búsqueda

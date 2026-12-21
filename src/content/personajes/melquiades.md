@@ -3,7 +3,7 @@ titulo: Melquíades
 alias: [Melquiades]
 relaciones:
   - { con: jose-arcadio-buendia, tipo: mentor }
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [gitanos]
 resumen: El gitano que trae los inventos a Macondo y deja unos pergaminos que nadie entiende.
 ---

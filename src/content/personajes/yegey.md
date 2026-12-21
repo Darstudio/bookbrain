@@ -1,7 +1,7 @@
 ---
 titulo: Yegey
 lugares: [mishnori]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [orgoreyn]
 resumen: Comensal de Orgoreyn, aliado de Obsle. Acoge al Estraven desterrado en Mishnori como su secretario.
 ---

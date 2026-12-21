@@ -2,7 +2,7 @@
 titulo: Hielo de Gobrin
 alias: [glaciar de Gobrin]
 real: false
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [karhide, orgoreyn]
 resumen: El glaciar del norte que Ai y Estraven cruzan a pie durante el invierno, de Orgoreyn a Karhide.
 ---

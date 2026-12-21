@@ -33,7 +33,7 @@ export interface Wikilink {
 
 export type Resolucion =
   | { tipo: 'ok'; nota: NotaIndice }
-  | { tipo: 'por-plantar' }
+  | { tipo: 'sin-ficha' }
   | { tipo: 'ambiguo'; candidatos: NotaIndice[] };
 
 export interface Indice {
@@ -116,7 +116,7 @@ export function resolver(destino: string, indice: Indice): Resolucion {
     if (lista.length === 1) return { tipo: 'ok', nota: lista[0] };
     if (lista.length > 1) return { tipo: 'ambiguo', candidatos: lista };
   }
-  return { tipo: 'por-plantar' };
+  return { tipo: 'sin-ficha' };
 }
 
 /** Ruta de una nota sin el base path. Pásala por url() antes de pintarla. */

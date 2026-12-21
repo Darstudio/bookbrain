@@ -1,7 +1,7 @@
 ---
 titulo: Sassinod
 real: false
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [karhide]
 resumen: Pueblo fronterizo de Karhide junto al río Ey, en el valle de Sinod, que se disputan Karhide y Orgoreyn. Allí muere Estraven.
 ---

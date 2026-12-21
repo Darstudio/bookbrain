@@ -8,11 +8,11 @@ import Grafo from '../../components/islas/Grafo.svelte';
 import MapaReal from '../../components/islas/MapaReal.svelte';
 import Audio from '../../components/islas/Audio.svelte';
 import { datosDeAudio } from '../../lib/audios';
-import { jardin, NOMBRES, nodoPorId, vecindario, type EntradaNota } from '../../lib/jardin';
+import { lecturas, NOMBRES, nodoPorId, vecindario, type EntradaNota } from '../../lib/lecturas';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
-  const { entradas } = await jardin();
+  const { entradas } = await lecturas();
   return entradas.map((entrada) => ({
     params: { coleccion: entrada.collection, slug: entrada.id },
     props: { entrada },
@@ -20,7 +20,7 @@ export async function getStaticPaths() {
 }
 
 const { entrada } = Astro.props as { entrada: EntradaNota };
-const { grafo, datos } = await jardin();
+const { grafo, datos } = await lecturas();
 const { Content } = await render(entrada);
 const id = `${entrada.collection}/${entrada.id}`;
 const vecinos = vecindario(grafo, id);

@@ -3,7 +3,7 @@ titulo:
 autoria: []
 anio: 
 estado_lectura: pendiente   # pendiente | leyendo | leido | abandonado
-plantada: AAAA-MM-DD
+agregada: AAAA-MM-DD
 etiquetas: []
 resumen: 
 ---

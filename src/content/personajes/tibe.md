@@ -2,7 +2,7 @@
 titulo: Tibe
 alias: [Pemmer Harge rem ir Tibe]
 lugares: [erhenrang]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [karhide]
 resumen: Pemmer Harge rem ir Tibe, primo del rey. Reemplaza a Estraven, gobierna como regente y empuja a Karhide hacia la guerra con Orgoreyn.
 ---

@@ -1,7 +1,7 @@
 ---
 titulo: La locura de leer
 alias: [Leer demasiado]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [temas, lectura]
 resumen: Cuando los libros se vuelven más reales que el mundo.
 ---

@@ -4,7 +4,7 @@ alias: [Genry Ai, Ai, el Enviado]
 relaciones:
   - { con: estraven, tipo: amistad }
 lugares: [erhenrang, mishnori, pulefen, hielo-de-gobrin, estre]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [narradores, ecumen]
 resumen: El enviado terrestre del Ecumen en Gueden, narrador principal del libro. Llega solo para invitar al planeta a unirse a la liga de mundos.
 ---

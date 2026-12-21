@@ -3,19 +3,19 @@ import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Backlinks from '../../components/astro/Backlinks.astro';
 import Audio from '../../components/islas/Audio.svelte';
-import { jardin, nodoPorId } from '../../lib/jardin';
+import { lecturas, nodoPorId } from '../../lib/lecturas';
 import { datosDeAudio } from '../../lib/audios';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
-  const { datos } = await jardin();
+  const { datos } = await lecturas();
   return datos
     .filter((d) => d.collection === 'audios')
     .map((audio) => ({ params: { slug: audio.id }, props: { audio } }));
 }
 
 const { audio } = Astro.props as { audio: CollectionEntry<'audios'> };
-const { grafo } = await jardin();
+const { grafo } = await lecturas();
 const d = audio.data;
 const { src, enlace, picos, duracion, marcas } = await datosDeAudio(audio);
 const libro = d.libro && nodoPorId(grafo, `libros/${d.libro.id}`);
@@ -38,7 +38,7 @@ const tipo = d.tipo === 'nota-de-voz' ? 'Nota de voz' : 'Banda sonora';
         ) : (
           enlace && (
             <p>
-              <a href={enlace} rel="noopener">Escuchar fuera del jardín</a>
+              <a href={enlace} rel="noopener">Escuchar fuera de Bookbrain</a>
               <span class="meta"> (música con derechos: se enlaza, no se sube)</span>
             </p>
           )

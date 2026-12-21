@@ -1,7 +1,7 @@
 ---
 titulo: Kémmer
 alias: [kemmer, sómer]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [genero, saga-ekumen]
 resumen: El ciclo sexual de los guedenianos. Casi todo el mes no tienen sexo (sómer) y en el kémmer se vuelven macho o hembra, sin saber cuál.
 ---

@@ -2,7 +2,7 @@
 titulo: Ashe
 alias: [Ashe Fored]
 lugares: [karhide]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [handdara]
 resumen: Antiguo kemmerante de Estraven y padre de sus hijos. Lo sigue al destierro y luego le manda dinero a Orgoreyn por medio de Ai.
 ---

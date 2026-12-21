@@ -1,7 +1,7 @@
 /*
  * pnpm nueva-ficha <libro|personaje|lugar|concepto> "Título"
  *
- * Crea la ficha desde su plantilla, con `plantada` en la fecha de hoy.
+ * Crea la ficha desde su plantilla, con `agregada` en la fecha de hoy.
  * No sobrescribe: si el slug ya existe en la colección, se detiene.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -35,7 +35,7 @@ const hoy = new Date().toLocaleDateString('en-CA'); // AAAA-MM-DD en hora local
 const comillas = /[:#'"[\]{}]/.test(titulo) ? JSON.stringify(titulo) : titulo;
 const ficha = readFileSync(join('plantillas', `${tipo}.md`), 'utf8')
   .replace(/^titulo:.*$/m, `titulo: ${comillas}`)
-  .replace(/^plantada:.*$/m, `plantada: ${hoy}`);
+  .replace(/^agregada:.*$/m, `agregada: ${hoy}`);
 
 writeFileSync(destino, ficha.endsWith('\n') ? ficha : `${ficha}\n`);
 console.log(`Ficha creada: ${destino}`);

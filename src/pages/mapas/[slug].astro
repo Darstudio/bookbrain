@@ -3,20 +3,20 @@ import Base from '../../layouts/Base.astro';
 import Backlinks from '../../components/astro/Backlinks.astro';
 import MapaReal from '../../components/islas/MapaReal.svelte';
 import MapaFicticio from '../../components/islas/MapaFicticio.svelte';
-import { jardin, type EntradaDatos } from '../../lib/jardin';
+import { lecturas, type EntradaDatos } from '../../lib/lecturas';
 import { datosDeMapa } from '../../lib/mapas';
 import { media } from '../../lib/url';
 import type { CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
-  const { datos } = await jardin();
+  const { datos } = await lecturas();
   return datos
     .filter((d) => d.collection === 'mapas')
     .map((mapa) => ({ params: { slug: mapa.id }, props: { mapa } }));
 }
 
 const { mapa } = Astro.props as { mapa: CollectionEntry<'mapas'> & EntradaDatos };
-const { grafo } = await jardin();
+const { grafo } = await lecturas();
 const { pines, rutas } = await datosDeMapa(mapa);
 const d = mapa.data;
 const etiqueta = `Mapa ${d.tipo === 'real' ? 'real' : 'ficticio'} «${d.titulo}» con ${pines.length} lugares. La lista de abajo tiene los mismos lugares y rutas.`;

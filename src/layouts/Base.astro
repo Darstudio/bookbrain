@@ -7,7 +7,7 @@ interface Props {
   descripcion?: string;
 }
 
-const { titulo, descripcion = 'Jardín digital literario de Diego' } = Astro.props;
+const { titulo, descripcion = 'Las lecturas de Diego' } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} · Bookbrain` : 'Bookbrain';
 
 const secciones = [
@@ -63,7 +63,7 @@ const activa = (ruta: string) => actual.startsWith(url(ruta));
       <slot />
     </main>
     <footer class="contenedor pie meta">
-      Un jardín que crece leyendo. · <a href={url('/etiquetas/')}>Etiquetas</a>
+      Bookbrain, las lecturas de Diego · <a href={url('/etiquetas/')}>Etiquetas</a>
       {' · '}<a href={url('/audios/')}>Audios</a>
       {' · '}<a href={url('/grafo.json')}>grafo.json</a>
     </footer>

@@ -1,7 +1,7 @@
 ---
 titulo: Erhenrang
 real: false
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [karhide]
 resumen: Capital de Karhide, ciudad de piedra junto al río, donde viven el rey y la corte.
 ---

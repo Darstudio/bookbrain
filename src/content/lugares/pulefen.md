@@ -2,7 +2,7 @@
 titulo: Granja Pulefen
 alias: [Pulefen]
 real: false
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [orgoreyn]
 resumen: «Granja voluntaria» del noroeste de Orgoreyn donde encierran a Ai. Estraven lo rescata de allí.
 ---

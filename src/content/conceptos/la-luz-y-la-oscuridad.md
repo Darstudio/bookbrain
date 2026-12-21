@@ -2,7 +2,7 @@
 titulo: La luz y la oscuridad
 alias: [Yin y yang]
 relacionados: [kemmer]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [saga-ekumen]
 resumen: La idea de que los opuestos forman una unidad, de donde viene el título del libro.
 ---

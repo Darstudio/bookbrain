@@ -1,11 +1,11 @@
 /*
- * Índice de enlaces del jardín: nodos, aristas, backlinks y enlaces por plantar.
+ * Índice de enlaces de Bookbrain: nodos, aristas, backlinks y enlaces sin ficha.
  *
  * Las aristas salen de dos fuentes:
  *   1. los campos reference() del frontmatter (personajes, lugares, relaciones...),
  *   2. los [[wikilinks]] del cuerpo, ignorando bloques de código.
  *
- * Es código puro: src/lib/jardin.ts le pasa las colecciones de Astro y
+ * Es código puro: src/lib/lecturas.ts le pasa las colecciones de Astro y
  * scripts/validar-enlaces.ts le pasa lo que lee del disco.
  */
 import {
@@ -28,7 +28,7 @@ export interface NotaFuente {
 }
 
 export interface Nodo {
-  /** `coleccion/slug`, único en todo el jardín. */
+  /** `coleccion/slug`, único en todo Bookbrain. */
   id: string;
   coleccion: string;
   slug: string;
@@ -59,7 +59,7 @@ export interface Pendiente {
 export interface Grafo {
   nodos: Nodo[];
   aristas: Arista[];
-  porPlantar: Pendiente[];
+  sinFicha: Pendiente[];
   ambiguos: (Pendiente & { candidatos: string[] })[];
   /** Referencias del frontmatter a notas que no existen (Astro ya falla en el build). */
   rotas: Pendiente[];
@@ -139,7 +139,7 @@ export function construirGrafo(notas: NotaFuente[]): Grafo {
   );
 
   const aristas: Arista[] = [];
-  const porPlantar: Pendiente[] = [];
+  const sinFicha: Pendiente[] = [];
   const ambiguos: Grafo['ambiguos'] = [];
   const rotas: Pendiente[] = [];
 
@@ -183,8 +183,8 @@ export function construirGrafo(notas: NotaFuente[]): Grafo {
           if (destino === origen || yaVistas.has(clave)) continue;
           yaVistas.add(clave);
           aristas.push({ origen, destino, campo: def.campo, detalle: detalle || undefined });
-        } else if (r.tipo === 'por-plantar') {
-          porPlantar.push({ origen, destino: aSlug(valor), archivo: nota.archivo, texto: valor });
+        } else if (r.tipo === 'sin-ficha') {
+          sinFicha.push({ origen, destino: aSlug(valor), archivo: nota.archivo, texto: valor });
         } else {
           ambiguos.push({
             origen,
@@ -204,8 +204,8 @@ export function construirGrafo(notas: NotaFuente[]): Grafo {
         if (destino === origen || vistos.has(destino)) continue;
         vistos.add(destino);
         aristas.push({ origen, destino, campo: 'mencion' });
-      } else if (r.tipo === 'por-plantar') {
-        porPlantar.push({ origen, destino: aSlug(enlace.destino), archivo: nota.archivo, texto: enlace.texto ?? enlace.destino });
+      } else if (r.tipo === 'sin-ficha') {
+        sinFicha.push({ origen, destino: aSlug(enlace.destino), archivo: nota.archivo, texto: enlace.texto ?? enlace.destino });
       } else {
         ambiguos.push({
           origen,
@@ -224,7 +224,7 @@ export function construirGrafo(notas: NotaFuente[]): Grafo {
     salientes.set(a.origen, [...(salientes.get(a.origen) ?? []), a]);
   }
 
-  return { nodos, aristas, porPlantar, ambiguos, rotas, entrantes, salientes, indice };
+  return { nodos, aristas, sinFicha, ambiguos, rotas, entrantes, salientes, indice };
 }
 
 /** Notas sin ningún enlace, ni de entrada ni de salida. */

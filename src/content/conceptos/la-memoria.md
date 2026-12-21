@@ -2,7 +2,7 @@
 titulo: La memoria
 alias: [Recuerdo]
 relacionados: [el-tiempo]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [temas]
 resumen: Lo que recuerdan los personajes, lo que olvida un pueblo y lo que queda sonando cuando ya no hay nadie.
 ---

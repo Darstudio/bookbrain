@@ -1,6 +1,6 @@
 ---
 titulo: Shifgredor
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [karhide]
 resumen: El código de prestigio y orgullo que regula el trato social en Karhide y en todo Gueden.
 ---

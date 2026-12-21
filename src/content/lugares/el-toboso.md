@@ -2,7 +2,7 @@
 titulo: El Toboso
 real: true
 coordenadas: { lat: 39.513, lng: -3.001 }
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [espana]
 resumen: El pueblo de Dulcinea.
 ---

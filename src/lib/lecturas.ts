@@ -1,5 +1,5 @@
 /*
- * Puente entre las colecciones de Astro y el grafo. Se calcula una sola vez por build.
+ * Puente entre las colecciones de Astro y el grafo de lecturas. Se calcula una sola vez por build.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { construirGrafo, type Grafo, type Nodo } from './grafo.ts';
@@ -14,7 +14,7 @@ let promesa:
   | Promise<{ grafo: Grafo; entradas: EntradaNota[]; datos: EntradaDatos[] }>
   | undefined;
 
-export function jardin() {
+export function lecturas() {
   promesa ??= (async () => {
     const entradas = (await Promise.all(COLECCIONES_NOTA.map((c) => getCollection(c)))).flat();
     const datos: EntradaDatos[] = [

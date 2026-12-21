@@ -2,7 +2,7 @@
 titulo: La Mancha
 real: true
 coordenadas: { lat: 39.43, lng: -3.24 }
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [espana]
 resumen: La llanura de Castilla donde vive Alonso Quijano y por donde sale a buscar aventuras.
 ---

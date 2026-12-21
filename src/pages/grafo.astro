@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Grafo from '../components/islas/Grafo.svelte';
-import { jardin, NOMBRES } from '../lib/jardin';
+import { lecturas, NOMBRES } from '../lib/lecturas';
 import { url } from '../lib/url';
 import { COLECCIONES_NOTA } from '../lib/wikilinks';
 
-const { grafo } = await jardin();
+const { grafo } = await lecturas();
 ---
 
-<Base titulo="Grafo" descripcion="Todas las notas del jardín y cómo se conectan.">
+<Base titulo="Grafo" descripcion="Todas las notas de Bookbrain y cómo se conectan.">
   <h1>Grafo</h1>
   <p class="meta">
     Cada punto es una nota y cada línea una conexión. Los puntos más grandes tienen más enlaces.

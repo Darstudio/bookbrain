@@ -16,11 +16,19 @@ const slug = z
 // Campos comunes a toda nota en prosa.
 const nota = z.object({
   titulo: z.string().min(1),
-  plantada: z.coerce.date(),
-  cuidada: z.coerce.date().optional(),
+  agregada: z.coerce.date(),
+  revisada: z.coerce.date().optional(),
   etiquetas: z.array(slug).default([]),
   alias: z.array(z.string()).default([]),
   resumen: z.string().max(280).optional(),
+});
+
+const imagenLibre = z.object({
+  archivo: z.string(),
+  descripcion: z.string(),
+  credito: z.string(),
+  licencia: z.string(),
+  fuente: z.url(),
 });
 
 const notas = (carpeta: string) =>
@@ -39,7 +47,10 @@ const libros = defineCollection({
       .object({ inicio: z.coerce.date().optional(), fin: z.coerce.date().optional() })
       .optional(),
     valoracion: z.number().int().min(1).max(5).optional(),
-    portada: z.string().optional(), // archivo en public/media/portadas/
+    // Portada (public/media/portadas/) y foto de la autora o el autor (public/media/retratos/):
+    // solo imágenes con licencia libre o de dominio público, siempre con su crédito.
+    portada: imagenLibre.optional(),
+    retrato: imagenLibre.optional(),
     saga: z.object({ nombre: z.string(), orden: z.number().int().positive().optional() }).optional(),
     personajes: z.array(reference('personajes')).default([]),
     lugares: z.array(reference('lugares')).default([]),

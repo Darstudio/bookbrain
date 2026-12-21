@@ -1,36 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import ListaNotas from '../components/astro/ListaNotas.astro';
-import { jardin, NOMBRES } from '../lib/jardin';
+import { lecturas, NOMBRES } from '../lib/lecturas';
 import { url } from '../lib/url';
 import { COLECCIONES, COLECCIONES_NOTA } from '../lib/wikilinks';
 
-const { grafo, entradas } = await jardin();
+const { grafo, entradas } = await lecturas();
 const fechas = new Map(
   entradas.map((e) => [
     `${e.collection}/${e.id}`,
-    { plantada: e.data.plantada.valueOf(), cuidada: (e.data.cuidada ?? e.data.plantada).valueOf() },
+    { agregada: e.data.agregada.valueOf() },
   ]),
 );
 const notas = grafo.nodos.filter((n) => (COLECCIONES_NOTA as readonly string[]).includes(n.coleccion));
-const porFecha = (campo: 'plantada' | 'cuidada') => (a: (typeof notas)[number], b: (typeof notas)[number]) =>
+const porFecha = (campo: 'agregada') => (a: (typeof notas)[number], b: (typeof notas)[number]) =>
   (fechas.get(b.id)?.[campo] ?? 0) - (fechas.get(a.id)?.[campo] ?? 0) || a.titulo.localeCompare(b.titulo, 'es');
 
 const leyendo = entradas
   .filter((e) => e.collection === 'libros' && e.data.estado_lectura === 'leyendo')
   .map((e) => grafo.nodos.find((n) => n.id === `libros/${e.id}`)!)
   .filter(Boolean);
-const recientes = [...notas].sort(porFecha('plantada')).slice(0, 6);
+const recientes = [...notas].sort(porFecha('agregada')).slice(0, 6);
 
-// Lo que más se nombra sin tener ficha todavía: el jardín crece desde esos huecos.
-const pedidas = new Map<string, Set<string>>();
-const textos = new Map<string, string>();
-for (const p of grafo.porPlantar) {
-  pedidas.set(p.destino, (pedidas.get(p.destino) ?? new Set()).add(p.origen));
-  if (!textos.has(p.destino) && p.texto) textos.set(p.destino, p.texto);
-}
-const porPlantar = [...pedidas].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])).slice(0, 10);
-const nombreDe = (slug: string) => textos.get(slug) ?? slug.replace(/^.*\//, '').replace(/-/g, ' ');
 
 const conteo = COLECCIONES.map((c) => ({ c, n: grafo.nodos.filter((n) => n.coleccion === c).length })).filter(
   (x) => x.n > 0,
@@ -48,7 +39,7 @@ const explorar = [
 <Base>
   <h1>Bookbrain</h1>
   <p class="entrada">
-    Un jardín digital de lecturas: fichas de libros, personajes, lugares e ideas que crecen y se conectan.
+    Las lecturas de Diego: libros, personajes, lugares, ideas, mapas y citas, conectados entre sí.
   </p>
   <p class="meta">
     {
@@ -74,26 +65,10 @@ const explorar = [
   }
 
   <section aria-labelledby="t-recientes">
-    <h2 id="t-recientes">Recién plantado</h2>
+    <h2 id="t-recientes">Agregado recientemente</h2>
     <ListaNotas nodos={recientes} tipo />
   </section>
 
-  {
-    porPlantar.length > 0 && (
-      <section aria-labelledby="t-plantar">
-        <h2 id="t-plantar">Por plantar</h2>
-        <p class="meta">Notas que ya se nombran pero todavía no tienen ficha.</p>
-        <ul class="semillero">
-          {porPlantar.map(([slug, origenes]) => (
-            <li>
-              <span class="por-plantar">{nombreDe(slug)}</span>
-              {origenes.size > 1 && <span class="meta"> ×{origenes.size}</span>}
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
 
   <section aria-labelledby="t-explorar">
     <h2 id="t-explorar">Explorar</h2>
@@ -120,13 +95,6 @@ const explorar = [
   h2 {
     font-size: 1.3rem;
     margin-bottom: 0.25rem;
-  }
-  .semillero {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
   }
   .explorar {
     list-style: none;

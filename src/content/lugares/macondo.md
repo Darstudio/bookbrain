@@ -1,7 +1,7 @@
 ---
 titulo: Macondo
 real: false
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [colombia, pueblos-inventados]
 resumen: El pueblo que fundan los Buendía junto a un río de piedras como huevos prehistóricos.
 ---

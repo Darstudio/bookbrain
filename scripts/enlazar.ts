@@ -18,7 +18,7 @@ if (!pedido) {
 const notas = leerNotas();
 const indice = crearIndice(notas.map(aIndice));
 const r = resolver(pedido, indice);
-if (r.tipo === 'por-plantar') {
+if (r.tipo === 'sin-ficha') {
   console.error(`No existe una nota "${pedido}".`);
   process.exit(1);
 }

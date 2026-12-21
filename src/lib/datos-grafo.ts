@@ -21,7 +21,6 @@ export interface EnlaceDatos {
 export interface DatosGrafo {
   nodos: NodoDatos[];
   enlaces: EnlaceDatos[];
-  porPlantar?: { origen: string; destino: string }[];
 }
 
 export const TIPOS = [

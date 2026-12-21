@@ -3,17 +3,17 @@ import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Backlinks from '../../components/astro/Backlinks.astro';
 import LineaTiempo from '../../components/astro/LineaTiempo.astro';
-import { jardin } from '../../lib/jardin';
+import { lecturas } from '../../lib/lecturas';
 
 export async function getStaticPaths() {
-  const { datos } = await jardin();
+  const { datos } = await lecturas();
   return datos
     .filter((d) => d.collection === 'lineas')
     .map((linea) => ({ params: { slug: linea.id }, props: { linea } }));
 }
 
 const { linea } = Astro.props as { linea: CollectionEntry<'lineas'> };
-const { grafo } = await jardin();
+const { grafo } = await lecturas();
 const d = linea.data;
 ---
 

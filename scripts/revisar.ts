@@ -1,9 +1,8 @@
 /*
- * pnpm podar
+ * pnpm revisar
  *
- * Revisión del jardín para decidir qué cuidar. No modifica archivos.
+ * Revisión de Bookbrain para decidir qué completar. No modifica archivos.
  *   - Notas sueltas: sin enlaces, o con uno solo.
- *   - Por plantar: wikilinks a notas que no existen, las más nombradas primero.
  *   - Libros que todavía esperan la reseña personal de Diego.
  */
 import { leerNotas } from '../src/lib/disco.ts';
@@ -19,11 +18,8 @@ const lugar = (n: { archivo?: string; coleccion: string; id: string }) => n.arch
 const conexiones = (id: string) => (grafo.entrantes.get(id)?.length ?? 0) + (grafo.salientes.get(id)?.length ?? 0);
 const sueltas = huerfanas(grafo);
 const casiSueltas = grafo.nodos.filter((n) => conexiones(n.id) === 1);
-const pedidas = new Map<string, Set<string>>();
-for (const p of grafo.porPlantar) pedidas.set(p.destino, (pedidas.get(p.destino) ?? new Set()).add(p.archivo ?? p.origen));
-const porPlantar = [...pedidas].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]));
 
-console.log(`Poda del jardín: ${prosa.length} notas en prosa, ${grafo.aristas.length} conexiones.`);
+console.log(`Revisión de Bookbrain: ${prosa.length} notas en prosa, ${grafo.aristas.length} conexiones.`);
 
 
 console.log('\n· Notas sin enlaces');
@@ -45,6 +41,3 @@ console.log('\n✎ Libros sin reseña personal de Diego');
 if (sinReseña.length) for (const n of sinReseña) console.log(`  ${lugar(n)}`);
 else console.log('  Ninguno.');
 
-console.log('\n🌱 Por plantar (las más nombradas primero)');
-if (porPlantar.length) for (const [slug, desde] of porPlantar) console.log(`  [[${slug}]] ×${desde.size} ← ${[...desde].join(', ')}`);
-else console.log('  Nada.');

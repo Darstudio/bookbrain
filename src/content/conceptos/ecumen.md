@@ -1,7 +1,7 @@
 ---
 titulo: Ecumen
 alias: [Ekumen, Ecumen de los Mundos Conocidos]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [saga-ekumen]
 resumen: La liga de mundos humanos que envía a Genly Ai para invitar a Gueden. Comercia ideas y se comunica al instante por el ansible.
 ---

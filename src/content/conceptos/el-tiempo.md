@@ -1,6 +1,6 @@
 ---
 titulo: El tiempo
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [temas, estructura]
 resumen: Tiempos circulares y fragmentados que obligan a reconstruir la historia.
 ---

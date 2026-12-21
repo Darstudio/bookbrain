@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ListaNotas from '../../components/astro/ListaNotas.astro';
-import { jardin, NOMBRES } from '../../lib/jardin';
+import { lecturas, NOMBRES } from '../../lib/lecturas';
 import { COLECCIONES, type Coleccion } from '../../lib/wikilinks';
 
 export function getStaticPaths() {
@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 
 const coleccion = Astro.params.coleccion as Coleccion;
-const { grafo } = await jardin();
+const { grafo } = await lecturas();
 const nodos = grafo.nodos
   .filter((n) => n.coleccion === coleccion)
   .sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'));

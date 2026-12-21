@@ -1,7 +1,7 @@
 ---
 titulo: El patriotismo
 alias: [La lealtad]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [politica]
 resumen: El amor abstracto a la patria frente al amor concreto por la tierra y la gente, una tensión que encarnan Estraven y Tibe.
 ---

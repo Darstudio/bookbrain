@@ -4,12 +4,12 @@
  */
 import { readFileSync } from 'node:fs';
 import type { CollectionEntry } from 'astro:content';
-import { jardin, nodoPorId } from './jardin';
+import { lecturas, nodoPorId } from './lecturas';
 import { media, url } from './url';
 import { resolver } from './wikilinks';
 
 export async function datosDeAudio(audio: CollectionEntry<'audios'>) {
-  const { grafo } = await jardin();
+  const { grafo } = await lecturas();
   const d = audio.data;
   let picos: number[] | undefined;
   let duracion: number | undefined;

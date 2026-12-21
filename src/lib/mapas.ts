@@ -5,11 +5,11 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import type { PinMapa, RutaMapa } from './datos-mapa';
-import { jardin, nodoPorId } from './jardin';
+import { lecturas, nodoPorId } from './lecturas';
 import { url } from './url';
 
 export async function datosDeMapa(mapa: CollectionEntry<'mapas'>) {
-  const { grafo, entradas } = await jardin();
+  const { grafo, entradas } = await lecturas();
   const lugares = new Map(
     entradas
       .filter((e): e is CollectionEntry<'lugares'> => e.collection === 'lugares')

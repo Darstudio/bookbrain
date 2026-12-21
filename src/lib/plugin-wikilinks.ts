@@ -4,9 +4,9 @@
  * No se usa la opción nativa `features.wikilinks` de Sätteri: produce un <a href="slug">
  * relativo, sin base path, sin buscar en colecciones ni alias, e indistinguible de un
  * enlace normal. Este plugin lee los nodos de texto (los de código nunca llegan aquí),
- * resuelve cada destino contra el índice del jardín y pinta:
+ * resuelve cada destino contra el índice de notas y pinta:
  *   - <a class="wikilink" href="/bookbrain/coleccion/slug/" title="resumen">
- *   - <span class="por-plantar"> si la nota todavía no existe
+ *   - texto normal si la nota no existe (pnpm enlaces lo marca como error)
  *   - un error de build si el destino es ambiguo
  */
 import { fileURLToPath } from 'node:url';
@@ -79,25 +79,8 @@ export function wikilinks({ base }: { base: string }): MdastPluginEntry {
               children: [{ type: 'text', value: e.texto ?? (aSlug(e.destino).split('/').pop() === r.nota.id ? r.nota.titulo : e.destino) }],
             });
           } else {
-            partes.push({
-              type: 'emphasis',
-              data: {
-                hName: 'span',
-                hProperties: { className: ['por-plantar'], title: `Por plantar: ${e.destino}` },
-              },
-              children: [
-                { type: 'text', value: e.texto ?? e.destino },
-                // Para lectores de pantalla: el estilo punteado y el brote no se oyen.
-                {
-                  type: 'emphasis',
-                  data: {
-                    hName: 'span',
-                    hProperties: { className: ['visualmente-oculto'], dataPagefindIgnore: '' },
-                  },
-                  children: [{ type: 'text', value: ' (nota por plantar)' }],
-                },
-              ],
-            });
+            // Sin ficha: queda como texto normal (pnpm enlaces lo reporta como error).
+            partes.push({ type: 'text', value: e.texto ?? e.destino });
           }
           cursor = e.posicion + e.crudo.length;
         }

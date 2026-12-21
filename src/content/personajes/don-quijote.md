@@ -4,7 +4,7 @@ alias: [Alonso Quijano, El caballero de la triste figura]
 relaciones:
   - { con: dulcinea-del-toboso, tipo: amor }
 lugares: [la-mancha]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [caballeros]
 resumen: Alonso Quijano, un hidalgo que se vuelve caballero andante de tanto leer.
 ---

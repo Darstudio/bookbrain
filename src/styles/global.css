@@ -101,23 +101,12 @@ h3 {
 }
 
 
-/* Wikilinks: enlace resuelto y nota todavía por plantar. */
+/* Wikilinks entre notas. */
 a.wikilink {
   text-decoration-style: dotted;
 }
 a.wikilink:hover {
   text-decoration-style: solid;
-}
-.por-plantar {
-  font-style: normal;
-  color: var(--texto-suave);
-  border-bottom: 1px dashed var(--texto-suave);
-  cursor: help;
-}
-/* El brote es decorativo: el texto alternativo vacío lo oculta a lectores de pantalla. */
-.por-plantar::after {
-  content: ' 🌱' / '';
-  font-size: 0.75em;
 }
 
 .visualmente-oculto {
@@ -191,4 +180,14 @@ a.wikilink:hover {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Citas: una línea de acento a la izquierda, sin el margen de 40 px del navegador. */
+blockquote {
+  margin: 0.75rem 0 1.5rem;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 3px solid var(--acento);
+}
+blockquote p {
+  margin: 0.4rem 0;
 }

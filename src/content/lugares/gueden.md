@@ -2,7 +2,7 @@
 titulo: Gueden
 alias: [Invierno, Gethen]
 real: false
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [saga-ekumen, planetas]
 resumen: El planeta helado donde transcurre La mano izquierda de la oscuridad. Los del Ecumen lo llaman Invierno.
 ---

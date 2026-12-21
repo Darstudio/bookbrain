@@ -1,12 +1,11 @@
 ---
-description: Revisa el jardín y propone qué cuidar, enlazar o plantar
+description: Revisa Bookbrain y propone qué completar o enlazar
 ---
 
-Haz la poda del jardín.
+Revisa Bookbrain.
 
-1. Corre `corepack pnpm podar`. Reporta notas sueltas, libros sin reseña personal y wikilinks por plantar.
+1. Corre `corepack pnpm revisar`. Reporta notas sueltas o con una sola conexión y libros sin reseña personal.
 2. Con eso, propónme un plan corto de no más de 8 acciones, ordenado por impacto:
-   - **Plantar:** los enlaces por plantar más nombrados merecen ficha.
    - **Enlazar:** para las notas sueltas o con una sola conexión, corre `corepack pnpm enlazar <slug>` y dime si hay menciones para enlazar.
    - **Reseñas:** recuérdame qué libros esperan mi reseña personal, sin escribirla por mí.
 3. No cambies nada todavía. Espera a que elija qué hacer.

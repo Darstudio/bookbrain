@@ -3,7 +3,7 @@ description: Busca menciones sin enlace a una nota y propone convertirlas en wik
 argument-hint: <slug | coleccion/slug>
 ---
 
-Enlaza la nota `$ARGUMENTS` en el resto del jardín.
+Enlaza la nota `$ARGUMENTS` en el resto de Bookbrain.
 
 1. Corre `corepack pnpm enlazar $ARGUMENTS`. Lista cada mención del título o de los alias que todavía no es enlace, con archivo, línea, contexto y el wikilink sugerido. Si dice que el slug es ambiguo, repítelo con la forma `coleccion/slug` que indica.
 2. Revisa cada mención antes de proponerla. Descarta las que no hablan de esa nota: un homónimo, el título de un libro cuando la nota es el personaje, o una mención dentro de una cita literal (> «...»).

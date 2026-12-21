@@ -1,7 +1,7 @@
 ---
 titulo: Mishnori
 real: false
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [orgoreyn]
 resumen: Capital de Orgoreyn, ciudad de edificios enormes donde se reúnen los Treinta-y-tres comensales.
 ---

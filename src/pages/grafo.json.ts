@@ -1,17 +1,13 @@
 /*
- * Endpoint estático con nodos y enlaces del jardín: /bookbrain/grafo.json.
+ * Endpoint estático con nodos y enlaces de Bookbrain: /bookbrain/grafo.json.
  * Lo consume la isla Grafo en la página /grafo.
  */
 import type { APIRoute } from 'astro';
-import { aDatos, jardin } from '../lib/jardin';
+import { aDatos, lecturas } from '../lib/lecturas';
 
 export const GET: APIRoute = async () => {
-  const { grafo } = await jardin();
-  const cuerpo = {
-    ...aDatos(grafo),
-    porPlantar: grafo.porPlantar.map(({ origen, destino }) => ({ origen, destino })),
-  };
-  return new Response(JSON.stringify(cuerpo), {
+  const { grafo } = await lecturas();
+  return new Response(JSON.stringify(aDatos(grafo)), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });
 };

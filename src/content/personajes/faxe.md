@@ -2,7 +2,7 @@
 titulo: Faxe
 alias: [Faxe el tejedor]
 lugares: [oderhord]
-plantada: 2026-12-20
+agregada: 2026-12-20
 etiquetas: [handdara]
 resumen: El tejedor de la fortaleza handdara de Oderhord, que guía la predicción que responde la pregunta de Ai sobre el Ecumen.
 ---

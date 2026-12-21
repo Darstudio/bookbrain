@@ -6,8 +6,8 @@ edicion_leida: Cátedra, 2023
 estado_lectura: leido
 lectura: { inicio: 2026-10-01, fin: 2026-10-09 }
 valoracion: 5
-plantada: 2026-10-01
-cuidada: 2026-10-12
+agregada: 2026-10-01
+revisada: 2026-10-12
 etiquetas: [realismo-magico, muerte, mexico]
 alias: [Pedro Paramo]
 resumen: Juan Preciado viaja a Comala a buscar a su padre y encuentra un pueblo de murmullos.
