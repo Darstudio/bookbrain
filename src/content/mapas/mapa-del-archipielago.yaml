@@ -1,0 +1,19 @@
+# Esquema propio. Del texto: Sion está hecha con retazos (p. 109); la rue Jules Verne rodea el centro
+# del huso y Desiderata lo recorre de punta a punta (p. 155); Straylight está en un extremo (p. 135).
+titulo: El archipiélago L-5
+tipo: ficticio
+imagen: mapas/archipielago-l5.svg
+dimensiones: { ancho: 1600, alto: 900 }
+pines:
+  - { lugar: sion, x: 470, y: 250 }
+  - { lugar: freeside, x: 1080, y: 470 }
+  - { lugar: villa-straylight, x: 1440, y: 470 }
+rutas:
+  - titulo: De la Tierra a Sion
+    color: "#d7a75d"
+    puntos: [[300, 640], [390, 420], [450, 290]]
+    libro: neuromante
+  - titulo: El Marcus Garvey, de Sion a Freeside
+    color: "#e25472"
+    puntos: [[540, 250], [760, 330], [930, 430], [1080, 470]]
+    libro: neuromante

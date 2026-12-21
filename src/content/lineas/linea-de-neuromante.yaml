@@ -1,0 +1,20 @@
+# Cubre hasta el comienzo del capítulo 13, donde va la lectura de Diego.
+titulo: Línea de Neuromante
+eje: narrativo
+eventos:
+  - { orden: 10, titulo: Case en el Chatsubo, capitulo: 1, libro: neuromante, personajes: [case], lugar: ciudad-nocturna, nota: "«El cielo sobre el puerto era del color de un canal desintonizado» (p. 11)." }
+  - { orden: 20, titulo: Molly lo encuentra y lo lleva con Armitage, capitulo: 1, libro: neuromante, personajes: [case, molly, armitage], lugar: chiba-city }
+  - { orden: 30, titulo: La cura y la historia del Puño Estridente, capitulo: 2, libro: neuromante, personajes: [case, armitage], lugar: chiba-city, nota: "Armitage dice que una unidad volvió a Helsinki (p. 37)." }
+  - { orden: 40, titulo: Muere Linda Lee, capitulo: 2, libro: neuromante, personajes: [case, linda-lee], lugar: ciudad-nocturna }
+  - { orden: 50, titulo: Los sacos de toxina, capitulo: 3, libro: neuromante, personajes: [case, armitage], lugar: ensanche, nota: "Si no termina el trabajo, vuelve a quedar como estaba (p. 53 y 54)." }
+  - { orden: 60, titulo: Case vuelve a la matriz, capitulo: 3, libro: neuromante, personajes: [case], lugar: ensanche, nota: "Llora de alivio frente a la consola (p. 61)." }
+  - { orden: 70, titulo: Robo del constructo del Plano, capitulo: 4, libro: neuromante, personajes: [case, molly, lupus-yonderboy, el-plano], lugar: ensanche, nota: "Case lo sigue por simestim desde el cuerpo de Molly." }
+  - { orden: 80, titulo: "Wintermute: una IA de Berna", capitulo: 5, libro: neuromante, personajes: [el-finlandes, molly, case, wintermute], lugar: ensanche, nota: "Es la IA la que financia a Armitage (p. 80)." }
+  - { orden: 90, titulo: Armitage es Willis Corto, capitulo: 6, libro: neuromante, personajes: [case, armitage, el-plano], lugar: ensanche }
+  - { orden: 100, titulo: Estambul y la llamada de Wintermute, capitulo: 7, libro: neuromante, personajes: [case, molly, peter-riviera, wintermute], lugar: estambul }
+  - { orden: 110, titulo: Sion, capitulo: 8, libro: neuromante, personajes: [case, molly, armitage, maelcum], lugar: sion }
+  - { orden: 120, titulo: En el remolcador Marcus Garvey, capitulo: 9, libro: neuromante, personajes: [case, molly, maelcum, el-plano], lugar: freeside, nota: "El Plano le cuenta lo de la IA de Río (p. 119)." }
+  - { orden: 130, titulo: Llegada a la rue Jules Verne, capitulo: 10, libro: neuromante, personajes: [case, molly], lugar: freeside }
+  - { orden: 140, titulo: La muñeca de Riviera, capitulo: 11, libro: neuromante, personajes: [case, molly, armitage, peter-riviera, 3jane], lugar: freeside, nota: "Dedicada a la dama 3Jane (p. 142)." }
+  - { orden: 150, titulo: Detenido por la policía Turing, capitulo: 12, libro: neuromante, personajes: [case], lugar: freeside, nota: "«Turing —dijo—. Queda usted detenido» (p. 160)." }
+  - { orden: 160, titulo: Michèle, Roland y Pierre, capitulo: 13, libro: neuromante, personajes: [case], lugar: freeside, nota: Aquí va la lectura de Diego. }

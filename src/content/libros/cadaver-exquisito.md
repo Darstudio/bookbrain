@@ -10,6 +10,12 @@ retrato:
   credito: Pablo José Rey
   licencia: CC BY-SA 4.0
   fuente: https://commons.wikimedia.org/wiki/File:Agustina_Bazterrica_2018_%C2%A9_Pablo_Jose_Rey.jpg
+portada:
+  archivo: portadas/cadaver-exquisito.jpg
+  descripcion: Portada de Alfaguara, con la mitad superior de una cabeza de vaca sobre el rostro de una mujer, en fondo rojo y negro
+  credito: Alfaguara, 2017 (vía Wikipedia)
+  licencia: uso legítimo, en baja resolución
+  fuente: https://en.wikipedia.org/wiki/File:Cover_of_the_novel_Tender_is_the_Flesh_by_Augustina_Bazterrica.jpg
 lectura: { inicio: 2026-12-01, fin: 2026-12-20 }   # diciembre de 2026; los días no se registraron
 personajes: [marcos-tejo, jazmin, cecilia, don-armando, marisa, el-gringo, krieg, spanel, urlet, sergio]
 lugares: [casa-de-marcos, frigorifico-krieg, criadero-del-gringo, curtiembre, la-ciudad, coto-de-caza, laboratorio-valka, zoologico-abandonado, geriatrico, zona-de-los-carroneros, matadero-municipal]

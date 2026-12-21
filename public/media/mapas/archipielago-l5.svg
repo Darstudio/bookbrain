@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <title>Esquema del archipiélago L-5</title>
+  <desc>Dibujo esquemático hecho para Bookbrain a partir de Neuromante: la Tierra abajo a la izquierda, la colonia de Sion armada con retazos, y el huso de Freeside con la rue Jules Verne en el centro y Villa Straylight en un extremo. Las distancias y tamaños son inventados.</desc>
+  <defs>
+    <radialGradient id="tierra" cx="70%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#5f8fb0"/>
+      <stop offset="1" stop-color="#1f3a4d"/>
+    </radialGradient>
+    <linearGradient id="huso" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9e7e2"/>
+      <stop offset=".5" stop-color="#bdb8ae"/>
+      <stop offset="1" stop-color="#8e897f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="#151515"/>
+  <g fill="#eeeeee" opacity=".55">
+    <circle cx="140" cy="90" r="1.6"/><circle cx="420" cy="60" r="1.2"/><circle cx="700" cy="120" r="1.4"/>
+    <circle cx="980" cy="70" r="1.1"/><circle cx="1250" cy="110" r="1.5"/><circle cx="1500" cy="60" r="1.2"/>
+    <circle cx="1450" cy="760" r="1.3"/><circle cx="1180" cy="820" r="1.1"/><circle cx="880" cy="840" r="1.5"/>
+    <circle cx="610" cy="300" r="1.2"/><circle cx="300" cy="380" r="1.4"/><circle cx="1540" cy="420" r="1.1"/>
+  </g>
+
+  <!-- La Tierra: el pozo de gravedad -->
+  <circle cx="-60" cy="1060" r="520" fill="url(#tierra)"/>
+  <path d="M-60 540 A520 520 0 0 1 460 1060" fill="none" stroke="#9cc3dc" stroke-width="3" opacity=".6"/>
+
+  <!-- Sion: módulos armados con retazos -->
+  <g transform="translate(470 250)" stroke="#d7a75d" stroke-width="2" fill="#3a3326">
+    <rect x="-70" y="-30" width="60" height="40" rx="6"/>
+    <rect x="-8" y="-46" width="48" height="56" rx="6"/>
+    <rect x="42" y="-24" width="54" height="36" rx="6"/>
+    <rect x="-40" y="14" width="70" height="34" rx="6"/>
+    <circle cx="60" cy="30" r="20"/>
+  </g>
+
+  <!-- Freeside: el huso -->
+  <g transform="translate(1080 470)">
+    <rect x="-380" y="-70" width="760" height="140" rx="70" fill="url(#huso)" stroke="#eeeeee" stroke-width="2"/>
+    <!-- Calle Desiderata, de punta a punta -->
+    <line x1="-350" y1="0" x2="350" y2="0" stroke="#5a5650" stroke-width="2" stroke-dasharray="10 8"/>
+    <!-- Rue Jules Verne, alrededor del centro -->
+    <ellipse cx="0" cy="0" rx="34" ry="70" fill="none" stroke="#a91d3a" stroke-width="4"/>
+    <!-- Villa Straylight, en un extremo -->
+    <path d="M330 -58 Q400 0 330 58 Z" fill="#2b2a28" stroke="#e25472" stroke-width="3"/>
+  </g>
+
+  <!-- Rótulos -->
+  <g font-family="Georgia, 'Palatino Linotype', serif" fill="#d9d9d9" font-style="italic" text-anchor="middle">
+    <text x="230" y="660" font-size="26" letter-spacing="3">la Tierra</text>
+    <text x="230" y="692" font-size="17">«el pozo de gravedad»</text>
+    <text x="1080" y="575" font-size="20">el huso de Freeside</text>
+    <text x="1080" y="370" font-size="16">rue Jules Verne, alrededor del centro</text>
+    <text x="1080" y="455" font-size="14" fill="#3b3833">calle Desiderata</text>
+    <text x="800" y="170" font-size="30" letter-spacing="8" font-style="normal">EL ARCHIPIÉLAGO L-5</text>
+  </g>
+
+  <text x="40" y="880" font-family="Georgia, serif" font-size="16" fill="#a6a6a6" font-style="italic">Esquema de Bookbrain a partir de Neuromante, hasta el capítulo 12. Distancias y tamaños inventados.</text>
+</svg>

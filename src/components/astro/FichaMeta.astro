@@ -54,6 +54,8 @@ const imagenes =
         entrada.data.retrato && { ...entrada.data.retrato, clase: 'retrato', pie: `${entrada.data.autoria.join(', ')}. Foto:` },
       ].filter((x): x is NonNullable<typeof x> => !!x)
     : [];
+const referencia =
+  entrada.collection === 'libros' && !entrada.data.portada ? entrada.data.portada_referencia : undefined;
 const salientes = (grafo.salientes.get(id) ?? []).filter((a) => a.campo !== 'mencion');
 const campos = [...new Set(salientes.map((a) => a.campo))];
 const grupos = campos.map((c) => ({
@@ -64,8 +66,14 @@ const grupos = campos.map((c) => ({
 
 <header class="ficha">
   {
-    imagenes.length > 0 && (
+    (imagenes.length > 0 || referencia) && (
       <div class="imagenes">
+        {referencia && (
+          <a class="portada-referencia" href={referencia.url} rel="noopener">
+            <span class="meta">Portada</span>
+            {referencia.descripcion} <span aria-hidden="true">↗</span>
+          </a>
+        )}
         {imagenes.map((im) => (
           <figure class={im.clase}>
             <img src={media(im.archivo)} alt={im.descripcion} loading="lazy" />
@@ -122,6 +130,22 @@ const grupos = campos.map((c) => ({
   }
   .imagenes figure {
     margin: 0;
+  }
+  .portada-referencia {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border: 1px dashed var(--borde);
+    border-radius: 0.5rem;
+    font-family: var(--fuente-ui);
+    font-size: 0.85rem;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .portada-referencia .meta {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
   /* En celular: portada y retrato lado a lado, arriba del título. */
   @media (max-width: 40rem) {

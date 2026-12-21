@@ -50,6 +50,8 @@ const libros = defineCollection({
     // Portada (public/media/portadas/) y foto de la autora o el autor (public/media/retratos/):
     // solo imágenes con licencia libre o de dominio público, siempre con su crédito.
     portada: imagenLibre.optional(),
+    // Si no hay portada libre: un enlace a una página que la muestre (no se copia la imagen).
+    portada_referencia: z.object({ url: z.url(), descripcion: z.string() }).optional(),
     retrato: imagenLibre.optional(),
     saga: z.object({ nombre: z.string(), orden: z.number().int().positive().optional() }).optional(),
     personajes: z.array(reference('personajes')).default([]),

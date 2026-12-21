@@ -1,0 +1,18 @@
+titulo: Neuromante en la Tierra
+tipo: real
+centro: { lat: 30, lng: 20 }
+zoom: 1.2
+pines:
+  - { lugar: chiba-city }
+  - { lugar: ensanche, lat: 39.95, lng: -75.17 }   # el Ensanche no es una ciudad real; el pin va a media costa este
+  - { lugar: estambul }
+  - { lugar: berna }
+  - { lugar: rio-de-janeiro }
+rutas:
+  - titulo: El Ensanche (Eje Metropolitano Boston-Atlanta)
+    color: "#2f5d7c"
+    puntos: [[42.36, -71.06], [40.71, -74.0], [39.29, -76.61], [33.75, -84.39]]
+    libro: neuromante
+  - titulo: Del Ensanche a Estambul
+    puntos: [[39.95, -75.17], [41.034, 28.977]]
+    libro: neuromante
