@@ -1,11 +1,6 @@
 titulo: Los libros en el tiempo
 eje: historico
 eventos:
-  - orden: 10
-    titulo: Sale la primera parte del Quijote
-    fecha: 1605-01-01
-    fecha_texto: 1605, Madrid
-    libro: don-quijote
   - orden: 20
     titulo: Rulfo publica Pedro Páramo
     fecha: 1955-03-01

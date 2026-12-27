@@ -1,0 +1,14 @@
+# Los lugares de China. Panamá queda fuera: abriría el mapa a medio mundo (tiene su propio minimapa en su ficha).
+titulo: De Pekín al Gran Khingan
+tipo: real
+centro: { lat: 45, lng: 119 }
+zoom: 4.5
+pines:
+  - { lugar: universidad-de-tsinghua }
+  - { lugar: observatorio-de-miyun }
+  - { lugar: gran-khingan }
+rutas:
+  - titulo: Ye Wenjie, de Pekín a los bosques del Gran Khingan
+    color: "#a91d3a"
+    puntos: [[40.0, 116.3264], [50.0, 122.0]]
+    libro: el-problema-de-los-tres-cuerpos

@@ -1,0 +1,184 @@
+titulo: Línea de Tres Cuerpos
+eje: narrativo
+eventos:
+  - orden: 10
+    titulo: "Muere Ye Zhetai"
+    fecha_texto: "1967"
+    capitulo: 1
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [ye-zhetai, ye-wenjie]
+    lugar: universidad-de-tsinghua
+    nota: "Su hija le pone la pipa en la mano (p. 15)."
+  - orden: 20
+    titulo: "La carta de Bai Mulin"
+    fecha_texto: "1969"
+    capitulo: 2
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [ye-wenjie, bai-mulin]
+    lugar: gran-khingan
+    nota: "Ella la pasa a limpio y él la culpa (p. 18 a 24)."
+  - orden: 30
+    titulo: "Ye Wenjie entra en Costa Roja"
+    fecha_texto: "1969"
+    capitulo: 3
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [ye-wenjie, yang-weining, lei-zhicheng]
+    lugar: costa-roja
+    nota: "Acepta no salir nunca (p. 29 a 32)."
+  - orden: 40
+    titulo: "Reunión en el Centro de Comandancia de Batalla"
+    fecha_texto: "Presente"
+    capitulo: 4
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [wang-miao, shi-qiang, chang-weisi, ding-yi]
+    nota: "Varios físicos se han suicidado; la última es Yang Dong (p. 42)."
+  - orden: 50
+    titulo: "Empieza la cuenta atrás"
+    fecha_texto: "Presente"
+    capitulo: 6
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [wang-miao, shen-yufei]
+    nota: "1200 horas, primero en las fotos (p. 52)."
+  - orden: 60
+    titulo: "El universo parpadea"
+    fecha_texto: "Presente"
+    capitulo: 9
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [wang-miao]
+    lugar: observatorio-de-miyun
+    nota: "La cuenta atrás, en morse y a escala cósmica (p. 88)."
+  - orden: 70
+    titulo: "Wang explica que hay tres soles"
+    fecha_texto: "Presente"
+    capitulo: 15
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [wang-miao]
+    nota: "En el juego, con el papel de Copérnico (p. 127)."
+  - orden: 80
+    titulo: "Asesinato de Shen Yufei"
+    fecha_texto: "Presente"
+    capitulo: 16
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [shen-yufei, wei-cheng, pan-han, shi-qiang]
+    nota: "Tres disparos (p. 139)."
+  - orden: 90
+    titulo: "La flota trisolariana parte"
+    fecha_texto: "Presente"
+    capitulo: 20
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [wang-miao]
+    nota: "Así termina el juego (p. 172)."
+  - orden: 100
+    titulo: "Ye Wenjie es la comandante"
+    fecha_texto: "Presente"
+    capitulo: 21
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [ye-wenjie, wang-miao, pan-han]
+    nota: "Reunión de la Organización en una cafetería abandonada (p. 175 a 180)."
+  - orden: 110
+    titulo: "El Sol amplifica el mensaje"
+    fecha_texto: "Otoño de 1971"
+    capitulo: 22
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [ye-wenjie, yang-weining, lei-zhicheng]
+    lugar: costa-roja
+    nota: "Ella cree que el experimento fracasó (p. 189)."
+  - orden: 120
+    titulo: "«¡No contestéis!»"
+    fecha_texto: "1979"
+    capitulo: 23
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [ye-wenjie]
+    lugar: costa-roja
+    nota: "Contesta de todos modos (p. 193 a 195)."
+  - orden: 130
+    titulo: "Redada contra la Organización"
+    fecha_texto: "Presente"
+    capitulo: 24
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [shi-qiang, ye-wenjie, wang-miao]
+    nota: "Una joven detona una bomba y Da Shi queda expuesto a la radiación (p. 197 a 199)."
+  - orden: 140
+    titulo: "Mueren Lei Zhicheng y Yang Weining"
+    fecha_texto: "21 de octubre de 1979"
+    capitulo: 25
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [ye-wenjie, lei-zhicheng, yang-weining]
+    lugar: costa-roja
+    nota: "Ye corta la cuerda (p. 203)."
+  - orden: 150
+    titulo: "Nace Yang Dong y la acogen en Qijiatun"
+    fecha_texto: "Después de 1979"
+    capitulo: 26
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [ye-wenjie, yang-dong]
+    lugar: gran-khingan
+    nota: "Medio año con la familia de Qi el Cazador (p. 206 a 209)."
+  - orden: 160
+    titulo: "Las guardias rojas no se arrepienten"
+    fecha_texto: "Años ochenta"
+    capitulo: 26
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [ye-wenjie]
+    lugar: universidad-de-tsinghua
+    nota: "Más de una década después de la muerte de su padre (p. 211 a 213)."
+  - orden: 170
+    titulo: "Ye le cuenta el secreto a Evans"
+    fecha_texto: "Años después"
+    capitulo: 27
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [ye-wenjie, mike-evans]
+    nota: "En el bosque que él plantó y otros talan (p. 221)."
+  - orden: 180
+    titulo: "Nace el Movimiento Terrícola-trisolariano"
+    fecha_texto: "Tres años más tarde"
+    capitulo: 28
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [ye-wenjie, mike-evans]
+    lugar: juicio-final
+    nota: "La flota llegará en unos 450 años (p. 223)."
+  - orden: 190
+    titulo: "Operación Guzheng"
+    fecha_texto: "Presente"
+    capitulo: 31
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [wang-miao, shi-qiang, chang-weisi, mike-evans]
+    lugar: canal-de-panama
+    nota: "El Juicio Final se deshace en capas (p. 242)."
+  - orden: 200
+    titulo: "El escuchador envía la advertencia"
+    fecha_texto: "En Trisolaris"
+    capitulo: 32
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [el-escuchador]
+    lugar: trisolaris
+    nota: "La otra cara del capítulo 23 (p. 249)."
+  - orden: 210
+    titulo: "Se construyen los sofones"
+    fecha_texto: "En Trisolaris"
+    capitulo: 33
+    libro: el-problema-de-los-tres-cuerpos
+    lugar: trisolaris
+    nota: "Bloquearán la ciencia de la Tierra (p. 271)."
+  - orden: 220
+    titulo: "«¡No sois más que insectos!»"
+    fecha_texto: "Presente"
+    capitulo: 33
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [chang-weisi, wang-miao]
+    nota: "El único mensaje directo de Trisolaris (p. 273)."
+  - orden: 230
+    titulo: "Las langostas"
+    fecha_texto: "Presente"
+    capitulo: 34
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [shi-qiang, wang-miao, ding-yi]
+    nota: "Los insectos jamás han sido vencidos (p. 276)."
+  - orden: 240
+    titulo: "Última puesta de sol en Costa Roja"
+    fecha_texto: "Presente"
+    capitulo: 35
+    libro: el-problema-de-los-tres-cuerpos
+    personajes: [ye-wenjie]
+    lugar: costa-roja
+    nota: "«Es el ocaso de la humanidad» (p. 278)."
